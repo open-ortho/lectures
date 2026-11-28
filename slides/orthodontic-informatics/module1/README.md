@@ -21,9 +21,13 @@ rather than rebuilding the same information for every tool. Access, source quali
 and clinician review remain necessary; neither AI nor a named standard guarantees
 safe use.
 
-The script adapts a previously recommended message-centered teaching structure to
-this clinical audience. That adaptation is a proposal, not a previously approved
-resident learning goal. Its synthetic example is preparing a presentation of an
+The script begins with a brief Doumont structure-to-slide map, then groups its
+cues under Introduction (1–3), Body with three supporting points (4–24), and
+Conclusion (25–26). It identifies the need, lecture task, message, preview,
+transitions, review, audience consequence and close rather than leaving the
+connection to the model implicit. This adapts a previously recommended
+message-centered teaching structure to this clinical audience. That adaptation is
+a proposal, not a previously approved resident learning goal. Its synthetic example is preparing a presentation of an
 existing orthodontic case from dated images, existing measurements and a
 clinician-authored plan—not automated diagnosis or a claim about tracing accuracy.
 A short audience question tests whether that preparation task is useful to this
