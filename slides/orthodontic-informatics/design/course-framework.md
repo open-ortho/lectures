@@ -27,7 +27,7 @@ The course is intended to raise informed demand for useful functionality, not to
 turn residents into software engineers or make them responsible for implementing
 institutional infrastructure.
 
-### Need motivating the course
+### The need motivating the course
 
 Residents may encounter fragmented clinical tools and repeated manual transfer of
 records without a clear model of how well-connected clinical systems could work.
@@ -35,9 +35,20 @@ The educational gap is not only operating software: it is recognizing better
 possibilities and expressing clinical requirements with confidence.
 
 The lecturer also wants to address software vendors' lack of awareness or
-implementation of clinical-informatics frameworks. The extent of that problem
-must be supported before making claims about most vendors; it is not established
-by this planning interview.
+implementation of clinical-informatics frameworks. He has repeatedly visited
+dental trade shows, both in Italy and in the US, and has spoken and interviewed
+vendors since about 2005: his findings are that there are no vendor whatsoever
+that has an actual informed idea of the clinical informatics resources available
+to them. The few that know something, have some scattered knowledge of DICOM,
+whatever minimum necessary to implement it. He has seen cephalometric software
+that "supports" DICOM: it loads the DICOM pixeldata, completely ignores all the
+metadata, and asks the user to manually register/calibrate the cephalogram using
+the ruler in the patient space and mouse, even though that same
+calibration/scale data was right there, a lot more accurate, in the DICOM
+attributes. Similar software igonre the patient data, forcing the user to
+manually select/pick the patient, completely defeating the whole purpose of
+DICOM. The extent of that problem must be supported before making claims about
+most vendors; it is not established by this planning interview.
 
 ## Who — audience
 
