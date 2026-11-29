@@ -16,7 +16,9 @@ The point is not to turn clinicians into software engineers. The goal is to help
 - M4
   - Choose software more intentionally (and choose what to avoid)
 
-The course is organized into four modules, each delivered as a 1h lecture, using its own reveal.js slide deck.
+The course is organized into four modules, each using its own reveal.js slide deck.
+The delivery target is 45 minutes of presentation plus questions within a one-hour
+session; existing script allocations have not yet been reconciled with this target.
 
 ## Modules
 
@@ -24,6 +26,12 @@ The course is organized into four modules, each delivered as a 1h lecture, using
 - Module 2: Workflow + infrastructure - how data should flow through a clinic by the means of databases, storage, and interfaces.
 - Module 3: Interoperability - proprietary vs open standards, how standards get built, and how the community tests them.
 - Module 4 (draft): "What is the best software out there?" - how to evaluate products and vendors to find what is best for you.
+
+## Course design
+
+[Course design](design/README.md) holds the authoring inputs for the lectures.
+The [course framework](design/course-framework.md) records the approved Why, Who,
+What, When and Where. Course and module messages will be collected next.
 
 ## Reusable chapter footer (opt-in)
 
