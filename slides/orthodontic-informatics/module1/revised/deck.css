@@ -152,6 +152,22 @@
     max-width: 96%;
 }
 
+.m1-revised .reveal .m1-ada h2 {
+    font-size: 1.15em;
+    margin-bottom: 0.3em;
+}
+
+.m1-revised .reveal .m1-ada h3 {
+    color: #e7ad52;
+    font-size: 0.68em;
+    margin-bottom: 0.4em;
+}
+
+.m1-revised .reveal .m1-ada > p:not(.m1-caption) {
+    font-size: 0.6em;
+    margin: 0.4em 0;
+}
+
 .m1-revised .reveal .m1-features img {
     max-height: 235px;
 }
@@ -199,4 +215,102 @@
 
 .m1-revised .reveal #preserve-clinical-work .m1-flow {
     margin: 0.45em 0;
+}
+
+.m1-revised .reveal #manual-sharing .m1-sharing-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55em;
+    width: 100%;
+    margin: 0.8em 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+.m1-revised .reveal #manual-sharing .m1-sharing-flow > li {
+    position: relative;
+    padding: 0.65em 0.45em;
+    border: 1px solid #e7ad52;
+    border-radius: 0.15em;
+    background: rgba(17, 17, 17, 0.92);
+    font-size: 0.64em;
+}
+
+.m1-revised .reveal #manual-sharing .m1-sharing-flow > li:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -0.85em;
+    top: 0.9em;
+    color: #e7ad52;
+}
+
+.m1-revised .reveal #manual-sharing .m1-sharing-flow h3 {
+    font-size: 1em;
+    line-height: 1.25;
+}
+
+.m1-revised .reveal #manual-sharing .m1-sharing-flow p {
+    font-size: 0.8em;
+}
+
+.m1-revised .reveal #manual-sharing .m1-recipient-risk {
+    border-top: 1px solid #777;
+    padding-top: 0.5em;
+}
+
+.m1-revised .reveal #manual-sharing .m1-sharing-after {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 0.8em;
+    margin-top: 0.65em;
+}
+
+.m1-revised .reveal #manual-sharing .m1-sharing-after::before {
+    content: "";
+    position: absolute;
+    left: 37.5%;
+    top: -0.65em;
+    height: 0.65em;
+    border-left: 2px solid #e7ad52;
+}
+
+.m1-revised .reveal #manual-sharing .m1-sharing-after::after {
+    content: "";
+    position: absolute;
+    left: 37.5%;
+    top: -0.05em;
+    transform: translateX(-4px);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid #e7ad52;
+}
+
+.m1-revised .reveal #manual-sharing .m1-retained-copy {
+    padding: 0.2em 0.55em;
+    border-left: 3px solid #e7ad52;
+    background: rgba(17, 17, 17, 0.92);
+    text-align: left;
+}
+
+.m1-revised .reveal #manual-sharing .m1-retained-copy p,
+.m1-revised .reveal #manual-sharing .m1-sharing-repeat {
+    font-size: 0.53em;
+    line-height: 1.35;
+}
+
+.m1-revised .reveal #manual-sharing .m1-retained-copy .m1-copy-origin {
+    margin-bottom: 0;
+    color: #e7ad52;
+    font-size: 0.43em;
+}
+
+.m1-revised .reveal #manual-sharing .m1-sharing-repeat {
+    margin: 0;
+    padding: 0.65em;
+    background: rgba(17, 17, 17, 0.92);
+    text-align: left;
+    align-content: center;
 }

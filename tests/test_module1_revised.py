@@ -108,6 +108,48 @@ class RevisedModule1(unittest.TestCase):
                          '/lectures/assets/img/NoOrthoCompatibility_Plug.jpg')
         self.assertTrue(images[0].attrs.get('alt'))
 
+    def test_manual_sharing_traces_recipient_work_repetition_and_retained_copy(self):
+        document = parsed(DECK / 'slides/manual-sharing.html')
+        flow = next(node for node in document.all('ol')
+                    if 'm1-sharing-flow' in node.attrs.get('class', '').split())
+        steps = list(flow.all('li'))
+        self.assertEqual(len(steps), 4)
+        self.assertEqual([normalized(next(step.all('h3'))) for step in steps], [
+            'Find the images', 'Extract them', 'Find or add the contact',
+            'Select the recipient and send',
+        ])
+        self.assertIn('Photograph the screen', normalized(steps[1]))
+        self.assertIn('Search contacts', normalized(steps[2]))
+        self.assertIn('Add if missing', normalized(steps[2]))
+        self.assertIn('Wrong person?', normalized(steps[3]))
+        retained = next(node for node in document.all('div')
+                        if 'm1-retained-copy' in node.attrs.get('class', '').split())
+        self.assertIn('Copies remain on the personal device', normalized(retained))
+        self.assertIn('Privacy and control risk—even after sending.', normalized(retained))
+        self.assertNotIn(retained, list(flow.all()))
+        repeat = next(node for node in document.all('p')
+                      if 'm1-sharing-repeat' in node.attrs.get('class', '').split())
+        self.assertIn('More images?', normalized(repeat))
+        self.assertIn('Repeat finding, extraction and file selection', normalized(repeat))
+        notes = normalized(next(document.all('aside')))
+        self.assertIn('Adding the contact is only needed if they are missing', notes)
+        self.assertIn('Sending does not remove the local copy', notes)
+
+    def test_ada_slides_lead_with_the_association_and_preserve_topic_subtitles(self):
+        slides = {
+            'ada-imaging-exchange': 'Dental imaging exchange is already a stated goal',
+            'ada-conformance': 'Conformance—not just a DICOM label',
+            'ada-metadata': 'More than pixels: metadata makes images findable',
+        }
+        delivery = 'Even the ADA is behind this: this is what your colleagues say they want'
+        for name, subtitle in slides.items():
+            with self.subTest(slide=name):
+                document = parsed(DECK / f'slides/{name}.html')
+                self.assertEqual(normalized(next(document.all('h2'))),
+                                 'American Dental Association')
+                self.assertEqual(normalized(next(document.all('h3'))), subtitle)
+                self.assertIn(delivery, normalized(next(document.all('aside'))))
+
 
 if __name__ == '__main__':
     unittest.main()
