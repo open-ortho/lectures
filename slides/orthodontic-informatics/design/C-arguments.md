@@ -4,9 +4,12 @@ Here we expand the main messages into main points and subpoints.
 
 ## M1 — argument draft
 
-**Status:** content extraction followed by a proposed argument, for lecturer
-review. The slide deck, manifest and embedded presenter notes are unchanged.
-This is not a delivery script or an approved new slide order.
+**Status:** source extraction followed by a revised argument and presentation
+structure, for lecturer review. The screen photograph opens the proposed lecture;
+three brief needs lead into the paradox and the lecturer's origin story, then the
+task, main message and preview. The body develops those needs rather than listing
+them again. The slide decks, manifests and presenter script are unchanged; slide
+moves described below have not been applied.
 
 The [M1 main message](B-main-messages.md#m1--approved-main-message) is:
 
@@ -22,11 +25,19 @@ speaker notes; grouping them here does not change their order in the deck.
 Statements about vendors, education or research remain claims made by the
 material, not findings established by this extraction.
 
-The separate [companion presenter script](../module1/PRESENTER-SCRIPT.md) is an
-earlier proposal. Its explanations of reuse and source context are useful inputs,
-but its AI case-presentation hook, message and 60-minute plan are not adopted
-here. The selected message above takes precedence; the course target remains
-45 minutes plus questions within an hour.
+**What “companion proposal” means:** the separate Markdown document
+[`module1/PRESENTER-SCRIPT.md`](../module1/PRESENTER-SCRIPT.md), titled “M1 companion
+presenter script — proposed AI frame.” It is an earlier assistant-drafted attempt
+to add an AI framing and slide-by-slide speaking cues to the existing M1 deck
+without changing its order. It is not the embedded HTML speaker notes and is not
+automatically loaded in Reveal's presenter view.
+
+This argument draft borrows useful explanations of reuse and source context from
+that earlier script, not its AI case-presentation hook, proposed main message or
+60-minute plan. The approved M1 message above and the structure proposed below
+take precedence for the present design; the course target remains 45 minutes
+plus questions within an hour. The older script has not yet been reconciled with
+these decisions.
 
 #### Computers are central to clinical work, but ordinary familiarity is not enough
 
@@ -120,6 +131,19 @@ here. The selected message above takes precedence; the course target remains
   here. The useful point is the obstacle to reuse, not a numerical promise or the
   assumption that more data automatically produces sound research.
 
+#### Historical material for the lecturer's origin story
+
+The [2023 lecture](../../2023-orthostudents/index.html) includes a “Why am I here?
+What are my objectives?” section naming Alex Moullas. Its notes trace the course's
+origin to a conversation with an orthodontic student and describe making
+unrecognized problems visible so clinicians can help address them.
+
+The lecturer now recalls Alex asking him to develop the “perfect software.” That
+detail comes from the lecturer's account, not the historical slide text. The
+section's [existing image](../../../assets/img/moullas.jpg) is a portrait, not a
+photograph of a lecture; a different image from that occasion has not been located.
+The section is not in the current M1 manifest.
+
 #### What the companion proposal adds
 
 The companion's sections on sharing, clinical work and AI/research develop three
@@ -137,71 +161,138 @@ to establish the three explanations.
 
 ### 2. Proposed main points and subpoints
 
-This is a synthesis of the extracted material around the approved M1 message,
-not a claim that the current slides already deliver this argument explicitly.
+The body now follows the lecturer's three problem areas: **sharing data, retaining
+clinical work, and research/AI reuse**. These replace the previous grouping in
+which “existing ways out” was the third point. Existing informatics approaches
+answer all three needs and receive a brief synthesis after the body.
+
+#### Need versus body: the same subjects, different jobs
+
+Doumont defines the need as the gap between actual and desired situations; the
+body supports the main message. The opening can therefore name these three gaps
+without spending the stories and explanations that develop them later.
+
+| Need: what clinicians should be able to do | Present obstacle, stated briefly | Body: what the audience will understand |
+| --- | --- | --- |
+| Share data with people and systems. | People copy, resend, convert or re-enter information when usable exchange is missing. | Why passing along a screen view is not the same as exchanging a reusable record, and how software can remove handling steps. |
+| Keep and continue their clinical work. | Exporting original images or a final report may leave measurements, annotations and plans trapped in the product. | How software dependence persists even after a nominal export, and what continuity of work requires. |
+| Use records for research and AI. | Relevant data remains scattered or inaccessible, requiring manual collection and reconciliation. | Why useful reuse depends on accessible records with context, not simply on a capable model or more computing power. |
+
+The need can occupy three short problem slides, one per row, or a single overview
+if time is tight. Save detailed examples, mechanisms and possible alternatives
+for the body. This is deliberate development, not a second delivery of the same
+problem list: **the need establishes why to care; the body explains the problem
+and supports the proposed way forward.**
 
 #### Point 1 — Disconnected tools turn data sharing into repeated manual work
 
-- **With people:** photographing, selecting and resending records adds handling
-  steps and opportunities to lose context or select the wrong record.
-- **Between systems:** missing usable exchange leads to conversion, custom bridges
-  or re-entry; migration exposes the same problem as day-to-day sharing.
-- **For AI and research:** someone must first collect and explain the records
-  when software cannot make them reusable. A capable model does not supply that
-  missing connection.
+- **Story:** return to the opening photograph and develop residents' answers
+  through the collaborator example: selecting, photographing and resending records
+  adds steps and opportunities to lose context or select the wrong record.
+- **Mechanism:** the photograph conveys a view, not necessarily the source record
+  and its patient/examination information. Missing usable exchange also leads to
+  conversion, custom bridges or re-entry between products.
+- **Second illustration:** use migration or the conversion diagram to show the
+  same dependence between systems, without narrating every sharing slide.
+- **Way forward, introduced briefly:** the DICOM excerpts supply an imaging
+  example of shared exchange requirements and retained metadata. They do not
+  establish that a particular product implements the required workflow.
 
-**Source basis:** slides 12–19 and 21–23; companion explanations above.
+**Source basis:** slides 7–9 and 12–19; companion explanations above.
 
 #### Point 2 — Freedom to change tools requires taking your clinical work with you
 
-- **Source records are only part of the value:** landmarks, measurements,
-  annotations and plans also represent work worth preserving.
-- **Readable is not necessarily reusable:** seeing the result in a report does
-  not establish that another product can continue the work.
-- **Practical independence:** retaining both records and usable work reduces the
-  need to repeat an assessment merely because the software changes.
+- **Story:** the original image can leave a product, but can the selected
+  landmarks, measurements and plan leave in a form another tool can continue?
+- **Mechanism:** a readable PDF or screenshot of a result need not preserve the
+  editable information and source links behind it.
+- **Practical independence:** access to both records and usable clinical work
+  reduces dependence on the product in which the work was created.
+- **Brief oral distinction:** “The image you acquired and the measurements or
+  plan you created are both information worth retaining.” Do not turn this into
+  the full data-types lesson; that belongs in M2.
 
-**Source basis:** slides 20 and 24–25; this makes their continuity-of-work
-implication explicit without drawing legal ownership conclusions.
+**Source basis:** slides 20 and 24–25 and the companion's data-types explanation.
+“Work ownership” means practical continuity here, not a legal ownership claim.
 
-#### Point 3 — Clinical informatics offers existing ways out of these constraints
+#### Point 3 — Research and useful AI need reusable records, not just more computing power
 
-- **The approach already exists:** the DICOM excerpts describe shared requirements
-  for imaging exchange rather than a need to invent every connection anew.
-- **Preserve useful context:** patient, examination and image information make
-  records organizable and retrievable, not merely viewable.
-- **Change the expectation:** the closing notes ask for reusable data, including
-  clinical work. Advanced product features do not substitute for that capability.
+- **Story/question:** use the existing research prompt: how would you obtain the
+  relevant records from the systems holding them?
+- **Mechanism:** when records cannot be retrieved with their context, someone
+  must collect and reconcile them before use. More capable AI does not make that
+  missing access or clinical context appear.
+- **Opportunity:** connected, interpretable records make further uses possible;
+  collection alone does not establish permission, suitability or reliable output.
+- **Way forward, introduced briefly:** reusable records and shared exchange
+  requirements address part of this obstacle. M3 develops the standards, not M1.
 
-**Source basis:** slides 4–11 and 25. The current deck introduces DICOM but does
-not demonstrate a complete standards-based workflow or prove that every work
-product can already be transferred. M1 introduces the approach; M2 explains data,
-M3 develops the case for open standards and M4 turns knowledge into action.
+**Source basis:** slides 21–23; companion explanations above. No sample-size
+promise or new case-presentation exercise is needed.
+
+**Synthesis across the three points:** reuse depends on usable information and
+exchange capabilities, not only impressive product features. Clinical informatics
+offers existing approaches; the ADA/DICOM material introduces one, not a complete
+solution for every type of clinical work. This leads into the review and the
+M2–M4 course handoff rather than adding a fourth main point.
 
 ### 3. Proposed presentation structure
 
-Following the roles explained in the [Doumont guide](doumont.md), the table below
-develops an opening and ending around the three points. Wording and placement are
-proposals; this is not a slide-by-slide script or a revised manifest.
+Follow the sequence in the [Doumont guide](doumont.md): **Attention getter → Need
+→ Task → Main message → Preview → Body with transitions → Review → Conclusion
+→ Close**. The paradox and Alex story are bridges from the stated needs to the
+task, not extra main points before the preview. Their placement is our course
+design, not an additional rule attributed to Doumont.
+
+The first spoken words accompany the screen photograph. Keep its existing
+question exactly; do not precede it with the former computers-everywhere setup.
 
 | Role | Proposed content | Existing material to draw on |
 | --- | --- | --- |
-| Attention getter | “Computers are everywhere in your practice—so why are we still photographing their screens to share an image?” | Slides 2–3 and 13. A contrast to discuss, not a claim about every resident's practice. |
-| Need | Clinicians should be able to reuse records and continue their work across tools; instead, disconnected systems can make people copy, convert and recreate it. | Slides 12–20. |
-| Task | Make those avoidable constraints visible and introduce the clinical-informatics approaches that can reduce them. | M1's role in the framework; slides 4–11. This is the lecture's task, not a clinical AI task. |
+| Attention getter | Show the screen photograph: **“What's wrong with sharing data this way?”** Take a few observations without delivering the full sharing explanation. | Current slide 13, `sharing-data.html`. It introduces the first problem directly. |
+| Need | Briefly establish the three gaps above: sharing data, retaining clinical work and using records for research/AI. | Current problem slides 12, 20 and 21, condensed rather than followed by all their stories here. |
+| Need → Task bridge | Use the clinical-informatics paradox now: everyday computer familiarity is not preparation for clinical computing. Ask about residents' own training rather than asserting how common a curriculum gap is. Then tell the Alex Moullas story: he asked for the “perfect software.” | Current slides 2–6; historical “Why am I here?” section and lecturer's account. This explains the speaker's involvement after the audience has a reason to care. |
+| Task | “My task in this lecture is to help you recognize these constraints and introduce the clinical-informatics approaches for reducing them.” The Alex story leads into this present task; building perfect software is the story's request, not what the lecture promises. | M1's agreed awareness/orientation role. Keep the personal story brief rather than making it a biography. |
 | Main message | Use the approved M1 sentence quoted above. | Main-messages document. |
-| Preview | “We will look at the manual work of sharing data, what happens to the work you create, and the existing foundations for doing better.” | The three proposed main points. |
-| Body | Develop points 1–3 above, using the stories, contrasts and explanations in the source material. | Content can be regrouped later; no deck changes are made here. |
+| Preview | “We will examine what gets in the way of sharing records, keeping your clinical work and reusing data for research and AI—and how clinical informatics can help.” | Announces the three body points, not another problem exposition. |
+| Body | Develop the three points through stories, mechanisms and brief introductions to alternatives; finish with the synthesis above. | Revisit the opening photograph to explain it, rather than repeating the opening question as a new hook. |
 | Transition 1 → 2 | “Even if the original image moves, can the work you did on it move too?” | Sharing examples → work ownership. |
-| Transition 2 → 3 | “If we need both records and clinical work to remain usable, must every vendor invent a separate solution?” | Work ownership → existing imaging-standard approach. |
-| Review | Sharing can impose repeated manual work; keeping source images alone does not preserve clinical work; existing informatics approaches offer alternatives. | Recap the three points, not all slide titles. |
-| Conclusion | “These limitations are not simply facts of clinical life: you can recognize them as software requirements that should be addressed.” | The consequence for residents; detailed vendor questions and participation invitations belong in M4. |
+| Transition 2 → 3 | “If records and clinical work are difficult to reuse for one patient, what happens when you want to use them across patients for research or AI?” | Continuity of clinical work → secondary reuse. |
+| Review | Sharing requires more than passing along a view; changing tools requires usable clinical work; research and AI require accessible records with context. Clinical informatics offers approaches to reducing these constraints. | Recap the body and its synthesis, not every example. |
+| Conclusion | “You do not have to treat these limitations as inevitable: they are requirements our software should address, and you can learn to recognize the alternatives.” | Audience consequence; M2 explains data, M3 establishes the open-standards route, M4 develops action. |
 | Close | “Your records and your clinical work should remain usable beyond the software you happen to use today.” | Retain the existing Open-Ortho closing; no new activity or homework. |
 
-Slide 1 supplies the course identity and access link; slide 26 is the shared
-Open-Ortho closing. They frame the lecture rather than add supporting arguments.
+The current title/access slide can remain visible before the spoken opening; it
+need not delay the first question. All source slide numbers here refer to the
+unchanged manifest, not the proposed new order.
 
-### 4. Evidence boundaries for developing the argument
+### 4. Slide placement and the brief M1 data-types explanation
+
+These are proposed deck changes recorded here, **not applied**:
+
+- **Opening:** make the screen-photograph slide the first spoken moment, with its
+  question unchanged. Use a brief problem overview next, not the full body.
+- **Paradox:** place it after the three needs, as the bridge toward the lecture's
+  task. The most-used-tool and patient-journey material can support that contrast;
+  it does not all need separate treatment before the body.
+- **Alex story:** the historical slide is available for adaptation. Its existing
+  portrait can accompany the story, but it is not the lecture photograph recalled
+  by the lecturer. Do not imply this material has already been restored to M1.
+- **Clinical Data Types:** remove the dedicated slide from M1's eventual sequence
+  and place it with M2's data fundamentals, before storage/interfaces. The
+  [current M2 manifest](../module2/index.html) has no dedicated data-types slide;
+  the [approved M2 scope](B-main-messages.md#m2--approved-main-message) already
+  includes source records and processed work. M2 needs the detailed treatment.
+- **Keep the script material:** the companion's “Clinical Data Types” section
+  remains available, unchanged. In the proposed M1 delivery, use only the brief
+  source-record/clinical-work distinction under point 2 if needed; omit the
+  separate taxonomy explanation when time is tight. No four-minute block is
+  carried over from the older script, and its legal music analogy is not adopted.
+
+This pass revises only this argument document. Actual slide moves, a revised
+manifest and reconciliation of the older presenter script are separate edits.
+
+### 5. Evidence boundaries for developing the argument
 
 - The approved message's “most dental software” expresses the lecturer's
   assessment. The examples illustrate mechanisms and experience; they do not
@@ -216,6 +307,7 @@ Open-Ortho closing. They frame the lecture rather than add supporting arguments.
   analogy. Those are unresolved claims in the existing material, not findings
   endorsed by this draft. The earlier companion lists possible corrections.
 
-The next decision is whether these three points support the intended message
-convincingly. Selecting illustrations, revising slides, writing delivery cues
-and rehearsing timing are separate later steps.
+The next decision is whether the brief need overview, lecturer's task and three
+developed body points make a convincing progression without a repetitive opening.
+The structure must still fit 45 minutes plus questions; no timed rehearsal or
+deck revision is claimed here.
