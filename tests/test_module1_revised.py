@@ -1,10 +1,11 @@
 """Revised M1 deck contracts; rendering and rehearsal are separate checks."""
 from pathlib import Path
+from html import unescape
 import re
 import unittest
 from urllib.parse import unquote, urlsplit
 
-from test_cs_lecture import normalized, parsed
+from test_cs_lecture import Document, normalized, parsed
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -175,6 +176,46 @@ class RevisedModule1(unittest.TestCase):
                                  'American Dental Association')
                 self.assertEqual(normalized(next(document.all('h3'))), subtitle)
                 self.assertIn(delivery, normalized(next(document.all('aside'))))
+
+    def test_slide_plan_describes_the_implemented_deck(self):
+        plan = (DECK.parent / 'design/D-slides.md').read_text()
+        self.assertIn('matches the implemented', plan)
+        self.assertNotIn('not an implemented deck', plan)
+        self.assertNotIn('not yet authored', plan)
+        self.assertNotIn('still need authoring', plan)
+        self.assertNotIn('these cues are not loaded', plan)
+        rows = [[cell.strip() for cell in line.strip('|').split('|')]
+                for line in plan.splitlines() if re.match(r'^\| \d+ \|', line)]
+        references = [node.attrs['data-external-replace']
+                      for node in parsed(DECK / 'index.html').all('section')
+                      if 'data-external-replace' in node.attrs]
+        self.assertEqual(len(rows), len(references))
+        for number, (row, reference) in enumerate(zip(rows, references), 1):
+            with self.subTest(slide=number):
+                document = parsed(DECK / reference)
+                section = next(document.all('section'))
+                self.assertEqual(int(row[0]), number)
+                self.assertEqual(row[1], section.attrs['data-start'])
+                self.assertEqual(row[2], section.attrs['data-role'])
+                self.assertIn(f'../revised/{reference}', row[4])
+                visible = Document(re.sub(r'<aside\b.*?</aside>', '',
+                                         (DECK / reference).read_text(),
+                                         flags=re.S).replace('<br>', ' ')).root
+                copy = re.sub(r'\W', '', unescape(re.sub(r'<[^>]+>', ' ', row[3])))
+                for node in visible.all():
+                    if node.tag in ('h2', 'h3', 'p', 'span', 'li') and not any(
+                            child.tag in ('h2', 'h3', 'p', 'span', 'li')
+                            for child in node.all()):
+                        self.assertIn(re.sub(r'\W', '', normalized(node)), copy)
+                for node in document.all():
+                    for attribute in ('src', 'data-background-image'):
+                        if attribute in node.attrs:
+                            self.assertIn(Path(node.attrs[attribute]).name, row[4])
+                for note in next(document.all('aside')).all('li'):
+                    cue = normalized(note)
+                    plain = re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', row[5])
+                    plain = re.sub(r'<[^>]+>', ' ', plain).replace('**', '')
+                    self.assertIn(cue, ' '.join(plain.split()))
 
 
 if __name__ == '__main__':
