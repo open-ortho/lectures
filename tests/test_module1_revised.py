@@ -23,6 +23,32 @@ class RevisedModule1(unittest.TestCase):
             with self.subTest(reference=reference):
                 self.assertTrue((DECK / reference).is_file())
 
+    def test_most_used_tool_question_immediately_precedes_the_paradox(self):
+        references = [node.attrs['data-external-replace']
+                      for node in parsed(DECK / 'index.html').all('section')
+                      if 'data-external-replace' in node.attrs]
+        paradox = references.index('slides/clinical-informatics-paradox.html')
+        self.assertEqual(references[paradox - 1], 'slides/most-used-tool.html')
+        question = parsed(DECK / references[paradox - 1])
+        self.assertIn('What is arguably the most used tool by the orthodontist and their staff?',
+                      normalized(question, True))
+        answer = next(node for node in question.all()
+                      if 'fragment' in node.attrs.get('class', '').split())
+        self.assertEqual(normalized(answer), 'IMHO: Computers')
+
+    def test_alex_delivers_the_task_without_a_separate_task_slide(self):
+        references = [node.attrs['data-external-replace']
+                      for node in parsed(DECK / 'index.html').all('section')
+                      if 'data-external-replace' in node.attrs]
+        alex = references.index('slides/alex-moullas.html')
+        self.assertEqual(references[alex + 1], 'slides/main-message.html')
+        self.assertNotIn('slides/lecture-task.html', references)
+        document = parsed(DECK / references[alex])
+        notes = next(document.all('aside'))
+        final = list(notes.all('li'))[-1]
+        self.assertIn('Today, I want to show you why these problems persist',
+                      normalized(next(final.all('strong'))))
+
     def test_timing_and_presenter_notes_follow_the_plan(self):
         references = [node.attrs['data-external-replace']
                       for node in parsed(DECK / 'index.html').all('section')

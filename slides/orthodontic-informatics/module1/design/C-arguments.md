@@ -248,8 +248,8 @@ question exactly; do not precede it with the former computers-everywhere setup.
 | --- | --- | --- |
 | Attention getter | Show the screen photograph: **“What's wrong with sharing data this way?”** Take a few observations without delivering the full sharing explanation. | Current slide 13, `sharing-data.html`. It introduces the first problem directly. |
 | Need | Briefly establish the three gaps above: sharing data, retaining clinical work and using records for research/AI. | Current problem slides 12, 20 and 21, condensed rather than followed by all their stories here. |
-| Need → Task bridge | Use the clinical-informatics paradox now: everyday computer familiarity is not preparation for clinical computing. Ask about residents' own training rather than asserting how common a curriculum gap is. Then tell the Alex Moullas story: he asked for the “perfect software.” | Current slides 2–6; historical “Why am I here?” section and lecturer's account. This explains the speaker's involvement after the audience has a reason to care. |
-| Task | “My task in this lecture is to help you recognize these constraints and introduce the clinical-informatics approaches for reducing them.” The Alex story leads into this present task; building perfect software is the story's request, not what the lecture promises. | M1's agreed awareness/orientation role. Keep the personal story brief rather than making it a biography. |
+| Need → Task bridge | Ask “What is arguably the most used tool by the orthodontist and their staff?” before the paradox; reveal “IMHO: Computers” after residents answer. The paradox then explains the significance of that answer. Retain the lecturer's question about training and the reported absence of classes. Then tell the Alex Moullas story: he asked for the “perfect software.” | Current slides 2–6; historical “Why am I here?” section and lecturer's account. This explains the speaker's involvement after the audience has a reason to care. |
+| Task | Deliver the task aloud at the end of Alex's story: “Today, I want to show you why these problems persist—and what clinical informatics already offers to address them.” No separate Task slide. Building perfect software is the story's request, not what the lecture promises. | M1's agreed awareness/orientation role. Keep the personal story brief rather than making it a biography. |
 | Main message | Use the linked approved M1 sentence. | Main-messages document. |
 | Preview | “We will examine what gets in the way of sharing records, keeping your clinical work and reusing data for research and AI—and how clinical informatics can help.” | Announces the three body points, not another problem exposition. |
 | Body | Develop the three points through stories, mechanisms and brief introductions to alternatives; finish with the synthesis above. | Revisit the opening photograph to explain it, rather than repeating the opening question as a new hook. |
@@ -269,9 +269,9 @@ These are proposed deck changes recorded here, **not applied**:
 
 - **Opening:** make the screen-photograph slide the first spoken moment, with its
   question unchanged. Use a brief problem overview next, not the full body.
-- **Paradox:** place it after the three needs, as the bridge toward the lecture's
-  task. The most-used-tool and patient-journey material can support that contrast;
-  it does not all need separate treatment before the body.
+- **Paradox:** after the three needs, restore the most-used-tool question as its
+  own slide immediately before the paradox. The paradox explains the answer;
+  patient-journey material can support that explanation orally.
 - **Alex story:** the historical slide is available for adaptation. Its existing
   portrait with a toothpick is the image recalled by the lecturer and can accompany
   the story; no separate lecture photograph is needed. Do not imply this material
