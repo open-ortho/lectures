@@ -104,7 +104,7 @@ those challenges remains to be designed; no activity or homework is approved her
 - **Types:** distinguish acquired/source records from processed outputs such as
   measurements, annotations, analyses and treatment plans. Both matter.
 - **Storage:** explain how databases, file systems and network shares relate to
-  where records are held and what an application displays.
+  where records are held and what an application displays. Talk about backups.
 - **Transfer:** distinguish people moving files through email, Dropbox or social
   media from systems exchanging usable clinical information. Those services also
   use standard network protocols; M3 explains the clinical standards.
@@ -134,5 +134,29 @@ clinical content or training residents as system administrators.
 
 ## M4 — Candidate main message
 
-> Choose software by demonstrated data reuse and the freedom to change tools,
-> not by promises or standards logos.
+> You can gain control over your clinical data one practical step at a time,
+> through informed software choices, vendor conversations and existing tools.
+
+### Supporting notes
+
+- **Choose and challenge:** ask vendors to demonstrate export and reuse in
+  another tool, not just import and analysis. Ask what happens when you leave.
+- **Start small:** use available tools and enable standards-based exchange where
+  already supported; begin with a useful, achievable improvement rather than
+  replacing the whole clinical system.
+- **Retain your own copy:** a clinic-controlled DICOM archive for imaging or a
+  FHIR server for supported clinical records can sit alongside vendor software.
+  The vendor can keep its own copy and internal representation while the clinic
+  retains records accessible through standard formats and interfaces.
+- **Make that control real:** check which source records and processed work are
+  included, how copies stay current and how another tool can use them. Arrange
+  permissions, backups and technical support; residents need not run servers
+  themselves. A second server does not automatically supply complete, synchronized
+  copies.
+- **Participate:** clinicians can contribute needs and use cases to standards
+  development; invite those interested to join, without requiring coding skills.
+
+The clinic-controlled server example uses [DICOM storage and retrieval services](https://www.dicomstandard.org/using/dicomweb)
+and [FHIR clinical-record storage and exchange](https://hl7.org/fhir/storage.html).
+It is an option for building independence, not a claim that every vendor supports
+the required exchange or that either standard covers all clinical work.
