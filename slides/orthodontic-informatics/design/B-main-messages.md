@@ -4,8 +4,8 @@ This document develops one course-level message and one message for each of the
 four modules, using the [course framework](A-five-questions.md). Each module's
 message should contribute to the course-level message, not merely name its topic.
 
-**Status:** the lecturer has supplied the course-level intent below. The proposed
-wording remains a draft; individual module messages have not yet been selected.
+**Status:** the lecturer has supplied the course-level intent and module roles.
+The course and module message candidates remain drafts for lecturer review.
 These decisions do not approve a presenter script, slide revision or activity.
 
 ## What counts as a main message
@@ -73,13 +73,24 @@ The lecturer identified permissions, connectors and integration as practical
 challenges of connecting AI to data. How to demonstrate the potential and explain
 those challenges remains to be designed; no activity or homework is approved here.
 
-## M1 — Message not yet selected
+## M1 — Candidate main message
 
-The framework assigns M1 problem awareness and orientation. Its main message
-remains to be established with the lecturer.
+> Most dental software solutions unnecessarily impose manual work and restrict
+> clinicians’ freedom through vendor lock-in; clinical informatics offers ways to
+> reduce these constraints.
 
-## M2 — Message not yet selected
+## M2 — Candidate main message
 
-## M3 — Message not yet selected
+> Knowing how clinical data is created, structured, stored and exchanged helps
+> you find, preserve and reuse both acquired records and the clinical work you
+> create.
 
-## M4 — Message not yet selected
+## M3 — Candidate main message
+
+> By contributing clinical requirements to shared open standards, clinicians can
+> help different vendors build software that works together.
+
+## M4 — Candidate main message
+
+> Choose software by demonstrated data reuse and the freedom to change tools,
+> not by promises or standards logos.
