@@ -4,10 +4,9 @@ Module 1 introduces why clinical records need to remain usable across people,
 software and changes of system. It covers sharing, integration, repeated manual
 work and the risk of losing access to clinical work when changing software.
 
-## Comparison decks
+## Presentation
 
-- [Original deck](index.html) — retained unchanged for comparison.
-- [Revised deck](revised/index.html) — implements the current
+- [Open the deck](revised/index.html) — implements the current
   [M1 slide plan](design/D-slides.md), with embedded speaker cues.
 - [Revised-deck guide](revised/README.md) — preview URLs, presenter-view use and
   editing boundaries.
@@ -69,7 +68,7 @@ confirmed with this cohort.
 
 ## Deck and maintenance
 
-- [Open the deck](index.html).
+- [Open the deck](revised/index.html).
 - Course design: [shared framework and method](../design/README.md).
 - M1 design: [main message](design/B-main-messages.md) and
   [argument draft](design/C-arguments.md); [slide plan](design/D-slides.md).

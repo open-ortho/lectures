@@ -44,10 +44,10 @@ class OrthoEvents(unittest.TestCase):
                        if tag == "a" and "slides/" in attrs.get("href", "")]
         self.assertEqual(slide_links, [
             ("../../slides/orthodontic-informatics/module1/revised/", "event-primary"),
-            ("../../slides/orthodontic-informatics/module1/index.html", "event-secondary"),
         ])
-        self.assertIn("View revised slides", page.visible)
-        self.assertIn("Original slides (comparison)", page.visible)
+        self.assertIn("View slides", page.visible)
+        self.assertNotIn("revised slides", page.visible.lower())
+        self.assertNotIn("Original slides", page.visible)
         self.assertNotIn("Slides are being prepared.", page.visible)
 
     def test_module3_records_supplied_presentation_time(self):
@@ -103,8 +103,7 @@ class OrthoEvents(unittest.TestCase):
             guide = (directory / "README.md").read_text()
             self.assertIn("../README.md", guide)
             if directory == M1:
-                self.assertIn("revised deck", guide)
-                self.assertIn("original deck", guide)
+                self.assertIn("without public navigation links", guide)
                 self.assertIn("not access control", guide)
             else:
                 self.assertIn("evolving", guide)

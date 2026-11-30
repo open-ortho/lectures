@@ -19,7 +19,7 @@ EVENTS = [
 
 
 class CatalogEvents(unittest.TestCase):
-    def test_module1_event_row_links_both_slide_versions(self):
+    def test_module1_event_row_links_current_slides_without_version_labels(self):
         page = parsed(ROOT / 'index.html')
         row = next(row for row in page.all('tr')
                    if any(node.attrs.get('href') ==
@@ -27,8 +27,7 @@ class CatalogEvents(unittest.TestCase):
                           for node in row.all('a')))
         links = [(normalized(node), node.attrs['href']) for node in row.all('a')]
         self.assertEqual(links[1:], [
-            ('View revised slides', 'slides/orthodontic-informatics/module1/revised/'),
-            ('Original slides (comparison)', 'slides/orthodontic-informatics/module1/index.html'),
+            ('View slides', 'slides/orthodontic-informatics/module1/revised/'),
         ])
 
     def test_catalog_lists_dated_events_separately_from_courses_and_decks(self):

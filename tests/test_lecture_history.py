@@ -48,7 +48,7 @@ ARCHIVE = {
     'case-2024-10-11-year1': (
         '2024-10-11', '2024-10-11-case-orthodontic-informatics-year1',
         COURSE_TITLE, CASE, 'First-year orthodontic residents',
-        'slides/orthodontic-informatics/module1/index.html'),
+        'slides/orthodontic-informatics/module1/revised/'),
     'case-2024-10-11-year2': (
         '2024-10-11', '2024-10-11-case-orthodontic-informatics-year2',
         COURSE_TITLE, CASE, 'Second-year orthodontic residents',
@@ -57,7 +57,7 @@ ARCHIVE = {
         '2025-01-21', '2025-01-21-aao-soe-informatics-education',
         'Integrating Clinical Informatics into Orthodontic Education', SOE,
         'Orthodontic educators; AAO Society of Educators webinar audience',
-        'slides/orthodontic-informatics/module1/index.html'),
+        'slides/orthodontic-informatics/module1/revised/'),
     'aao-soe-2025-02-18': (
         '2025-02-18', '2025-02-18-aao-soe-informatics-standards',
         'Integrating Clinical Informatics and Standards', SOE,
@@ -66,7 +66,7 @@ ARCHIVE = {
         '2025-10-10', '2025-10-10-case-orthodontic-informatics',
         'Orthodontic informatics for second-year residents', CASE,
         'Second-year orthodontic residents',
-        'slides/orthodontic-informatics/module1/index.html'),
+        'slides/orthodontic-informatics/module1/revised/'),
     'trieste-2025-11-12': (
         '2025-11-12', '2025-11-12-trieste-clinical-informatics',
         'Clinical informatics and interoperability in dental practice',

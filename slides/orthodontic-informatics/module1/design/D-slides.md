@@ -30,6 +30,8 @@ this document, and these cues are not loaded into Reveal's presenter view.
 
 ## Proposed slide sequence
 
+**Slide-text review:** slides 1 and 2 approved; slides 3–28 await individual review.
+
 Only the **slide text** column is projected. Bold-keyed cues and timings belong in
 the presenter's notes. A “proposed simple visual” is an implementation task, not
 an existing asset; no new media filename is assumed.
