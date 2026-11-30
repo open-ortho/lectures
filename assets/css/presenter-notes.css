@@ -1,0 +1,88 @@
+/* Shared read-aloud script styling; load inside each notes block. */
+.pn-say {
+    line-height: 1.45;
+    margin: 0.75em 0;
+}
+
+.pn-say::before {
+    content: "SAY: ";
+    font-weight: bold;
+}
+
+:is(.pn-action, .pn-pause, .pn-point, .pn-next-fragment, .pn-next-slide, .pn-remain-silent, .pn-questions) {
+    margin: 0.75em 0 0.75em 0.6em;
+    padding: 0.4em 0.6em;
+    border-left: 3px solid #666;
+    background: #eee;
+    color: #222;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.pn-meta {
+    font-size: 0.7em;
+    color: #555;
+    font-style: italic;
+}
+
+.pn-action::before,
+.pn-meta::before {
+    content: "[";
+}
+
+.pn-pause::before {
+    content: "[PAUSE: ";
+}
+
+.pn-point::before {
+    content: "[POINT: ";
+}
+
+.pn-next-fragment::before {
+    content: "[NEXT FRAGMENT: ";
+}
+
+.pn-next-slide::before {
+    content: "[NEXT SLIDE: ";
+}
+
+.pn-next-slide:empty::before {
+    content: "[NEXT SLIDE";
+}
+
+.pn-remain-silent::before {
+    content: "[REMAIN SILENT: ";
+}
+
+.pn-questions::before {
+    content: "[QUESTIONS: ";
+}
+
+:is(.pn-action, .pn-pause, .pn-point, .pn-next-fragment, .pn-next-slide, .pn-remain-silent, .pn-questions)::after,
+.pn-meta::after {
+    content: "]";
+}
+
+.pn-reference {
+    margin-top: 1em;
+    padding-top: 0.5em;
+    border-top: 1px solid #aaa;
+    font-size: 0.85em;
+}
+
+.pn-reference > summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.pn-reference > summary::before {
+    content: "[REFERENCE: ";
+}
+
+.pn-reference > summary:empty::before {
+    content: "[REFERENCE";
+}
+
+.pn-reference > summary::after {
+    content: "]";
+}

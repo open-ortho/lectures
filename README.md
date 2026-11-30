@@ -102,6 +102,13 @@ readability, a room reservation, or a rehearsed delivery duration.
 
 ## Adding a lecture or event
 
+Every new lecture includes embedded, read-aloud presenter notes: a fallback
+for a lecturer who loses the thread, cannot remember what to say or experiences
+panic while presenting. The notes supply complete spoken explanations and
+clearly distinguish silent stage directions and internal references. They also
+support preparation and rehearsal, rather than merely repeating slide bullets.
+Follow the full [lecture-note authoring format in AGENTS.md](AGENTS.md#lecture-notes-read-aloud-fallback).
+
 1. Decide whether to reuse an existing deck or create a new deck for a different
    subject or audience. For a new deck, create a folder under `slides/` with its
    entry point, content, and guide. Keep the reusable title and abstract together

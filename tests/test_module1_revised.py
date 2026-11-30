@@ -46,9 +46,10 @@ class RevisedModule1(unittest.TestCase):
         self.assertNotIn('slides/lecture-task.html', references)
         document = parsed(DECK / references[alex])
         notes = next(document.all('aside'))
-        final = list(notes.all('li'))[-1]
+        final = [node for node in notes.all('p')
+                 if node.attrs.get('class') == 'pn-say'][-1]
         self.assertIn('Today, I want to show you why these problems persist',
-                      normalized(next(final.all('strong'))))
+                      normalized(list(final.all('strong'))[-1]))
 
     def test_timing_and_presenter_notes_follow_the_plan(self):
         references = [node.attrs['data-external-replace']
@@ -70,7 +71,7 @@ class RevisedModule1(unittest.TestCase):
                          if 'notes' in node.attrs.get('class', '').split()]
                 self.assertEqual(len(notes), 1)
                 self.assertIn(start, normalized(notes[0]))
-                self.assertTrue(list(notes[0].all('li')))
+                self.assertTrue(list(notes[0].all('p')))
         self.assertEqual(elapsed, 45 * 60)
 
     def test_opening_and_main_message_preserve_approved_wording(self):
@@ -123,7 +124,7 @@ class RevisedModule1(unittest.TestCase):
         notes = normalized(next(document.all('aside')))
         self.assertIn('So surely you must have had dozens of classes on computers '
                       'throughout your education, undergrad, dental school, and now, right?', notes)
-        self.assertIn('shake their heads', notes)
+        self.assertIn('shaken their heads', notes)
         self.assertIn('zero', notes)
         self.assertIn('residents', notes)
 
@@ -159,8 +160,8 @@ class RevisedModule1(unittest.TestCase):
         self.assertIn('More images?', normalized(repeat))
         self.assertIn('Repeat finding, extraction and file selection', normalized(repeat))
         notes = normalized(next(document.all('aside')))
-        self.assertIn('Adding the contact is only needed if they are missing', notes)
-        self.assertIn('Sending does not remove the local copy', notes)
+        self.assertIn('adding that contact only if missing', notes)
+        self.assertIn('Sending it does not remove that local copy', notes)
 
     def test_ada_slides_lead_with_the_association_and_preserve_topic_subtitles(self):
         slides = {
@@ -212,11 +213,60 @@ class RevisedModule1(unittest.TestCase):
                     for attribute in ('src', 'data-background-image'):
                         if attribute in node.attrs:
                             self.assertIn(Path(node.attrs[attribute]).name, row[4])
-                for note in next(document.all('aside')).all('li'):
+                notes = next(document.all('aside'))
+                cues = [node for node in notes.children if hasattr(node, 'tag')
+                        and node.tag == 'p'] + list(notes.all('li'))
+                for note in cues:
                     cue = normalized(note)
                     plain = re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', row[5])
-                    plain = re.sub(r'<[^>]+>', ' ', plain).replace('**', '')
-                    self.assertIn(cue, ' '.join(plain.split()))
+                    plain = normalized(Document(plain.replace('**', '')).root)
+                    self.assertIn(cue, plain)
+
+    def test_presenter_scripts_separate_speech_actions_and_reference(self):
+        references = [node.attrs['data-external-replace']
+                      for node in parsed(DECK / 'index.html').all('section')
+                      if 'data-external-replace' in node.attrs]
+        action_classes = {'pn-pause', 'pn-point', 'pn-next-fragment', 'pn-next-slide',
+                          'pn-remain-silent', 'pn-questions', 'pn-action'}
+        for number, reference in enumerate(references, 1):
+            with self.subTest(slide=number):
+                document = parsed(DECK / reference)
+                notes = next(document.all('aside'))
+                children = [node for node in notes.children if hasattr(node, 'tag')]
+                link = children.pop(0)
+                self.assertEqual(link.tag, 'link')
+                self.assertEqual(link.attrs.get('rel'), 'stylesheet')
+                self.assertEqual(link.attrs.get('href'), '/lectures/assets/css/presenter-notes.css')
+                self.assertEqual(children[0].attrs.get('class'), 'pn-meta')
+                self.assertNotIn('INTERNAL', normalized(children[0]))
+                self.assertNotIn('SAY =', normalized(children[0]))
+                self.assertEqual(children[-1].tag, 'details')
+                self.assertEqual(children[-1].attrs.get('class'), 'pn-reference')
+                self.assertNotIn('open', children[-1].attrs)
+                summary = next(children[-1].all('summary'))
+                self.assertEqual(normalized(summary), '')
+                self.assertEqual(summary.attrs.get('aria-label'), 'Reference')
+                self.assertFalse(any('style' in node.attrs for node in notes.all()))
+                script = children[1:-1]
+                speech = [node for node in script if node.attrs.get('class') == 'pn-say']
+                self.assertEqual(bool(speech), number != 1)
+                actions = [node for node in script if node.attrs.get('class') in action_classes]
+                self.assertTrue(actions)
+                for node in script:
+                    self.assertEqual(node.tag, 'p')
+                    self.assertIn(node.attrs.get('class'), {'pn-say', *action_classes})
+                    text = normalized(node)
+                    self.assertNotRegex(text, r'^(?:SAY|PAUSE|POINT|NEXT SLIDE|NEXT FRAGMENT|QUESTIONS):')
+                    self.assertFalse(text.startswith('['))
+                fragment_cues = [node for node in actions
+                                 if node.attrs.get('class') == 'pn-next-fragment']
+                fragments = [node for node in document.all()
+                             if 'fragment' in node.attrs.get('class', '').split()]
+                self.assertEqual(len(fragment_cues), len(fragments))
+                self.assertEqual(script[-1].attrs.get('class'),
+                                 'pn-questions' if number == len(references) else 'pn-next-slide')
+                if number not in (1, len(references)):
+                    self.assertEqual(script[-1].text(), '')
 
     def test_oecd_sequence_asks_before_explaining_and_precedes_review(self):
         references = [node.attrs['data-external-replace']
@@ -258,6 +308,12 @@ class RevisedModule1(unittest.TestCase):
         self.assertIn('Organisation for Economic Co-operation and Development', introduction)
         self.assertIn('60-page', introduction)
         self.assertIn('Not a study of dental vendors', introduction)
+        for phrase in ('founded in 1961', 'European governments, the US and Canada',
+                       'Marshall Plan', 'Cold War', 'funded by member governments',
+                       'competition-policy staff', 'government delegates and invited experts',
+                       '9 June', 'no paper-specific funder is disclosed',
+                       'European Commission', 'UK competition authority'):
+            self.assertIn(phrase, introduction)
 
 
 if __name__ == '__main__':

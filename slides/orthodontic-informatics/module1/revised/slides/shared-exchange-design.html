@@ -17,13 +17,20 @@
     </div>
     <p class="m1-context">One implementation per product, reusable with compatible partners</p>
     <aside class="notes">
-        <p>35:00 · Body — synthesis answering all three problems · 1.5 min</p>
-        <ul>
-            <li><strong>1.5 min — common route:</strong> vendors can implement shared representations and exchange requirements, reusing that implementation with compatible partners instead of building a separate bridge for each pair.</li>
-            <li><strong>All three:</strong> exchange the record with context; carry usable clinical work between tools; retrieve interpretable inputs for authorized research/AI.</li>
-            <li><strong>Scope:</strong> DICOM is the imaging example, not a complete answer for every orthodontic plan. Broader clinical standards address other information; M3 develops that route. Implementations must cover the actual workflow and be tested—standards are not self-executing guarantees.</li>
-            <li><strong>Read the mechanism:</strong> A–B and A–C have separate bridges on the left. On the right, A reuses its implementation; B and C each implement compatible requirements. One implementation per product, not one universal program.</li>
-            <li><strong>Source basis:</strong> <a href="/lectures/slides/orthodontic-informatics/module1/design/C-arguments.md">M1 argument synthesis</a>, <a href="/lectures/slides/orthodontic-informatics/module1/slides/problem-2.html">clinical-work continuity</a> and the preceding imaging excerpts.</li>
-        </ul>
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">35:00 · Body — synthesis answering all three problems · planned allowance 90 seconds.</p>
+        <p class="pn-say">Here is the common route through our three problems. Products can use shared ways of representing information and shared requirements for exchanging it. Each vendor still has to write working software, but it can reuse that work with compatible partners.</p>
+        <p class="pn-point">Compare the two partner-specific bridges on the left with the shared implementations on the right.</p>
+        <p class="pn-say">On the left, product A has a separate bridge to B and another to C. Those bridges are the software that translates between each pair. On the right, each product has software that follows the shared requirements. A can reuse that software with both B and C. That means one reusable implementation per product, not one universal program for everyone.</p>
+        <p class="pn-say">This can support all three needs: exchange records with context, carry usable measurements and plans between tools, and retrieve interpretable inputs for authorized research and AI.</p>
+        <p class="pn-say">DICOM is our imaging example, not a complete answer for every orthodontic plan. Broader clinical standards address other information; we will develop those in module three. The implementations must cover the actual workflow and be tested. A published standard does not make exchange happen by itself. That leaves an important question about why vendors would adopt it.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <ul>
+                <li><a href="/lectures/slides/orthodontic-informatics/module1/design/C-arguments.md">M1 argument synthesis</a>, <a href="/lectures/slides/orthodontic-informatics/module1/slides/problem-2.html">clinical-work continuity</a> and the preceding imaging excerpts.</li>
+                <li>The illustration contrasts pair-specific bridges with reusable compatible implementations, not measured integration costs. Versions, supported information and operations, configuration and testing remain relevant; custom bridges may also share code.</li>
+            </ul>
+        </details>
     </aside>
 </section>

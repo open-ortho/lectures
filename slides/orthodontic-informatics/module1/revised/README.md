@@ -22,6 +22,43 @@ to open presenter view. This is distinct from the earlier
 [`PRESENTER-SCRIPT.md`](../PRESENTER-SCRIPT.md), which remains unchanged and does
 not govern the revised deck.
 
+### Read-aloud script and stage directions
+
+The embedded notes use a theatrical-script convention adapted for this lecture:
+
+- **SAY:** complete sentences the lecturer can read aloud if the thread is lost.
+  Spoken paragraphs remain in delivery order, including recovery transitions.
+- *[PAUSE: …]*, *[NEXT FRAGMENT: …]* and *[NEXT SLIDE: …]*: italic, bracketed
+  stage directions in a shaded block. Perform
+  these silently: pause, invite responses, point to a visual, reveal the next
+  fragment or advance to the next slide. **NEXT FRAGMENT** keeps the current
+  slide; **NEXT SLIDE** leaves it. Audience responses are not scripted facts.
+- *[00:00 · …]*: timing and structural role only, not spoken text.
+  The timing remains an allowance, not a command
+  to rush the script. The notation is explained here, not repeated on every slide.
+- **[REFERENCE]**: a silent, collapsed section containing citations,
+  editorial boundaries and preparation material. Expand it for preparation;
+  essential spoken explanations and actions are outside it.
+
+Read **SAY** paragraphs in sequence and carry out the intervening directions.
+The silent pre-start title has no spoken paragraph; the first spoken words remain
+the photograph question on slide 2. Source qualifications needed by the audience
+are expressed as spoken sentences, not hidden only in the reference section.
+This is a fallback and rehearsal aid, not a requirement to memorize or read every
+word. Rehearse the full script and interactions before relying on its planned
+duration. All 32 slides use generic `pn-*` classes and the shared
+[`presenter-notes.css`](../../../../assets/css/presenter-notes.css), linked inside
+each notes block so the stylesheet loads in Reveal's separate presenter window.
+CSS generates SAY, action names, reference labels, brackets and italics; the HTML
+contains content only. Standard action classes are `pn-pause`, `pn-point`,
+`pn-next-fragment`, `pn-next-slide`, `pn-remain-silent` and `pn-questions`;
+these label directions but do not execute them. Generated labels are absent from
+plain-text exports; the reference summary has an accessible name.
+An empty `pn-next-slide` displays **[NEXT SLIDE]**; specific directions remain
+where the lecturer needs them. An empty reference summary displays **[REFERENCE]**;
+its expandable source notes remain authored content. No vendored notes plugin is
+modified.
+
 `index.html` lists the slide order, `slides/*.html` holds slide text and speaker
 notes, and `deck.css` contains styles scoped to this comparison deck. The deck
 uses the existing course loader, Reveal plugins and night theme. Follow-up
@@ -42,7 +79,14 @@ Organisation for Economic Co-operation and Development as a single fragment on
 that same slide. The source is [OECD (2021), *Data portability,
 interoperability and digital platform competition*](https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/10/data-portability-interoperability-and-competition_f09a402e/73a083a9-en.pdf),
 a 60-page PDF including front matter and references, with [About the OECD](https://www.oecd.org/en/about.html)
-for the organisation's introduction. The selected summary covers the foreword
+for further background. The introduction now gives the OECD's 1961 government
+founders, Marshall Plan and Cold War context, purpose and member-government
+funding. It also identifies the paper's policy-staff authorship, June 2021
+Competition Committee audience and purpose, undisclosed paper-specific funding,
+and verified later references in European Commission and UK competition-authority
+analysis. These examples establish subsequent use, not a citation count or a claim
+of wide citation. Detailed provenance links sit in the internal reference notes.
+The selected summary on the following slides covers the foreword
 and definitions (p. 3, pp. 10–13), incentives and coordination (p. 14), complementary
 services and entry (pp. 20–21), risks (pp. 22–24), and implementation and conclusions
 (pp. 45–49). It does not summarize the full paper or establish dental-vendor

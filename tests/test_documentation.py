@@ -17,6 +17,24 @@ GUIDES = (ROOT / 'README.md', DECK / 'README.md', EVENT / 'README.md',
 
 
 class Documentation(unittest.TestCase):
+    def test_new_lectures_require_read_aloud_fallback_notes(self):
+        readme = (ROOT / 'README.md').read_text()
+        agents = (ROOT / 'AGENTS.md').read_text()
+        self.assertIn('Every new lecture includes', readme)
+        self.assertIn('panic', readme)
+        self.assertIn('AGENTS.md#lecture-notes-read-aloud-fallback', readme)
+        self.assertIn('## Lecture notes: read-aloud fallback', agents)
+        for phrase in ('<aside class="notes">', 'CSS supplies SAY', 'pn-pause',
+                       'pn-next-fragment', 'pn-next-slide',
+                       'aria-label="Reference"', 'complete sentences',
+                       'presenter window', 'inside every notes block',
+                       'presenter-notes.css', 'pn-say', 'pn-action', 'pn-reference'):
+            self.assertIn(phrase, agents)
+        section = agents.split('## Lecture notes: read-aloud fallback\n', 1)[1].split('\n## ', 1)[0]
+        self.assertNotIn('style=', section)
+        self.assertNotIn('m1-', section)
+        self.assertLess(len(section.splitlines()), 35)
+
     def test_shared_event_guide_explains_activation_and_maintenance(self):
         source = ROOT / 'events/README.md'
         self.assertTrue(source.is_file(), 'Document the shared event layout')
