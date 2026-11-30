@@ -5,7 +5,8 @@ four modules, using the [course framework](A-five-questions.md). Each module's
 message should contribute to the course-level message, not merely name its topic.
 
 **Status:** the lecturer has supplied the course-level intent and module roles.
-The course and module message candidates remain drafts for lecturer review.
+M1–M3 main messages are lecturer-approved; the course-level and M4 messages
+remain candidates. Supporting notes summarize the lecturer's intended meaning.
 These decisions do not approve a presenter script, slide revision or activity.
 
 ## What counts as a main message
@@ -73,22 +74,63 @@ The lecturer identified permissions, connectors and integration as practical
 challenges of connecting AI to data. How to demonstrate the potential and explain
 those challenges remains to be designed; no activity or homework is approved here.
 
-## M1 — Candidate main message
+## M1 — approved main message
 
 > Most dental software solutions unnecessarily impose manual work and restrict
 > clinicians’ freedom through vendor lock-in; clinical informatics offers ways to
 > reduce these constraints.
 
-## M2 — Candidate main message
+### Supporting notes
+
+- Use stories and present-day situations to reveal avoidable manual work and
+  vendor lock-in, then introduce the available clinical-informatics approaches.
+- Make lost independence tangible: can clinicians reuse their records and
+  continue their clinical work in another tool?
+- M1 establishes awareness and orientation; practical actions come in M4.
+
+## M2 — approved main message
 
 > Knowing how clinical data is created, structured, stored and exchanged helps
 > you find, preserve and reuse both acquired records and the clinical work you
 > create.
 
-## M3 — Candidate main message
+### Supporting notes
 
-> By contributing clinical requirements to shared open standards, clinicians can
-> help different vendors build software that works together.
+- **Value:** understand the value/importance of data: not obvious for everyone.
+  that its usable clinical data supports decisions; the software is a means of
+  working with it, the software is not what clinicians ultimately need to
+  preserve; because you directly pay for the software and not for the data, it
+  feels like its the other way around
+- **Types:** distinguish acquired/source records from processed outputs such as
+  measurements, annotations, analyses and treatment plans. Both matter.
+- **Storage:** explain how databases, file systems and network shares relate to
+  where records are held and what an application displays.
+- **Transfer:** distinguish people moving files through email, Dropbox or social
+  media from systems exchanging usable clinical information. Those services also
+  use standard network protocols; M3 explains the clinical standards.
+
+The focus is how data is created, structured and handled—not interpreting its
+clinical content or training residents as system administrators.
+
+## M3 — approved main message
+
+> Knowing how clinical data standards work and are developed helps you use
+> them—and understand why open standards are the way forward for storing and
+> exchanging your data.
+
+### Supporting notes
+
+- Distinguish proprietary formats and connections from shared open standards;
+  establish implementing open standards as the sustainable way forward, not
+  merely one equally attractive option.
+- Teach the relevant standards' names and essential building blocks—enough to
+  recognize, request and use them, not become technical experts. E.g. DICOM
+  Studies vs Series vs Instance, Accession Numbers, terminology they need to
+  know to work with it; terminology that they will be able to re-use for the
+  rest of their career
+- Explain how standards are developed in M3: they all start from
+  clinicians/domain experts. Formal invitation to participate will go in M4, so
+  mention it, but no need for details.
 
 ## M4 — Candidate main message
 
