@@ -19,6 +19,18 @@ EVENTS = [
 
 
 class CatalogEvents(unittest.TestCase):
+    def test_module1_event_row_links_both_slide_versions(self):
+        page = parsed(ROOT / 'index.html')
+        row = next(row for row in page.all('tr')
+                   if any(node.attrs.get('href') ==
+                          'events/2026-11-30-orthodontic-informatics-module1/'
+                          for node in row.all('a')))
+        links = [(normalized(node), node.attrs['href']) for node in row.all('a')]
+        self.assertEqual(links[1:], [
+            ('View revised slides', 'slides/orthodontic-informatics/module1/revised/'),
+            ('Original slides (comparison)', 'slides/orthodontic-informatics/module1/index.html'),
+        ])
+
     def test_catalog_lists_dated_events_separately_from_courses_and_decks(self):
         page = parsed(ROOT / 'index.html')
         self.assertEqual(normalized(next(page.all('title'))), 'Open-Ortho Lectures')

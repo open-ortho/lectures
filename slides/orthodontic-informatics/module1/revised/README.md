@@ -1,8 +1,9 @@
 # Revised M1 comparison deck
 
 This parallel deck implements the [M1 slide plan](../design/D-slides.md). The
-[original 26-slide deck](../index.html) remains unchanged for comparison; course
-and event links still lead to that original deck.
+[original 26-slide deck](../index.html) remains unchanged for comparison. The course
+index and November 30 event page lead to this revised deck and retain labeled
+comparison links to the original; earlier event links are unchanged.
 
 - [Open the revised deck](index.html).
 - [Read the approved M1 message](../design/B-main-messages.md) and
