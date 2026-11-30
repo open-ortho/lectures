@@ -12,6 +12,8 @@ optional reading or assets.
 - **B — Messages:** [main messages](B-main-messages.md) records the lecturer's
   course-level intent and draft wording. Establish each module's contribution
   before developing supporting arguments and slide-level messages.
+- **C — Arguments:** [arguments](C-arguments.md), with a reference to the
+  [M1 argument draft](../module1/design/C-arguments.md).
 
 The [Doumont guide](doumont.md) summarizes the presentation method with source
 quotations and distinguishes Doumont's guidance from our course-design choices.

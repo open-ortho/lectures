@@ -1,0 +1,113 @@
+"""Revised M1 deck contracts; rendering and rehearsal are separate checks."""
+from pathlib import Path
+import re
+import unittest
+from urllib.parse import unquote, urlsplit
+
+from test_cs_lecture import normalized, parsed
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DECK = ROOT / 'slides/orthodontic-informatics/module1/revised'
+
+
+class RevisedModule1(unittest.TestCase):
+    def test_parallel_deck_loads_all_planned_slides(self):
+        entry = DECK / 'index.html'
+        self.assertTrue(entry.is_file(), 'Create the parallel deck without replacing M1')
+        references = [node.attrs['data-external-replace']
+                      for node in parsed(entry).all('section')
+                      if 'data-external-replace' in node.attrs]
+        self.assertEqual(len(references), 28)
+        for reference in references:
+            with self.subTest(reference=reference):
+                self.assertTrue((DECK / reference).is_file())
+
+    def test_timing_and_presenter_notes_follow_the_plan(self):
+        references = [node.attrs['data-external-replace']
+                      for node in parsed(DECK / 'index.html').all('section')
+                      if 'data-external-replace' in node.attrs]
+        elapsed = 0
+        for index, reference in enumerate(references):
+            with self.subTest(reference=reference):
+                document = parsed(DECK / reference)
+                sections = list(document.all('section'))
+                self.assertEqual(len(sections), 1)
+                section = sections[0]
+                start = 'Pre-start' if index == 0 else f'{elapsed // 60:02d}:{elapsed % 60:02d}'
+                self.assertEqual(section.attrs.get('data-start'), start)
+                duration = int(section.attrs['data-duration'])
+                self.assertGreaterEqual(duration, 0)
+                elapsed += duration
+                notes = [node for node in document.all('aside')
+                         if 'notes' in node.attrs.get('class', '').split()]
+                self.assertEqual(len(notes), 1)
+                self.assertIn(start, normalized(notes[0]))
+                self.assertTrue(list(notes[0].all('li')))
+        self.assertEqual(elapsed, 45 * 60)
+
+    def test_opening_and_main_message_preserve_approved_wording(self):
+        opening = parsed(DECK / 'slides/sharing-question.html')
+        self.assertEqual(normalized(opening, True), "What's wrong with sharing data this way?")
+        message = parsed(DECK / 'slides/main-message.html')
+        expected = ' '.join(re.findall(
+            r'^> (.*)$', (DECK.parent / 'design/B-main-messages.md').read_text(), re.M))
+        self.assertEqual(normalized(message, True), expected)
+
+    def test_local_assets_resolve_and_backgrounds_retain_course_opacity(self):
+        files = [DECK / 'index.html', *sorted((DECK / 'slides').glob('*.html'))]
+        for source in files:
+            for node in parsed(source).all():
+                for attribute in ('src', 'href', 'data-background-image'):
+                    value = node.attrs.get(attribute)
+                    if not value:
+                        continue
+                    parts = urlsplit(value)
+                    if parts.scheme or parts.netloc or not parts.path:
+                        continue
+                    path = unquote(parts.path)
+                    if path.startswith('/lectures/'):
+                        target = ROOT / path.removeprefix('/lectures/')
+                    else:
+                        target = DECK / path
+                    with self.subTest(source=source.name, attribute=attribute, value=value):
+                        self.assertTrue(target.exists(), str(target))
+                        if node.tag == 'img':
+                            self.assertTrue(node.attrs.get('alt'), source.name)
+                if 'data-background-image' in node.attrs:
+                    self.assertEqual(node.attrs.get('data-background-opacity'), '0.2')
+
+    def test_shared_closing_is_loaded_without_copying_its_visible_markup(self):
+        close = parsed(DECK / 'slides/close.html')
+        external = [node.attrs['data-external'] for node in close.all()
+                    if 'data-external' in node.attrs]
+        self.assertEqual(external, ['../../../open-ortho-org.html#h2, img'])
+        self.assertEqual(list(close.all('img')), [])
+
+    def test_paradox_preserves_premises_and_audience_reported_absence(self):
+        document = parsed(DECK / 'slides/clinical-informatics-paradox.html')
+        visible = normalized(document, True)
+        for phrase in ('The Clinical Informatics Paradox',
+                       'Computers are among our most-used clinical tools.',
+                       'Such training is largely absent from most medical school curricula.',
+                       'So where are all the clinical-informatics classes?'):
+            self.assertIn(phrase, visible)
+        self.assertGreaterEqual(len(list(document.all('li'))), 3)
+        notes = normalized(next(document.all('aside')))
+        self.assertIn('So surely you must have had dozens of classes on computers '
+                      'throughout your education, undergrad, dental school, and now, right?', notes)
+        self.assertIn('shake their heads', notes)
+        self.assertIn('zero', notes)
+        self.assertIn('residents', notes)
+
+    def test_clinical_work_need_reuses_the_plug_cartoon(self):
+        document = parsed(DECK / 'slides/need-work.html')
+        images = list(document.all('img'))
+        self.assertEqual(len(images), 1)
+        self.assertEqual(images[0].attrs['src'],
+                         '/lectures/assets/img/NoOrthoCompatibility_Plug.jpg')
+        self.assertTrue(images[0].attrs.get('alt'))
+
+
+if __name__ == '__main__':
+    unittest.main()

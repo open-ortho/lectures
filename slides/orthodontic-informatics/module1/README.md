@@ -4,7 +4,18 @@ Module 1 introduces why clinical records need to remain usable across people,
 software and changes of system. It covers sharing, integration, repeated manual
 work and the risk of losing access to clinical work when changing software.
 
-## Proposed teaching frame
+## Comparison decks
+
+- [Original deck](index.html) — retained unchanged for comparison.
+- [Revised deck](revised/index.html) — implements the current
+  [M1 slide plan](design/D-slides.md), with embedded speaker cues.
+- [Revised-deck guide](revised/README.md) — preview URLs, presenter-view use and
+  editing boundaries.
+
+The following AI-centered frame describes the earlier companion proposal, not
+the revised deck.
+
+## Earlier proposed teaching frame
 
 **Status: documentation-only proposal, not presentation-readiness approval.** The
 [companion presenter script](PRESENTER-SCRIPT.md) proposes an AI-centered narrative
@@ -59,8 +70,12 @@ confirmed with this cohort.
 ## Deck and maintenance
 
 - [Open the deck](index.html).
-- [Use the companion script](PRESENTER-SCRIPT.md), especially its delivery warnings
-  and proposed visible corrections.
+- Course design: [shared framework and method](../design/README.md).
+- M1 design: [main message](design/B-main-messages.md) and
+  [argument draft](design/C-arguments.md); [slide plan](design/D-slides.md).
+- [Earlier companion script proposal](PRESENTER-SCRIPT.md), including its delivery
+  warnings and proposed visible corrections; its hook, message and timing have
+  not been reconciled with the current M1 design.
 - Preview and test instructions: [repository guide](../../../README.md#editing-and-local-preview).
 - On the machine running the local server, the deck URL is
   `http://127.0.0.1:54385/lectures/slides/orthodontic-informatics/module1/`.

@@ -76,17 +76,7 @@ those challenges remains to be designed; no activity or homework is approved her
 
 ## M1 — approved main message
 
-> Most dental software solutions unnecessarily impose manual work and restrict
-> clinicians’ freedom through vendor lock-in; clinical informatics offers ways to
-> reduce these constraints.
-
-### Supporting notes
-
-- Use stories and present-day situations to reveal avoidable manual work and
-  vendor lock-in, then introduce the available clinical-informatics approaches.
-- Make lost independence tangible: can clinicians reuse their records and
-  continue their clinical work in another tool?
-- M1 establishes awareness and orientation; practical actions come in M4.
+See the [M1 approved main message and supporting notes](../module1/design/B-main-messages.md#m1--approved-main-message).
 
 ## M2 — approved main message
 
