@@ -144,9 +144,11 @@ not yet been selected. Do not assume laptops are required for every lecture.
 Keep the specific presentation date, room and calendar details in the associated
 event record rather than treating them as permanent course-design constraints.
 
-## Boundary before B — messages
+## Boundary with B — messages
 
-The framework above is accepted. The course-level message, individual module
-messages, supporting arguments and slide messages are **not yet agreed**. Continue
-with the lecturer's interview to collect those decisions; do not promote earlier
-agent-proposed wording into an approved message.
+The framework above is accepted. The [main messages](B-main-messages.md) document
+records the lecturer's course-level intent and distinguishes draft wording from
+selected messages. Individual module messages, supporting arguments and slide
+messages are **not yet agreed**. Continue with the lecturer's interview to collect
+those decisions; do not promote earlier agent-proposed wording into an approved
+message.

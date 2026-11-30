@@ -30,7 +30,7 @@ session; existing script allocations have not yet been reconciled with this targ
 ## Course design
 
 [Course design](design/README.md) holds the authoring inputs for the lectures.
-The [course framework](design/course-framework.md) records the approved Why, Who,
+The [course framework](design/A-five-questions.md) records the approved Why, Who,
 What, When and Where. Course and module messages will be collected next.
 
 ## Reusable chapter footer (opt-in)

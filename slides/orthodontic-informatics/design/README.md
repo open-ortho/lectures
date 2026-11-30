@@ -7,14 +7,14 @@ optional reading or assets.
 
 ## Design sequence
 
-- **A — Framework:** [approved course framework](course-framework.md), organized around
+- **A — Framework:** [approved course framework](A-five-questions.md), organized around
   purpose, audience, content, time and setting.
-- **B — Messages:** not yet collected or approved. Next, establish the course-level
-  message and each module's contribution before developing supporting arguments
-  and slide-level messages.
+- **B — Messages:** [main messages](B-main-messages.md) records the lecturer's
+  course-level intent and draft wording. Establish each module's contribution
+  before developing supporting arguments and slide-level messages.
 
-The course-to-module message hierarchy is our application of message-centered
-presentation design, not a separate curriculum framework prescribed by Doumont.
+The [Doumont guide](doumont.md) summarizes the presentation method with source
+quotations and distinguishes Doumont's guidance from our course-design choices.
 
 Use the approved course framework to guide the next design decisions. The earlier
 [M1 companion script proposal](https://github.com/open-ortho/lectures/pull/17) remains a proposal: its
