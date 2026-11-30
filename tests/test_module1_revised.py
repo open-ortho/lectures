@@ -19,7 +19,7 @@ class RevisedModule1(unittest.TestCase):
         references = [node.attrs['data-external-replace']
                       for node in parsed(entry).all('section')
                       if 'data-external-replace' in node.attrs]
-        self.assertEqual(len(references), 28)
+        self.assertEqual(len(references), 32)
         for reference in references:
             with self.subTest(reference=reference):
                 self.assertTrue((DECK / reference).is_file())
@@ -201,7 +201,8 @@ class RevisedModule1(unittest.TestCase):
                 visible = Document(re.sub(r'<aside\b.*?</aside>', '',
                                          (DECK / reference).read_text(),
                                          flags=re.S).replace('<br>', ' ')).root
-                copy = re.sub(r'\W', '', unescape(re.sub(r'<[^>]+>', ' ', row[3])))
+                copy = re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', row[3])
+                copy = re.sub(r'\W', '', unescape(re.sub(r'<[^>]+>', ' ', copy)))
                 for node in visible.all():
                     if node.tag in ('h2', 'h3', 'p', 'span', 'li') and not any(
                             child.tag in ('h2', 'h3', 'p', 'span', 'li')
@@ -216,6 +217,47 @@ class RevisedModule1(unittest.TestCase):
                     plain = re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', row[5])
                     plain = re.sub(r'<[^>]+>', ' ', plain).replace('**', '')
                     self.assertIn(cue, ' '.join(plain.split()))
+
+    def test_oecd_sequence_asks_before_explaining_and_precedes_review(self):
+        references = [node.attrs['data-external-replace']
+                      for node in parsed(DECK / 'index.html').all('section')
+                      if 'data-external-replace' in node.attrs]
+        start = references.index('slides/shared-exchange-design.html') + 1
+        self.assertEqual(references[start:start + 5], [
+            'slides/vendor-lock-in-question.html',
+            'slides/why-vendors-restrict-exchange.html',
+            'slides/why-vendors-open-exchange.html',
+            'slides/making-exchange-work.html', 'slides/review.html',
+        ])
+        question = parsed(DECK / references[start])
+        self.assertEqual(normalized(next(question.all('h2'))),
+                         'Why do vendors lock us in—and why would they adopt open standards?')
+        fragments = [node for node in question.all()
+                     if 'fragment' in node.attrs.get('class', '').split()]
+        self.assertEqual(len(fragments), 1)
+        self.assertIn('Organisation for Economic Co-operation and Development',
+                      normalized(fragments[0]))
+        self.assertEqual(next(question.all('section')).attrs['data-duration'], '75')
+        self.assertNotIn('slides/oecd-competition.html', references)
+        notes = normalized(next(question.all('aside')))
+        for cue in ('raise your hand', '60-page paper', 'Do you know what the OECD is?'):
+            self.assertIn(cue, notes)
+        for reference in references[start:start + 4]:
+            document = parsed(DECK / reference)
+            visible = Document(re.sub(r'<aside\b.*?</aside>', '',
+                                      (DECK / reference).read_text(), flags=re.S)).root
+            visible_links = [node.attrs.get('href', '') for node in visible.all('a')]
+            self.assertTrue(any('73a083a9-en.pdf#page=' in link for link in visible_links))
+            self.assertIn('Body', next(document.all('section')).attrs['data-role'])
+        for reference in references[start + 1:start + 4]:
+            bullets = next(parsed(DECK / reference).all('ul'))
+            self.assertEqual(len(list(bullets.all('li'))), 3)
+            for bullet in bullets.all('li'):
+                self.assertIn('fragment', bullet.attrs.get('class', '').split())
+        introduction = normalized(question, True)
+        self.assertIn('Organisation for Economic Co-operation and Development', introduction)
+        self.assertIn('60-page', introduction)
+        self.assertIn('Not a study of dental vendors', introduction)
 
 
 if __name__ == '__main__':
