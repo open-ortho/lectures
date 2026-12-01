@@ -39,9 +39,16 @@ class OrthoEvents(unittest.TestCase):
             self.assertIn(text, page.visible)
         times = [attrs["datetime"] for tag, attrs in page.elements if tag == "time"]
         self.assertEqual(times, ["2026-11-30", "2026-11-30T15:00:00-05:00", "2026-11-30T16:00:00-05:00"])
-        self.assertFalse(any("slides/" in attrs.get("href", "")
-                             for tag, attrs in page.elements if tag == "a"))
-        self.assertIn("Slides are being prepared.", page.visible)
+        slide_links = [(attrs["href"], attrs.get("class", ""))
+                       for tag, attrs in page.elements
+                       if tag == "a" and "slides/" in attrs.get("href", "")]
+        self.assertEqual(slide_links, [
+            ("../../slides/orthodontic-informatics/module1/revised/", "event-primary"),
+        ])
+        self.assertIn("View slides", page.visible)
+        self.assertNotIn("revised slides", page.visible.lower())
+        self.assertNotIn("Original slides", page.visible)
+        self.assertNotIn("Slides are being prepared.", page.visible)
 
     def test_module3_records_supplied_presentation_time(self):
         self.assertTrue((M3 / "index.html").is_file(), "Module 3 presentation record missing")
@@ -96,7 +103,7 @@ class OrthoEvents(unittest.TestCase):
             guide = (directory / "README.md").read_text()
             self.assertIn("../README.md", guide)
             if directory == M1:
-                self.assertIn("only when the lecturer confirms it is ready", guide)
+                self.assertIn("without public navigation links", guide)
                 self.assertIn("not access control", guide)
             else:
                 self.assertIn("evolving", guide)

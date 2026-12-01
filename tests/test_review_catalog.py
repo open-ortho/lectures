@@ -22,7 +22,7 @@ class ReviewCatalog(unittest.TestCase):
         self.assertFalse(any(n.attrs.get('aria-labelledby') == 'presentations-heading'
                              for n in page.all('section')))
         self.assertEqual([n.attrs['href'] for n in page.all('a')], [
-            './module1/index.html', './module2/index.html',
+            './module1/revised/', './module2/index.html',
             './module3/index.html', './module4/index.html',
             'https://open-ortho.org', 'https://www.antoniomagni.com',
             'https://opensource.org/licenses/MIT',

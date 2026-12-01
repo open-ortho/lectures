@@ -46,10 +46,10 @@ the visitor must save it. Follow the
 [shared Google Calendar rules](../README.md#google-calendar-links) when updating
 the link, and retain the ICS download for other calendar applications.
 
-The announcement omits its slides link while the deck is being prepared.
-Restore the link to the [shared deck](../../slides/orthodontic-informatics/module1/)
-only when the lecturer confirms it is ready. The deck remains publicly accessible;
-removing this announcement's link is not access control or a versioned snapshot.
+The announcement's “View slides” link opens the
+[Module 1 deck](../../slides/orthodontic-informatics/module1/revised/).
+The previous deck remains at its direct URL without public navigation links.
+These are evolving decks, not versioned snapshots; removing links is not access control.
 Keep logistics here and presentation-history links in the deck guide.
 
 The intended public URL is

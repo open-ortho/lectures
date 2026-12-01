@@ -19,8 +19,8 @@ Do not create Beans configuration, task files, or generated workflow instruction
 
 ## Build, Lint, Test
 
-There is no traditional build or test pipeline. Workflow is edit + browser
-preview.
+There is no traditional slide build. Run the repository's automated checks, then
+preview changed content in a browser.
 
 ### Local Dev Server
 
@@ -73,9 +73,12 @@ defined in Mermaid frontmatter (`config:` block) inside each `.mmd`.
 
 ### Tests
 
-- No automated tests are configured.
-- “Single test” is manual verification in a browser for the specific deck or
-  index page you edited.
+- Run `python3 -m unittest discover -s tests -v` from the repository root.
+- For course chapter-navigation changes, also run
+  `node --test slides/orthodontic-informatics/chapter-nav.test.cjs`.
+- “Single-Deck Preview” above is browser verification for the specific deck or
+  index page you edited; passing automated checks does not establish readability
+  or a rehearsed delivery duration.
 
 ## Repository Structure
 
@@ -92,6 +95,42 @@ defined in Mermaid frontmatter (`config:` block) inside each `.mmd`.
 - Treat `dist/` and most of `plugin/` as vendored. Do not hand-edit.
 - Exception: `plugin/external/external.js` is project-maintained.
 - Generated diagrams live in `assets/generated/diagrams/` (not committed).
+
+## Lecture notes: read-aloud fallback
+
+For every new slide or presentation, write embedded notes as complete sentences
+that form a read-aloud fallback when the lecturer loses the thread, interleaving
+silent stage directions and separating internal references, using this format:
+
+```html
+<aside class="notes">
+    <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+    <p class="pn-say">What information would the receiving tool need?</p>
+    <p class="pn-pause">Invite answers, then continue even if nobody responds.</p>
+    <p class="pn-say">It needs the measurement, its unit and the record it came from.</p>
+    <p class="pn-next-fragment">Reveal the example, if the slide has this fragment.</p>
+    <p class="pn-say">The source link preserves that connection.</p>
+    <p class="pn-next-slide"></p>
+    <details class="pn-reference">
+        <summary aria-label="Reference"></summary>
+        <p>Sources and preparation notes belong here, not essential spoken explanations.</p>
+    </details>
+</aside>
+```
+
+Include the stylesheet link inside every notes block: Reveal copies that HTML
+into a separate presenter window, so a link in the deck head alone is insufficient.
+Keep styling in the shared CSS, not inline; `pn-` means presenter notes, with
+optional `pn-meta` for internal timing. Match stage directions to actual reveals,
+omit repeated legends and verify styling in the real presenter window.
+CSS supplies SAY, action labels, reference labels, brackets and italics; write
+content only. Other cues are `pn-point`, `pn-remain-silent` and `pn-questions`;
+`pn-action` is an unlabeled fallback. Generated labels are absent from plain-text
+exports; the summary's `aria-label` preserves its accessible name. Leave
+`pn-next-slide` empty for the default NEXT SLIDE cue; add content only when the
+lecturer requests a specific instruction, with no whitespace inside an empty cue.
+An empty reference summary displays REFERENCE; add heading text only if requested
+(and omit its default `aria-label` so the custom text becomes its accessible name).
 
 ## Code Style Guidelines
 
