@@ -24,7 +24,11 @@ and how we apply it to the course.
 
 ## Course-level message
 
-### Candidate main message — for lecturer review
+### Candidate main message
+
+This is currently the best we have. However, if context suggests a better one,
+propose a better one, don't consider this set in stone, and don't silently
+change it either.
 
 > You do not have to accept today's dental software limitations: the foundations
 > for better tools exist, and you can help put them to use.
@@ -80,6 +84,8 @@ See the [M1 approved main message and supporting notes](../module1/design/B-main
 
 ## M2 — approved main message
 
+TODO: This needs to follow M1's example and go in its own module directory.
+
 > Knowing how clinical data is created, structured, stored and exchanged helps
 > you find, preserve and reuse both acquired records and the clinical work you
 > create.
@@ -104,6 +110,8 @@ clinical content or training residents as system administrators.
 
 ## M3 — approved main message
 
+TODO: This needs to follow M1's example and go in its own module directory.
+
 > Knowing how clinical data standards work and are developed helps you use
 > them—and understand why open standards are the way forward for storing and
 > exchanging your data.
@@ -123,6 +131,8 @@ clinical content or training residents as system administrators.
   mention it, but no need for details.
 
 ## M4 — Candidate main message
+
+TODO: This needs to follow M1's example and go in its own module directory.
 
 > You can gain control over your clinical data one practical step at a time,
 > through informed software choices, vendor conversations and existing tools.

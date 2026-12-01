@@ -14,6 +14,10 @@ optional reading or assets.
   before developing supporting arguments and slide-level messages.
 - **C — Arguments:** [arguments](C-arguments.md), with a reference to the
   [M1 argument draft](../module1/design/C-arguments.md).
+- **D - Slides:** this is actually the slides work. Each module has a slides md
+  file which contains an overview of the slides. Work is done on that md file
+  first, then the slides are compiled from there. The two should remain in sync.
+  Alternatively, the slides.md file can be removed, once the deck is finalized.
 
 The [Doumont guide](doumont.md) summarizes the presentation method with source
 quotations and distinguishes Doumont's guidance from our course-design choices.
