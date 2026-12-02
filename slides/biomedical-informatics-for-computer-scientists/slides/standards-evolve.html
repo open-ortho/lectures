@@ -11,9 +11,9 @@
     </div>
     <div class="cs-columns">
         <div class="cs-card">
-            <h3>Clarify existing rules</h3>
-            <p>CP-1233 · height in worklists</p>
-            <p class="cs-caption">Already optional; made explicit</p>
+            <h3>Extend an existing model</h3>
+            <p>CP-1570 · Dental photo context</p>
+            <p class="cs-caption">Coded views and acquisition conditions<br>Co-authors:<br>Andrew Casertano · Toni Magni</p>
         </div>
         <div class="cs-card">
             <h3>Add capabilities</h3>
@@ -22,16 +22,18 @@
         </div>
     </div>
     <p class="cs-caption">Consider evolution and compatibility together.</p>
-    <p class="cs-source"><a href="https://dicom.nema.org/medical/dicom/Final/cp1233_ft.pdf">CP-1233 Final Text</a> · <a href="https://www.dicomstandard.org/history">DICOM history</a> · <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_1.4.2.html">Continuous maintenance</a></p>
+    <p><a href="https://www.dclunie.com/dicom-status/status.html#CP1570" target="_blank" rel="noopener">Explore David Clunie's CP history and status ↗</a></p>
+    <p class="cs-source"><a href="https://dicom.nema.org/medical/dicom/final/cp1570_ft_add_dental_acquisition_attributes_into_VL_IOD.pdf">CP-1570 Final Text</a> · <a href="https://www.dicomstandard.org/history">DICOM history</a> · <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_1.4.2.html">Continuous maintenance</a></p>
     <aside class="notes">
         <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
         <p class="pn-meta">19:00 · Standards evolution · planned allowance 120 seconds.</p>
         <p class="pn-say">A clinical domain spans specialties, jurisdictions and changing knowledge. New findings and new workflows create new representation needs. Extensibility and amendment processes are deliberate responses, not automatically signs that a standard has failed.</p>
-        <p class="pn-say">Compare that breadth with a bounded task such as implementing a UTF-8 codec. The comparison is scope, not a claim that all other computing standards are fixed forever.</p>
-        <p class="pn-point">Contrast the clarification example with the addition of new capabilities.</p>
-        <p class="pn-say">DICOM has an established change-proposal process as well as additions for new capabilities. Here is a small maintenance example: CP-1233 made patient height explicit in the modality worklist table because developers were unsure whether it was allowed. It was already optional; the correction did not change the semantics or requirements.</p>
+
+        <p class="pn-point">Indicate CP-1570, then contrast it with the web-services example.</p>
+        <p class="pn-say">Here is an example I co-authored with Andrew Casertano: CP-1570, Add Dental Acquisition Attributes into the Visible Light IOD. Dental photographs need more than pixels: which view is this, and under what conditions was it taken? The proposal added coded views and modifiers, and a template for orthodontic acquisition context, using DICOM's existing Acquisition Context Module rather than inventing a new module. For example, the coded context can describe the dental bite or treatment stage, so another system can interpret that information without relying only on vendor-specific private tags.</p>
         <p class="pn-say">The DICOM history dates second-generation RESTful web services, branded DICOMweb, to 2013. Changes must be agreed and reviewed; that is different from editing a private schema whenever one team wishes. Evolution and compatibility have to be considered together.</p>
+        <p class="pn-action">Optional: open David Clunie's CP history and status link at CP-1570. Show the surrounding proposals, their status and linked documents, then return to the slide.</p>
         <p class="pn-next-slide"></p>
-        <details class="pn-reference"><summary aria-label="Reference"></summary><p><a href="https://dicom.nema.org/medical/dicom/Final/cp1233_ft.pdf">CP-1233, Add Patient Size (Height) to Modality Worklist</a>, Final Text, last updated 2013/01/29, modifies Table K.6-1. Its rationale says: “The following change does not change the semantics or requirements, since the Size remains Type 3” and “it makes it explicit that it is allowed.” Patient's Size, (0010,1020), remains optional. This is a clarification of an allowed attribute, not newly required height collection.</p><p><a href="https://www.dicomstandard.org/history">Official DICOM history</a>, 2013: “Second generation RESTful web services defined to retrieve, store and query DICOM images. The suite of web services is re-branded as DICOMweb”. This is a separate capability-development example, not the effect of CP-1233.</p><p><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_1.4.2.html">DICOM PS3.1 §1.4.2, Continuous Maintenance</a>: users may propose enhancements; supplements and corrections are balloted and approved several times a year; approved Final Text changes become official and take effect immediately, before later consolidation into an edition. The same section requires effective compatibility with previous editions. No fixed publication cadence, easy approval or automatic adoption of local changes is asserted.</p></details>
+        <details class="pn-reference"><summary aria-label="Reference"></summary><p><a href="https://dicom.nema.org/medical/dicom/final/cp1570_ft_add_dental_acquisition_attributes_into_VL_IOD.pdf">CP-1570, Add Dental Acquisition Attributes into VL IOD</a>, Final Text, last updated 2025/03/30, lists Andrew Casertano and Toni Magni as submitters and assigned authors. Its rationale favors coded Acquisition Context over private tags and reuses the existing module. Changes include view/modifier context groups and TID 3465, VL Orthodontic Acquisition Context; the template includes Dental Occlusion and Orthodontic Treatment Progress. The linked text permits use of the template; it does not require every dental photograph to carry every listed item. This extends the existing model with new coded content.</p><p><a href="https://www.dicomstandard.org/history">Official DICOM history</a>, 2013: “Second generation RESTful web services defined to retrieve, store and query DICOM images. The suite of web services is re-branded as DICOMweb”. This is a separate capability-development example, not the effect of CP-1570.</p><p><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_1.4.2.html">DICOM PS3.1 §1.4.2, Continuous Maintenance</a>: users may propose enhancements; supplements and corrections are balloted and approved several times a year; approved Final Text changes become official and take effect immediately, before later consolidation into an edition. The same section requires effective compatibility with previous editions. No fixed publication cadence, easy approval or automatic adoption of local changes is asserted.</p></details>
     </aside>
 </section>

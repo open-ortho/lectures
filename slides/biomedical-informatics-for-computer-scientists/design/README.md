@@ -11,15 +11,14 @@ its clinical audience or persuasive purpose.
 - **B — Main messages:** [main message](B-main-messages.md) records the approved
   sentence, intended audience response and supporting interpretation.
 - **C — Arguments:** [explanatory argument](C-arguments.md) captures the discussion's
-  approved supporting points; detailed working material and development gaps
-  remain for lecturer review.
-- **D — Slides:** [slide proposal](D-slides.md) specifies candidate projected
+  approved supporting points and the developed argument.
+- **D — Slides:** [implemented slide plan](D-slides.md) specifies projected
   content, media, read-aloud presenter notes and timing allowances in M1's table
-  format. Individual design details remain open to lecturer review.
+  format. It matches the HTML deck; lecturer rehearsal remains.
 
 Approval of B and C's supporting points does not imply individual approval of
 every subpoint or slide. The lecturer has separately authorized implementation of
-the new lecture in this directory. D records the proposed text, read-aloud script
+the new lecture in this directory. D records the current text, read-aloud script
 and timing; keep its implementation status aligned with the HTML deck.
 
 The [original 21-slide CS Club source](../../2026-cs-club-biomedical-informatics/index.html)

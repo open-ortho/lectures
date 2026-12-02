@@ -1,0 +1,677 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://www.youtube.com/watch?v=t-aiKlIc6uk",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Excerpt from a 1966 film on use of computers in healthcare",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://dicom.innolitics.com/ciods/ct-image/ct-image",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 3,
+      "url": "https://dicom.innolitics.com/ciods/ct-image/ct-image/00180060",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Peak kilo voltage output of the X-Ray generator used.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://ckm.openehr.org/ckm/archetypes/1013.1.3574",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Revision: 2.0.17 (published)",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Units: 0.0..<1000.0 mmHg",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://www.ihe-europe.net/sites/default/files/Wp_Connectathon_2020_V00.pdf",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Participants are allowed to correct non-conformities during the event.",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Tests are recorded and outcomes validated by neutral Monitors.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://connectathon.ihe-europe.net/connectathon-2022",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 7,
+      "url": "https://hl7.org/fhir/R4/patient.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "identifier\tΣ\t0..*\tIdentifier",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://www.hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "identifier\tS\t1..*\tIdentifier",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://commons.wikimedia.org/wiki/File:Emi1010.jpg",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "This applies worldwide.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/openEHR/CKM-mirror/blob/master/local/archetypes/entry/observation/openEHR-EHR-OBSERVATION.blood_pressure.v2.adl",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 11,
+      "url": "https://hl7.org/fhir/R4/license.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "This document is licensed under Creative Commons \"No Rights Reserved\" (CC0 ).",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://hl7.org/fhir/us/core/STU6.1/Patient-example.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Amy V. Baxter female, DoB: 1987-02-20",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://snomedbrowser.org",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The sub-licensee is not permitted to distribute or share SNOMED CT Content or Derivatives.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://www.snomed.org/get-snomed",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "SNOMED International does not charge for Affiliate Licensing or for use of SNOMED CT in Member countries.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://www.ihe.net/testing/connectathon",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "During a Connectathon systems exchange information with corresponding systems in a structured and supervised peer-to-peer testing environment",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://dicom.innolitics.com/terms",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The Service and its original content, features and functionality are and will remain the exclusive property of Innolitics, LLC and its licensors.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.2.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Shall be empty if this Attribute is present in Multi-energy CT Acquisition Sequence (0018,9362) and the Value of this Attribute is not the same in all Items of the Multi-energy CT Acquisition Sequence (0018,9362).",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://bioportal.bioontology.org/ontologies/SNOMEDCT?p=classes&conceptid=38341003",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Preferred Name | Hypertensive disorder",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://bioportal.bioontology.org/ontologies/SNOMEDCT",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Version information | 2026_09_01 See more...",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "Use of this content requires a UMLS Metathesaurus License from the U.S. National Library of Medicine",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://www.nlm.nih.gov/research/umls/knowledge_sources/metathesaurus/release/license_agreement_snomed.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "SNOMED CT® AFFILIATE LICENSE AGREEMENT",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://www.rsna.org/news/2022/october/ihe-connectathon",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Connectathon in Montreaux",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://support.dcmtk.org/docs/dcmdump.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The dcmdump utility dumps the contents of a DICOM file (file format or raw data set) to stdout in textual form.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "url": "https://support.dcmtk.org/docs/dump2dcm.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Semantic errors are not detected.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "url": "https://fshschool.org/docs/sushi",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "a tool that converts FSH language to FHIR artifacts",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "url": "https://validator.fhir.org",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "FHIR Resource (R5)",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "url": "https://hl7.org/fhir/R4/validation.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "This page provides an overview of how the FHIR specification supports validation of resources.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "url": "https://fhir.org/guides/registry",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Here is a list of some of the implementation guides defined by the FHIR community:",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "url": "https://hl7.org/fhir/R4/patient-example.json.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "General Person Example",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "url": "https://build.fhir.org/ig/FHIR/ig-guidance/using-templates.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "This guide is not an authorized publication; it is the continuous build for version 0.1.0",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "url": "https://www.ncbi.nlm.nih.gov/medgen/6969",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "High blood pressure (38341003)",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "SNOMED CT: Hypertensive disorder (38341003)",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "url": "https://www.youtube.com/t/terms",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 32,
+      "url": "https://www.ibm.com/history/technology-in-healthcare",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Akron Children’s Hospital in Ohio",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "url": "https://www.healthcareitnews.com/video/electronic-medical-records-system-1961",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Akron, Ohio-based Akron Children's Hospital touts its 1961 electronic medical record.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "url": "https://hl7.org/fhir/us/core/STU6.1/index.html",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 35,
+      "url": "https://www.dicomstandard.org/dicom-terms-conditions",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "You may not republish, display, or distribute copyrighted Works without the express written consent of NEMA.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "url": "https://www.dicomstandard.org/current",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 37,
+      "url": "https://connectathon.ihe-catalyst.net/gazelle-documentation/Test-Management/user.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "On the test execution page, participants can execute a test, select the participants (peer system under test or simulators), and report evidences.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "url": "https://connectathon.ihe-catalyst.net/gazelle-documentation/Proxy/user.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The proxy is used to capture TCP/IP packets exchanged by test participants using secured or unsecured channels.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "url": "https://www.dcm4che.org",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "dcm4che is a Java-based library and set of tools for working with DICOM files.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "url": "https://github.com/dcm4che/dcm4chee-arc-light",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 41,
+      "url": "https://www.orthanc-server.com",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 42,
+      "url": "https://weasis.org/en/index.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Weasis: Free, Open-Source DICOM Viewer",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "url": "https://horosproject.org",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 44,
+      "url": "https://github.com/hapifhir/org.hl7.fhir.validator-wrapper",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 45,
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co135225/mallard-mri-body-scanner-aberdeen-scotland-1983",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Mallard MRI body scanner, Aberdeen, Scotland, 1983",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "url": "https://dcmtk.org/en/dcmtk",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 47,
+      "url": "https://hl7.org/fhir/R4/patient.profile.json",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "\"path\" : \"Patient.identifier\",\n      \"short\" : \"An identifier for this patient\",\n      \"definition\" : \"An identifier for this patient.\",\n      \"requirements\" : \"Patients are almost always assigned spe",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "url": "https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient.json",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "\"path\" : \"Patient.identifier\",\n      \"short\" : \"(USCDI) An identifier for this patient\",\n      \"definition\" : \"An identifier for this patient.\",\n      \"requirements\" : \"Patients are almost always assi",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "url": "https://hl7.org/fhir/us/core/STU6.1/Patient-example.json",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "\"meta\" : {\n    \"profile\" : [\"http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient\"]\n  },\n  \"text\" : {\n    \"status\" : \"generated\",\n    \"div\" : \"<div xmlns=\\\"http://www.w3",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co134790/emi-ct-brain-scanner",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "the first trials on patients were undertaken in 1971.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "url": "https://www.dicomstandard.org/history",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "Their first Standard covering point-to-point image communication, ACR-NEMA 300, was released.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "url": "https://www.nlm.nih.gov/healthit/snomedct/faq.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "The terminology is comprised of concepts; descriptions, which contain terms that explain the concepts; and relationships, which define the type of the association between two related concepts.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "url": "https://www.snomed.org/terms-and-conditions",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 54,
+      "url": "https://dicom.offis.de/download/dcmtk/current/COPYRIGHT",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 55,
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 56,
+      "url": "https://raw.githubusercontent.com/openEHR/CKM-mirror/0b9fb3bb109e34595aec28a5c1298335529a1727/local/archetypes/entry/observation/openEHR-EHR-OBSERVATION.blood_pressure.v2.adl",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "ELEMENT[at0004] occurrences matches {0..1} matches {    -- Systolic",
+          "added": "2026-12-02"
+        },
+        {
+          "text": "[\"revision\"] = <\"2.0.17\">",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "url": "https://www.rsna.org/about/rsna-terms-of-use",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "You may download or copy the contents displayed on the website for personal use only.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_7.4.3.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "IODs and SOP Classes define Type 2 Data Elements that shall be included and are mandatory Data Elements.",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part06/chapter_6.html",
+      "title": "",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "text": "(0018,0060) KVP KVP DS 1",
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "url": "https://www.ihe.net/wp-content/uploads/2018/02/2.1-ihe_na_connectathon08.jpg",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 61,
+      "url": "https://www.rsna.org/-/media/images/rsna/news-articles/2022/october/ihe-connectathon-2022-a.gif?rev=9332803ac71d45eea59d1a8b769349be&la=en&h=312&w=500&hash=C72C6E029586BE04CB1386032D8044E5",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 62,
+      "url": "https://hl7.org/fhir/R4/patient-example.json",
+      "title": "",
+      "accessed": "2026-12-02"
+    },
+    {
+      "id": 63,
+      "url": "https://www.youtube-nocookie.com/embed/t-aiKlIc6uk?start=0&end=45&rel=0",
+      "title": "",
+      "accessed": "2026-12-02"
+    }
+  ]
+}

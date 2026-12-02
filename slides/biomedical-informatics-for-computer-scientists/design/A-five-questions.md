@@ -1,8 +1,8 @@
 # A — Lecture framework
 
 **Status: planning inputs confirmed with the lecturer; the main message is approved
-in [B](B-main-messages.md#approved-main-message), while C remains a review draft and
-slide design is not yet selected.** This brief records the purpose, audience,
+in [B](B-main-messages.md#approved-main-message), with the implemented argument and
+slide sequence recorded in C and D.** This brief records the purpose, audience,
 content, time and setting of *Biomedical Informatics for Computer Scientists*.
 It does not approve an argument outline, slide sequence or deck revision.
 
@@ -113,9 +113,6 @@ require continued amendments and adaptation in standards and how constantly and
 relatively easy and accepted it is to make these changes (e.g. DICOM CPs,
 multi-year releases).
 
-Compare that scope with a bounded task such as implementing a UTF-8 codec; do
-not claim that other domains never evolve.
-
 ### Deliberately scoped implementation
 
 Make explicit that a single application is generally not expected to implement
@@ -124,6 +121,12 @@ application's role and implement their applicable requirements correctly. Explai
 profiles, capability declarations or conformance statements as ways to describe
 scope—not excuses for ignoring requirements. Frameworks can likewise grow
 modularly, resource by resource or service by service.
+
+Contrast this with a general UTF-8 decoder: handle valid 1–4-byte sequences,
+check continuation bytes and ranges, and detect invalid or truncated input.
+All decoding requirements apply; selecting healthcare capabilities is not the
+same as omitting required decoding behavior. This is not a claim about implementing
+every Unicode text-processing feature or about other domains never evolving.
 
 ### Useful applications on shared infrastructure
 
@@ -181,9 +184,9 @@ the event record rather than maintaining a second schedule here.
 ## Design boundary
 
 [B](B-main-messages.md) records the approved message; [C](C-arguments.md) captures the
-explanatory argument for review. Review C before developing the slide plan in D
-and implementing the deck. Georgia Tech CS 6440 and the earlier
+explanatory argument. [D](D-slides.md) records the implemented slide plan and script.
+Georgia Tech CS 6440 and the earlier
 comparison are reference material, not a requirement to copy a semester syllabus.
 The lecturer-selected scope above supersedes the earlier proposed topic catalogue.
-Technical examples, precise conformance claims and illustrations still need source
-checks when developed for projection.
+Source and media checks are recorded alongside the implemented examples in D and
+the slide references; future revisions need the same checks before projection.

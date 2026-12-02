@@ -16,9 +16,9 @@
                 <path d="M 685 86 V 212 C 685 240 895 240 895 212 V 86"></path><ellipse cx="790" cy="86" rx="105" ry="25"></ellipse>
             </g>
             <g fill="#eee" font-family="sans-serif" font-size="23" text-anchor="middle">
-                <text x="130" y="146">Image server</text><text x="130" y="183" font-size="20">Imaging studies</text>
+                <text x="130" y="130" fill="#e7ad52" font-weight="bold">DICOM PACS</text><text x="130" y="166">Image server</text><text x="130" y="200" font-size="20">Imaging studies</text>
                 <text x="460" y="137">Application</text><text x="460" y="177" font-size="20">Reuse services</text>
-                <text x="790" y="137">Clinical-data</text><text x="790" y="165">server</text><text x="790" y="200" font-size="20">Clinical records</text>
+                <text x="790" y="138" fill="#e7ad52" font-weight="bold">FHIR Server</text><text x="790" y="166">Clinical-data</text><text x="790" y="194">server</text><text x="790" y="218" font-size="20">Clinical records</text>
                 <text x="300" y="42" font-size="18">DICOM / DICOMweb</text><text x="623" y="42" font-size="18">e.g. FHIR</text>
             </g>
         </svg>
@@ -30,10 +30,11 @@
         <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
         <p class="pn-meta">23:00 · Tools: conceptual connection · planned allowance 120 seconds.</p>
         <p class="pn-say">Here is the basic connection I want you to understand. Applications can use services that already store imaging and clinical information. The application sits between an image server and a clinical-data server in this deliberately simplified picture.</p>
+        <p class="pn-say">Common names for the two examples are DICOM PACS on the imaging side and FHIR server on the clinical-data side. PACS means Picture Archiving and Communication System. These are examples of the general service roles, not names for every possible implementation.</p>
         <p class="pn-point">Trace the two bidirectional connections from the application.</p>
         <p class="pn-say">On the imaging side, DICOM and DICOMweb offer imaging services. On the clinical-data side, FHIR is one possible interface. A useful application might retrieve an imaging study, meaning the imaging information grouped for an examination, and the clinical context it needs, instead of owning another isolated copy of everything.</p>
         <p class="pn-say">The arrows mean possible requests and responses, not a workflow we have connected today. Compatible capabilities and authorized access still matter. The application also needs to establish which records belong to the same person. This is not a complete security design or a required hospital topology.</p>
-        <p class="pn-say">Keep that basic idea. The following tools do not all belong in this diagram. We are opening a collection of doors, not drawing every corridor between them.</p>
+        <p class="pn-say">Next, let’s use a DICOM browser to explore how an imaging object is defined.</p>
         <p class="pn-next-slide"></p>
         <details class="pn-reference">
             <summary aria-label="Reference"></summary>

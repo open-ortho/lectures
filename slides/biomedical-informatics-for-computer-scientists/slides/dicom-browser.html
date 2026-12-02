@@ -1,39 +1,24 @@
 <section id="dicom-browser" data-duration="120" data-start="25:00" data-role="Body — tools: inspect the imaging standard">
-    <h2>You can explore the imaging model in a browser</h2>
-    <div class="cs-flow" aria-label="Browse an object, then a module, then an attribute">
-        <div class="cs-step"><a href="https://dicom.innolitics.com/ciods/ct-image" target="_blank" rel="noopener">CT Image</a><br>Object definition</div>
-        <span class="cs-arrow" aria-hidden="true">→</span>
-        <div class="cs-step"><a href="https://dicom.innolitics.com/ciods/ct-image/image-pixel" target="_blank" rel="noopener">Image Pixel</a><br>Mandatory module</div>
-        <span class="cs-arrow" aria-hidden="true">→</span>
-        <div class="cs-step"><a href="https://dicom.innolitics.com/ciods/ct-image/image-pixel/00280010" target="_blank" rel="noopener">Rows</a><br>Required attribute</div>
-    </div>
-    <div class="cs-columns">
-        <div class="cs-card">
-            <h3>A CT image includes context</h3>
-            <p>Selected mandatory modules:</p>
-            <p>Patient · General Study<br>General Series · Image Pixel<br>CT Image</p>
-        </div>
-        <div class="cs-card">
-            <h3>Inspect one attribute</h3>
-            <p><strong>(0028,0010) Rows</strong><br>Number of rows in the image</p>
-            <p>Type 1: required, non-empty<br>Value: unsigned short (US)<br>Value multiplicity: 1</p>
-        </div>
-    </div>
-    <p class="cs-caption">Authored guide cards—not browser screenshots or a patient dataset.</p>
-    <p class="cs-source">[3–5] <a href="https://dicom.innolitics.com/ciods/ct-image/image-pixel/00280010" target="_blank" rel="noopener">Innolitics DICOM browser</a> · data synced 18 April 2024.<br><a href="https://www.dicomstandard.org/current" target="_blank" rel="noopener">[15] Official DICOM standard</a> remains the authority.</p>
+    <h2>Explore DICOM with the Innolitics browser</h2>
+    <p style="font-size: 0.6em;"><a href="https://www.dicomstandard.org/current" target="_blank" rel="noopener">The full standard: PDF · HTML · DOCX · ODT</a><br><a href="https://dicom.nema.org/medical/dicom/current/source/docbook/" target="_blank" rel="noopener">Machine-readable DocBook XML</a> → data extraction → browsing tools</p>
+    <figure>
+        <a href="https://dicom.innolitics.com/ciods/ct-image/image-pixel/00280010" target="_blank" rel="noopener"><img src="/lectures/assets/cs-informatics/innolitics-dicom-browser-rows.png" alt="Innolitics DICOM Standard Browser showing the selected Rows attribute and its definition" style="display: block; max-height: 390px; max-width: 100%; width: auto; margin: auto;"></a>
+        <figcaption class="cs-caption">Innolitics DICOM Standard Browser · genuine screenshot · click to open the live page ↗<br>CT Image → Image Pixel → Rows (0028,0010)</figcaption>
+    </figure>
+    <p class="cs-source">Browser data synced 18 April 2024; the official standard remains the authority.<br><a href="https://github.com/innolitics/dicom-standard" target="_blank" rel="noopener">Innolitics parser: HTML → JSON</a></p>
     <aside class="notes">
         <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
         <p class="pn-meta">25:00 · DICOM browser tour · planned allowance 120 seconds.</p>
-        <p class="pn-say">A large specification becomes less abstract when you can browse it. These guide cards follow a real path through the Innolitics DICOM browser. They are an authored summary, not a screenshot, and they work without opening the website.</p>
-        <p class="pn-point">Follow CT Image to Image Pixel to Rows across the three boxes.</p>
-        <p class="pn-say">CT means computed tomography, an imaging technique introduced in our history. Start with the CT Image object definition. A patient can have many studies; a study groups imaging for an examination, a series groups related images within that study, and an image is an individual object. The selected modules carry that context as well as the pixels. Image Pixel is one mandatory module. Within it, Rows has the tag shown here, and tells us the number of rows in the image.</p>
-        <p class="pn-point">Indicate the Rows card and its three constraints.</p>
-        <p class="pn-say">Type one means the attribute must be present with a valid, non-empty value. Its value representation is an unsigned short, and its value multiplicity is one. We are inspecting the definition, not reading a measurement from a scan.</p>
-        <p class="pn-say">You do not have to infer every field by reverse engineering a vendor's file. The model is available for inspection. This browser is a useful navigation aid; its displayed synchronization date is April 2024, and the official standard remains the authority for technical decisions. Next, let us look at reusable models of clinical content.</p>
+        <p class="pn-say">The DICOM standard is a tome. You can read it as PDF, HTML or Word documents, but changing the format does not make it small. The official publication also includes machine-readable DocBook XML, so software can process the specification and build tools around it.</p>
+        <p class="pn-point">Indicate the format links, then the actual browser screenshot.</p>
+        <p class="pn-say">Here is one such tool: the Innolitics DICOM Standard Browser. Its parser takes a different route and parses the HTML into JSON, organizing relationships between objects, modules and attributes. You do not have to navigate the whole reference by hand.</p>
+        <p class="pn-action">Click the screenshot to open the live Innolitics page in a new tab. Show CT Image → Image Pixel → Rows; the tree may scroll to the selected attribute. Inspect the Details panel and its View in Standard link, then return to the slide. If the site is unavailable, use the screenshot.</p>
+        <p class="pn-say">Here we are inspecting the Rows attribute: its tag, requirement, value representation and multiplicity. These are definitions, not a patient's scan. The browser reports data synchronized in April 2024, so use the current official standard for technical decisions. Next, let us look at reusable models of clinical content.</p>
         <p class="pn-next-slide"></p>
         <details class="pn-reference">
             <summary aria-label="Reference"></summary>
-            <p>Checked read-only path: <a href="https://dicom.innolitics.com/ciods/ct-image">CT Image</a> → <a href="https://dicom.innolitics.com/ciods/ct-image/image-pixel">Image Pixel</a> → <a href="https://dicom.innolitics.com/ciods/ct-image/image-pixel/00280010">Rows</a>. The CT module list is a selection, not the complete list. Module usage M and attribute Type 1 are distinct requirements. The browser reports tag (0028,0010), Required (1), keyword Rows, VM 1 and US. Browser footer states data synchronization on 18 April 2024. The visible cards are the complete offline tour; the links are optional read-only further exploration. No file editor, upload or live navigation is required.</p>
+            <p>Official <a href="https://www.dicomstandard.org/current">format catalogue</a> includes PDF, HTML/CHTML, DOCX, ODT and XML; <a href="https://dicom.nema.org/medical/dicom/current/source/docbook/">DocBook source</a> is available by part. The <a href="https://github.com/innolitics/dicom-standard">Innolitics parser README</a> documents HTML extraction to structured JSON and identifies its browser as a consumer. Do not claim that Innolitics directly parses DocBook. Structured document XML still requires extraction and interpretation; it is not already an executable object schema.</p>
+            <p>Screenshot captured from the public <a href="https://dicom.innolitics.com/ciods/ct-image/image-pixel/00280010">Rows page</a> on 2026-12-02; credit Innolitics, LLC and DICOM content © NEMA. No patient data. This site sends X-Frame-Options: SAMEORIGIN, preventing an iframe on the lecture site; use the clickable screenshot without bypassing that restriction. The screenshot is a static fallback; the link opens an interactive page. No upload or file editing is needed.</p>
         </details>
     </aside>
 </section>

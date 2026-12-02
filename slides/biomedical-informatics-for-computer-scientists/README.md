@@ -7,7 +7,7 @@ A one-hour introduction to biomedical informatics for computer science students.
 ## Lecture design
 
 The [design documents](design/README.md) record the confirmed planning brief,
-approved main message and supporting points, proposed subpoints, and the
+approved main message and supporting points, developed argument, and the
 [slide plan](design/D-slides.md). This directory owns the new lecture; its
 [manifest](index.html) lists the HTML slide files loaded by the browser. The
 design documents are maintained references, not an automatic slide generator.
@@ -55,7 +55,7 @@ On the machine running the server, open the
 The server binds to loopback; a browser on another machine needs an existing
 forwarding route. Refresh after editing [the manifest](index.html) or its slide files.
 The [new lecture QR](url_qrcode.svg) points to
-https://open-ortho.github.io/lectures/slides/biomedical-informatics-for-computer-scientists/.
+https://open-ortho.org/lectures/slides/biomedical-informatics-for-computer-scientists/.
 Do not regenerate the archived QR when updating this lecture.
 
 Run the Python checks from the repository root:
@@ -66,6 +66,34 @@ python3 -m unittest discover -s tests -v
 
 These checks cover framing, resource links, and slide/asset structure; they do not
 establish rendered readability or a timed delivery fit.
+
+## Rehearse with presenter notes
+
+The deck contains **37 slides and 61 planned minutes**, excluding the silent title.
+The photo-and-culture slide adds one minute; the one-hour delivery target still
+needs a rehearsal-based pacing adjustment rather than silently shortened examples.
+Open the preview above, then press **S** to open Reveal's presenter window and allow
+the popup. Its **Layout** selector offers **Notes only** when the default preview
+leaves too little space for the script. Scroll the notes to continue a long passage.
+Read the sentences after **SAY**; perform bracketed actions silently. Reference
+details are collapsed preparation material, not part of the spoken explanation.
+
+All slides include the shared presenter-note stylesheet. The first hook has three
+reveals; the identity slide has one. The arrows or Space advance the deck, and the
+presenter notes identify the actual reveal points. The tour uses local captures
+and authored diagrams, so it does not depend on external applications loading.
+The optional archival film is embedded in slide 6: click Play in the slide and
+watch 0:00–0:45. Fullscreen is available; leaving the slide pauses playback.
+If unavailable, keep the historical timeline visible and read its summary instead.
+Clickable captures open the original tools or documentation for optional exploration;
+the saved views remain available if a site fails.
+
+The [media guide](../../assets/cs-informatics/fallback-cards.md) distinguishes
+authored diagrams, downloaded media, real tool output and link-only originals.
+No patient records, account setup or software installation are needed for rehearsal.
+Browser checks covered all slides and fragments at 1920 × 1080 and 1366 × 768,
+including the real presenter window. The lecturer still needs to rehearse aloud
+with a clock; the calculated schedule does not establish delivery fit.
 
 ## Further learning
 

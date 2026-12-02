@@ -1,13 +1,13 @@
-# C — Explanatory argument draft
+# C — Explanatory argument
 
 **Status: supporting points 0–4 approved by the lecturer; detailed development
-remains a draft, not an approved slide sequence.**
+has been implemented in the separately authorized deck described in D.**
 This document organizes the design conversation around the
 [approved main message in B](B-main-messages.md#approved-main-message) and the
 [content scope in A](A-five-questions.md#what--content). It is an edited record of
 that discussion, not a verbatim chat transcript. The approved outline below
-supersedes the earlier three-part grouping. The proposed subpoints develop that
-outline for lecturer review; they do not select slides, demonstrations or timing.
+supersedes the earlier three-part grouping. The subpoints develop that outline;
+D records the concrete slides, examples and timing allowances.
 Original teaching material is preserved in the separate CS Club source archive;
 this argument document does not generate or update HTML slides.
 
@@ -42,7 +42,7 @@ requiring students to absorb every detail during the lecture. These points
 support B; they do not replace its approved sentence.
 
 History is a brief orientation before the main sections, not an equally large
-chapter. The subpoints below are proposals under the approved supporting points.
+chapter. The subpoints below explain the approved supporting points.
 Source links identify existing teaching material, not independent verification
 of every technical claim.
 
@@ -50,19 +50,21 @@ of every technical claim.
 
 - **Computing in healthcare has a long history.** Use a few checked milestones
   from Mark's Georgia Tech classes to show when the work began, what people were
-  trying to accomplish and how the field developed. Dates and examples remain
-  to be selected from that material; this is not a chronology of every standard.
-- **The names reflect overlapping interests.** Briefly locate clinical informatics
-  within the broader biomedical/health-informatics field and distinguish it from
-  molecular bioinformatics. Explain enough naming variation to orient students,
-  without making taxonomy a lesson to memorize.
+  trying to accomplish and how the field developed. D selects early hospital
+  records, imaging and MYCIN; this is not a chronology of every standard.
+- **Names vary; clarify the conversation.** Use a Venn diagram to orient clinical-facing
+  names, technical-facing labels and shared biomedical/health-informatics terms.
+  Distinguish formal definitions from colloquial usage rather than assigning
+  professions exclusive ownership. Medical informatics can have broader usage too.
+  The practical takeaway is permission to ask whether a speaker means providers
+  and doctors, vendors and technical teams, or both—not taxonomy to memorize.
 - **Today's resources are accumulated work.** Connect the historical introduction
   to the standards, implementations and communities students are about to see.
   The discovery is that they are entering an established field, not a blank slate.
 
 Existing material: [naming distinctions](../../2026-cs-club-biomedical-informatics/slides/names-are-messy.html) and
 [scope heuristics](../../2026-cs-club-biomedical-informatics/slides/fast-heuristics.html). Georgia Tech history excerpts
-still need to be selected and checked.
+are selected, source-checked and linked in D.
 
 ## 1. Standards
 
@@ -76,22 +78,35 @@ still need to be selected and checked.
   for imaging information and services, HL7 v2 for messaging, FHIR for resource-based
   exchange and APIs, and openEHR for the persistent clinical record's logical
   structure and model-driven tooling. Include SNOMED CT as a clinical terminology.
-  Explain their roles and overlap rather than cataloguing syntax.
+  Explain their roles and overlap rather than cataloguing syntax. Compare v2's
+  message segments with FHIR's independently identifiable resources, not their
+  endpoint roles. Locate v3 messaging, CDA/C-CDA and IHE document-sharing profiles
+  alongside these examples. Transition and coexistence illustrate a changing domain,
+  not a simple replacement chain.
 - **openEHR illustrates a different architectural approach.** Contrast exposing a
   conformant exchange interface over an internally different database with building
   around shared clinical objects, archetypes and templates. Other standards also
   have information models; openEHR does not require identical physical database
   tables or storage engines.
+  Show real visual template-building tools: select reusable archetypes, inherit
+  their modeled constraints, refine a template and export an OPT for a repository.
+  Link programmatic class generation, REST storage and AQL rather than replacing
+  the tool demonstration with a list of clinical fields. Describe “medical data
+  types” as an analogy; explicit models can guide AI coding without guaranteeing
+  clinical completeness or correct generated code.
 - **A changing clinical domain needs adaptable standards.** Connect extensibility
   and amendments to specialties, workflows, jurisdictions and evolving knowledge.
   DICOM change proposals are a candidate example of an established amendment
-  process. A UTF-8 codec offers a bounded scope comparison, not proof that other
-  domains never change. Check exact process and release claims before projection.
+  process. Check exact process and release claims before projection.
 - **Implement the role, not the entire universe.** Explain deliberately scoped
   implementation: select the capabilities an application needs and meet their
   applicable requirements. Profiles, implementation guides, capability declarations
   and conformance statements help describe scope; they are not interchangeable
   mechanisms or permission to ignore requirements. Frameworks can grow modularly.
+  Contrast selecting healthcare roles with fulfilling a general UTF-8 decoder's
+  complete contract: valid sequence lengths, continuation/range rules and invalid
+  input detection. Do not equate role selection with incomplete implementation,
+  or general decoding with every Unicode text-processing feature.
 
 Existing material: [resource overview](../../2026-cs-club-biomedical-informatics/slides/resources.html),
 [DICOM](../../2026-cs-club-biomedical-informatics/slides/dicom.html), [objects and worklist](../../2026-cs-club-biomedical-informatics/slides/dicom-iods-mwl.html),
@@ -101,6 +116,11 @@ and [openEHR](../../2026-cs-club-biomedical-informatics/slides/openehr.html). Re
 including HL7 v3, remains open.
 
 ## 2. Existing software and tools
+
+Keep the SNOMED browser tour focused on Search, Concept Details and Taxonomy,
+using real guide screenshots and navigation links. Reserve patient-ID and
+terminology synchronization/translation problems for the later Challenges
+attention-getter; mark that boundary in presenter-only cues, not spoken spoilers.
 
 - **First show what shared infrastructure enables.** Use the deliberately simplified
   image-server/clinical-data-server picture with applications using their services.
@@ -183,7 +203,8 @@ Existing material: [SNOMED CT](../../2026-cs-club-biomedical-informatics/slides/
 [DICOM objects/worklist](../../2026-cs-club-biomedical-informatics/slides/dicom-iods-mwl.html).
 The lecturer's [metadata examples in A](A-five-questions.md#why--purpose) offer
 possible context cases; they remain attributed experience, not a vendor survey.
-Identity-service and terminology-service examples still need development.
+The implemented identity and terminology examples are recorded in D, with
+synthetic identifiers and sourced clinical descriptions kept distinct.
 
 ## 4. Collaboration
 
@@ -213,13 +234,13 @@ Existing material: [Module 3 Connectathon photographs and notes](../../orthodont
 event details before reuse. Photographs illustrate the setting, not product results;
 participating in an event does not establish suitability for every clinical use.
 
-## Existing material and development gaps
+## Earlier source inventory and implementation decisions
 
-This inventory records source material and gaps; it is **not a slide-retention or
-reordering decision**. Paths below are relative to this document. Links point to the
-[original 21-slide CS Club source](../../2026-cs-club-biomedical-informatics/index.html)
-or to [preserved later follow-up material](references/README.md). Source text
-establishes what those materials contain, not the truth of every technical claim.
+This inventory records the earlier design inputs and questions that led to D.
+Its development column is retained as design rationale, not an outstanding task
+list. D and the linked implemented slides record the selected examples, omissions,
+visuals and source checks. Paths are relative to this document; archived source
+text alone does not establish a technical claim's accuracy.
 
 | Role in the argument | Existing material | Development needed |
 | --- | --- | --- |
@@ -234,18 +255,14 @@ establishes what those materials contain, not the truth of every technical claim
 | People and entry points | [Module 3 Connectathons](../../orthodontic-informatics/module3/slides/connectathons.html), [course](references/further-learning-course.html), [books](references/further-learning-books.html) | Develop the collaborative-community explanation and a task-oriented resource map. Check any selected event details and image reuse. |
 | Opening and closure | [Archived title layout](../../2026-cs-club-biomedical-informatics/slides/title.html); course/books are preserved later follow-up sources, not archive manifest entries | Develop the introduction, preview, transitions, review and conclusion from the approved points and reviewed subpoints. There is no dedicated synthesis slide in the archived manifest. |
 
-## Decisions deliberately left open
+## Delivery boundary
 
-- Lecturer review of the proposed subpoints under approved points 0–4, including
-  selection of additional challenges and transitions.
-- Exact application, identity and terminology examples; no live demonstration is
-  promised.
-- Main-path versus optional reference material, slide count, projected wording,
-  media and timings. These belong in D after C is reviewed.
-- Precise technical claims, adoption/history examples and participation routes:
-  source-check them when developed. Earlier Georgia Tech research is supporting
-  reference, not a requirement to restore the earlier proposed topic catalogue
-  or add an OMOP/AI chapter the lecturer has not selected.
+D records the selected 37-slide sequence, exact examples, media, complete notes
+and a calculated 61-minute budget; fitting the one-hour target needs rehearsal. The default local guide diagrams make the tour
+usable without live pages; the archival-film link is optional. No connected clinical
+deployment or student installation is promised. Earlier Georgia Tech research
+remains supporting reference, not a requirement to add an OMOP/AI chapter.
+The remaining human task is rehearsal and any resulting lecturer revisions.
 
 The review should test whether the examples establish B's message and fit A's
 scope. It should not equate standards mentioned with concepts explained, or a

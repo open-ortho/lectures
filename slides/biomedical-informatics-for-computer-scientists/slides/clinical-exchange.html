@@ -1,32 +1,40 @@
 <section id="clinical-exchange" data-duration="120" data-start="14:30" data-role="Body — standards: messages and resource access">
     <h2>Clinical exchange has more than one shape</h2>
-    <div class="cs-columns">
+    <div class="cs-three">
         <div class="cs-card">
             <h3>HL7 v2</h3>
-            <p>Send a clinical event or result</p>
-            <div class="cs-flow" style="margin: 28px 0;" aria-label="A source sends a clinical message to a receiving system">
-                <span class="cs-step">Source</span><span class="cs-arrow" aria-hidden="true">→</span><span class="cs-step">Receiver</span>
-            </div>
-            <p class="cs-caption">For example: admission or a new result</p>
+            <p><strong>Message → segments → fields</strong></p>
+            <p>Reusable segments within a message<br>e.g. PID · OBR · OBX</p>
+            <p>Event notifications, orders, results and queries</p>
         </div>
         <div class="cs-card">
             <h3>FHIR</h3>
-            <p>Resources + defined interactions</p>
-            <div class="cs-flow" style="margin: 28px 0;" aria-label="A client exchanges resources using defined interactions, for example a web API">
-                <span class="cs-step">Client</span><span class="cs-arrow" aria-hidden="true">↔</span><span class="cs-step">Resources</span>
-            </div>
-            <p class="cs-caption">Web APIs are one exchange approach</p>
+            <p><strong>Identifiable, linked resources</strong></p>
+            <p>e.g. Patient · Observation<br>Can be managed independently</p>
+            <p>REST APIs, messaging, documents and services</p>
+        </div>
+        <div class="cs-card">
+            <h3>Other standards + profiles</h3>
+            <p><strong>HL7 v3</strong><br>Model-based messaging</p>
+            <p><strong>CDA / C-CDA</strong><br>Clinical documents / templates</p>
+            <p><strong>IHE XDS.b / XCA</strong><br>Document sharing / cross-community access</p>
+            <p><strong>DICOM</strong><br>Imaging + related information</p>
         </div>
     </div>
-    <p class="cs-caption">In either approach: agree on clinical meaning, content and workflow.</p>
-    <p class="cs-source"><a href="https://www.hl7.org/implement/standards/product_brief.cfm?product_id=185">HL7 v2</a> · <a href="https://hl7.org/fhir/R4/exchange-module.html">FHIR exchange approaches</a></p>
+    <p class="cs-caption">Selected examples, not an exhaustive taxonomy. Profiles can build on these standards.</p>
+    <p><strong>Transition and coexistence—not a static domain</strong><br>New approaches arrive; deployed systems still need to communicate.</p>
+    <p class="cs-source"><a href="https://hl7.org/fhir/R4/comparison-v2.html">HL7 v2 / FHIR comparison</a> · <a href="https://hl7.org/fhir/R4/exchange-module.html">FHIR exchange methods</a> · <a href="https://www.hl7.org/implement/standards/product_brief.cfm?product_id=7">CDA</a> · <a href="https://profiles.ihe.net/ITI/TF/Volume1/ch-10.html">XDS.b</a> · <a href="https://profiles.ihe.net/ITI/TF/Volume1/ch-18.html">XCA</a></p>
     <aside class="notes">
         <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
-        <p class="pn-meta">14:30 · HL7 v2 and FHIR · planned allowance 120 seconds.</p>
-        <p class="pn-say">A system may send another system a message when something happens, such as a patient admission or a new result. HL7 v2 is a long-established approach to those exchanges.</p>
-        <p class="pn-say">FHIR, Fast Healthcare Interoperability Resources, organizes information into resources and defines ways to exchange them, including web APIs. Familiar web technology helps, but clinical meaning, required content and workflow still need agreement.</p>
-        <p class="pn-say">This is not a claim that FHIR only does request-response APIs or that one approach instantly replaces deployed messaging. We are distinguishing useful approaches, not ranking products.</p>
+        <p class="pn-meta">14:30 · Clinical exchange approaches · planned allowance 120 seconds.</p>
+        <p class="pn-say">These are two examples, not the whole landscape. HL7 v2 and FHIR make a useful comparison because they organize exchangeable information differently. The third bucket shows other standards and profiles you will encounter.</p>
+        <p class="pn-point">Compare the information structures in the first two cards.</p>
+        <p class="pn-say">In HL7 v2, segments are reusable parts of a message. PID carries patient identification, OBR describes an observation request, and OBX carries an observation or result. The message packages the segments needed for a particular interaction; those segments are not independently managed resources.</p>
+        <p class="pn-say">FHIR means Fast Healthcare Interoperability Resources. Its resources can have their own identities and refer to other resources: for example, an Observation can refer to a Patient. With a REST API, an application can read, search or update resources independently. That is a difference in information granularity and interaction model, not simply different names for the endpoints. Both have senders and receivers and can use client-server communication; v2 also supports queries, and FHIR also supports messaging and documents.</p>
+        <p class="pn-point">Indicate the other standards and profiles.</p>
+        <p class="pn-say">HL7 version 3 introduced model-based messaging. CDA, Clinical Document Architecture, structures whole clinical documents; Consolidated CDA supplies templates for them. IHE's Cross-Enterprise Document Sharing and Cross-Community Access profiles organize document sharing and access across organizations and communities. These profiles build on standards rather than replacing their content models. DICOM handles imaging and related information, as we just saw.</p>
+        <p class="pn-say">See how far this domain is from static: older messaging systems coexist with newer resource-based interfaces, and organizations are transitioning between approaches while keeping services running. This is not a simple replacement chain. Developers have to connect generations of systems and preserve clinical meaning and workflow through that transition.</p>
         <p class="pn-next-slide"></p>
-        <details class="pn-reference"><summary aria-label="Reference"></summary><p>Omit long pipe-delimited/XML examples from the main path. Existing FHIR notes saying every implementation uses an implementation guide need qualification, not verbatim reuse.</p><p><a href="https://www.hl7.org/implement/standards/product_brief.cfm?product_id=185">HL7 v2 product overview</a>; <a href="https://hl7.org/fhir/R4/exchange-module.html">FHIR R4 exchange module</a>; <a href="https://hl7.org/fhir/R4/conformance-rules.html">FHIR R4 conformance</a>, which names RESTful, messaging and document exchange frameworks. Both projected diagrams are conceptual; no server response or successful live exchange is shown.</p></details>
+        <details class="pn-reference"><summary aria-label="Reference"></summary><p><a href="https://hl7.org/fhir/R4/comparison-v2.html">FHIR R4 comparison with HL7 v2</a> explicitly distinguishes reusable message segments from independently manipulable resources, notes differences in identity, and confirms that both support event-based messaging and v2 supports queries. <a href="https://hl7.org/fhir/R4/exchange-module.html">FHIR exchange module</a> describes REST, messaging, documents and services. The contrast is not push versus pull, sender versus client, or an exclusive division of transport capabilities. The REST example describes supported interactions, not a requirement that every deployment expose every operation.</p><p>Additional examples: <a href="https://hl7.org/fhir/R4/comparison-v3.html">HL7 v3 messaging and its Reference Information Model</a>; <a href="https://www.hl7.org/implement/standards/product_brief.cfm?product_id=7">CDA R2</a>; <a href="https://hl7.org/cda/us/ccda/">C-CDA template library</a>; <a href="https://profiles.ihe.net/ITI/TF/Volume1/ch-10.html">XDS.b</a>; <a href="https://profiles.ihe.net/ITI/TF/Volume1/ch-18.html">XCA</a>; <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_6.3.html">DICOM information objects</a>. These are overlapping standards, implementation guides and integration profiles, not interchangeable alternatives. No universal migration schedule or claim that older systems are inherently unsafe is intended. This is a conceptual comparison, not a live exchange demonstration.</p></details>
     </aside>
 </section>

@@ -81,8 +81,8 @@ class RevisedCSLecture(unittest.TestCase):
         references = [node.attrs['data-external-replace']
                       for node in parsed(entry).all('section')
                       if 'data-external-replace' in node.attrs]
-        self.assertEqual(len(references), 34)
-        self.assertEqual(len(set(references)), 34)
+        self.assertEqual(len(references), 37)
+        self.assertEqual(len(set(references)), 37)
         return references
 
     def document(self, reference):
@@ -90,7 +90,7 @@ class RevisedCSLecture(unittest.TestCase):
         self.assertTrue(source.is_file(), f'Missing implemented slide: {reference}')
         return parsed(source)
 
-    def test_parallel_deck_loads_thirty_four_distinct_local_slides(self):
+    def test_parallel_deck_loads_thirty_seven_distinct_local_slides(self):
         references = self.references()
         for reference in references:
             with self.subTest(reference=reference):
@@ -100,7 +100,325 @@ class RevisedCSLecture(unittest.TestCase):
         self.assertEqual({source.resolve() for source in (DECK / 'slides').glob('*.html')},
                          {(DECK / reference).resolve() for reference in references})
 
-    def test_slide_starts_and_allowances_match_the_plan_and_total_one_hour(self):
+    def test_imaging_history_explains_shared_equipment_and_explicit_backward_step(self):
+        document = self.document('slides/early-imaging.html')
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        for phrase in ('$350,000 to $400,000', 'two million in 2021 dollars',
+                       'separate scanner for every department',
+                       'Sharing the scanner meant coordinating examinations.',
+                       'Sharing its output meant getting images',
+                       'And if you think that was early', 'Let’s go back another decade.'):
+            self.assertIn(phrase, speech)
+        self.assertNotIn('The equipment and need came first', speech)
+        self.assertNotIn('clinical data exchange started', speech)
+
+    def test_naming_slide_distinguishes_usage_from_professional_ownership(self):
+        document = self.document('slides/two-specialties.html')
+        visible = normalized(document, True)
+        for term in ('Clinical informatics', 'Medical informatics', 'Health IT',
+                     'Biomedical informatics', 'Health informatics',
+                     'Providers / doctors', 'Vendors / technical teams'):
+            self.assertIn(term, visible)
+        self.assertIn('Venn diagram', next(document.all('svg')).attrs.get('aria-label', ''))
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        self.assertIn('Formal definitions describe areas of work, not who owns them.', speech)
+        self.assertIn('colloquially', speech)
+        self.assertIn('do you mean the providers and doctors, or the vendors and technical teams?', speech)
+
+    def test_dicom_slide_separates_object_definitions_from_network_operations(self):
+        document = self.document('slides/dicom-context.html')
+        rows = {node.attrs.get('aria-label'): normalized(node, True)
+                for node in document.all('div') if 'aria-label' in node.attrs}
+        self.assertIn('DICOM information object definitions', rows)
+        self.assertIn('DICOM network services and DIMSE operations', rows)
+        objects = rows['DICOM information object definitions']
+        for term in ('CT Image IOD', 'MR Image IOD', 'Basic Text SR IOD'):
+            self.assertIn(term, objects)
+        operations = rows['DICOM network services and DIMSE operations']
+        for term in ('C-STORE', 'C-FIND', 'C-MOVE / C-GET', 'Modality worklist'):
+            self.assertIn(term, operations)
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        for phrase in ('Information Object Definition', 'instance contains actual values',
+                       'Service-Object Pair', 'CT Image Storage',
+                       'not the whole file wrapper', 'C-FIND returns matching attributes'):
+            self.assertIn(phrase, speech)
+        self.assertIn('Patient and study information are included in these objects', speech)
+
+    def test_clinical_exchange_compares_data_models_and_shows_other_options(self):
+        document = self.document('slides/clinical-exchange.html')
+        visible = normalized(document, True)
+        for term in ('Message → segments → fields', 'Identifiable, linked resources',
+                     'HL7 v3', 'CDA / C-CDA', 'IHE XDS.b / XCA',
+                     'Transition and coexistence—not a static domain'):
+            self.assertIn(term, visible)
+        self.assertNotIn('Source', visible)
+        self.assertNotIn('Receiver', visible)
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        for phrase in ('two examples, not the whole landscape',
+                       'Both have senders and receivers',
+                       'v2 also supports queries', 'FHIR also supports messaging and documents',
+                       'segments are reusable parts of a message',
+                       'resources can have their own identities',
+                       'not a simple replacement chain'):
+            self.assertIn(phrase, speech)
+
+    def test_standards_evolution_uses_lecturers_dental_change_proposal(self):
+        document = self.document('slides/standards-evolve.html')
+        visible = normalized(document, True)
+        self.assertIn('CP-1570', visible)
+        self.assertIn('Dental photo context', visible)
+        self.assertNotIn('CP-1233', normalized(document))
+        self.assertTrue(any(node.attrs.get('href') ==
+                            'https://dicom.nema.org/medical/dicom/final/'
+                            'cp1570_ft_add_dental_acquisition_attributes_into_VL_IOD.pdf'
+                            for node in document.all('a')))
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        for phrase in ('co-authored with Andrew Casertano', 'Acquisition Context Module',
+                       'coded context', 'private tags'):
+            self.assertIn(phrase, speech)
+
+    def test_standards_evolution_links_clunie_index_at_the_example(self):
+        document = self.document('slides/standards-evolve.html')
+        links = [node for node in document.all('a') if node.attrs.get('href') ==
+                 'https://www.dclunie.com/dicom-status/status.html#CP1570']
+        self.assertTrue(links)
+        self.assertIn('David Clunie', normalized(links[0]))
+        self.assertIn('CP history', normalized(document, True))
+        actions = ' '.join(normalized(node) for node in document.all('p')
+                           if 'pn-action' in node.attrs.get('class', '').split())
+        self.assertIn('CP-1570', actions)
+
+    def test_utf8_comparison_belongs_with_implementation_scope(self):
+        evolution = self.document('slides/standards-evolve.html')
+        self.assertNotIn('UTF-8', normalized(evolution))
+        document = self.document('slides/implementation-scope.html')
+        visible = normalized(document, True)
+        cards = [node for node in document.all('div')
+                 if 'cs-card' in node.attrs.get('class', '').split()]
+        self.assertIn('Selected capabilities', normalized(cards[0], True))
+        self.assertIn('General UTF-8 decoder', normalized(cards[1], True))
+        self.assertIn('Implement the complete decoding contract', normalized(cards[1], True))
+        for phrase in ('General UTF-8 decoder', '1–4-byte sequences',
+                       'Continuation bytes + range rules',
+                       'Detect invalid / truncated input', 'Selected capabilities'):
+            self.assertIn(phrase, visible)
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        for phrase in ('cannot omit valid sequence types', 'overlong encodings',
+                       'surrogate code points', 'U+10FFFF',
+                       'not implementing every Unicode text-processing feature',
+                       'all applicable requirements within that role'):
+            self.assertIn(phrase, speech)
+
+    def test_shared_services_adds_familiar_server_names(self):
+        document = self.document('slides/shared-services.html')
+        labels = [normalized(node) for node in document.all('text')]
+        for label in ('DICOM PACS', 'Image server', 'FHIR Server', 'Clinical-data', 'server'):
+            self.assertIn(label, labels)
+
+    def test_dicom_browser_shows_clickable_capture_and_machine_readable_source(self):
+        document = self.document('slides/dicom-browser.html')
+        captures = [node for node in document.all('img') if node.attrs.get('src') ==
+                    '/lectures/assets/cs-informatics/innolitics-dicom-browser-rows.png']
+        self.assertEqual(len(captures), 1)
+        self.assertTrue(captures[0].attrs.get('alt'))
+        self.assertTrue(any(captures[0] in link.children and link.attrs.get('href') ==
+                            'https://dicom.innolitics.com/ciods/ct-image/image-pixel/00280010'
+                            for link in document.all('a')))
+        self.assertTrue((ROOT / 'assets/cs-informatics/innolitics-dicom-browser-rows.png').is_file())
+        visible = normalized(document, True)
+        for label in ('PDF', 'HTML', 'DOCX', 'DocBook XML', 'Innolitics'):
+            self.assertIn(label, visible)
+        self.assertNotIn('Authored guide cards', visible)
+        self.assertFalse(list(document.all('iframe')))
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        self.assertIn('DocBook XML', speech)
+        self.assertIn('parses the HTML into JSON', speech)
+
+    def test_openehr_tour_shows_template_tools_and_repository_workflow(self):
+        document = self.document('slides/openehr-tools.html')
+        images = list(document.all('img'))
+        self.assertGreaterEqual(len(images), 2)
+        for image in images:
+            self.assertTrue(image.attrs.get('alt'))
+            self.assertTrue(any(image in link.children for link in document.all('a')))
+        visible = normalized(document, True)
+        for term in ('Archetype Designer', 'OPT', 'EHRbase', 'REST', 'AQL',
+                     'Medical data types', 'Reuse constraints'):
+            self.assertIn(term, visible)
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        for phrase in ('not physical database tables', 'AI coding assistant',
+                       'not invent them from a prompt', 'review the template',
+                       'Operational Template', 'validate'):
+            self.assertIn(phrase, speech)
+        self.assertTrue(any(node.attrs.get('href') ==
+                            'https://docs.ehrbase.org/docs/EHRbase/openEHR-Introduction/Load-Data'
+                            for node in document.all('a')))
+
+    def test_terminology_tour_shows_browser_and_reserves_later_hurdles(self):
+        document = self.document('slides/terminology-browser.html')
+        self.assertGreaterEqual(len(list(document.all('img'))), 2)
+        visible = normalized(document, True)
+        for label in ('Search', 'Concept Details', 'Taxonomy'):
+            self.assertIn(label, visible)
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        for phrase in ('Systematized Nomenclature of Medicine', 'Clinical Terms',
+                       'SNOMED International', 'England', 'not run by one country'):
+            self.assertIn(phrase, speech)
+        for phrase in ('patient ID', 'translation', 'synchronization', 'mapping automatic',
+                       'Challenges'):
+            self.assertNotIn(phrase, speech)
+        directions = ' '.join(normalized(node) for node in document.all('p')
+                              if 'pn-action' in node.attrs.get('class', '').split())
+        for phrase in ('Hold back', 'patient-ID', 'translation', 'synchronization'):
+            self.assertIn(phrase, directions)
+
+    def test_fhir_tour_compares_real_base_and_profile_captures(self):
+        document = self.document('slides/fhir-tools.html')
+        images = [node.attrs.get('src', '') for node in document.all('img')]
+        for name in ('fhir-patient-base-identifier.png',
+                     'fhir-patient-us-core-identifier.png', 'fhir-patient-examples-formats.png'):
+            self.assertTrue(any(source.endswith(name) for source in images))
+        visible = normalized(document, True)
+        for term in ('Differential', 'Snapshot', 'XML', 'JSON', 'Turtle',
+                     'SUSHI', 'IG Publisher', '0..*', '1..*'):
+            self.assertIn(term, visible)
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        self.assertIn('Differential shows the changes', speech)
+        self.assertIn('Snapshot shows the full resulting structure', speech)
+        self.assertIn('serializations, not programming languages', speech)
+
+    def test_imaging_toolkits_show_source_and_license_links(self):
+        document = self.document('slides/imaging-toolkits.html')
+        visible = normalized(document, True)
+        for slug in ('DCMTK/dcmtk', 'dcm4che/dcm4che'):
+            self.assertIn(slug, visible)
+            self.assertTrue(any(node.attrs.get('href') == 'https://github.com/' + slug
+                                for node in document.all('a')))
+        for label in ('BSD-style', 'MPL 1.1'):
+            self.assertIn(label, visible)
+
+    def test_challenges_bridge_reuses_service_labels_and_introduces_new_problems(self):
+        document = self.document('slides/beyond-transport.html')
+        original = self.document('slides/shared-services.html')
+        self.assertEqual([normalized(node) for node in document.all('text')],
+                         [normalized(node) for node in original.all('text')])
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        for phrase in ('So that seems to have covered everything, right?',
+                       'model data', 'standardize it', 'implement it', 'test it',
+                       'interoperability world', 'different set of problems',
+                       'build upon', 'Let me give you some examples.',
+                       'Suppose the services exchange information successfully.'):
+            self.assertIn(phrase, speech)
+        self.assertLess(speech.index('Let me give you some examples.'),
+                        speech.index('Suppose the services'))
+
+    def test_identity_readings_and_service_diagram_follow_their_examples(self):
+        references = self.references()
+        identity = references.index('slides/patient-identity.html')
+        self.assertEqual(references[identity:identity + 4], [
+            'slides/patient-identity.html', 'slides/patient-matching-research.html',
+            'slides/clinical-meaning.html', 'slides/identity-and-terminology-services.html',
+        ])
+        readings = self.document('slides/patient-matching-research.html')
+        links = [node for node in readings.all('a')
+                 if node.attrs.get('href', '').startswith('https://doi.org/')]
+        self.assertGreaterEqual(len(links), 5)
+        self.assertLessEqual(len(links), 10)
+        self.assertEqual(len({node.attrs['href'] for node in links}), len(links))
+        for link in links:
+            self.assertIn(link.attrs['href'].removeprefix('https://doi.org/'), normalized(link))
+        self.assertTrue(any(normalized(node) == '…' for node in readings.all('p')))
+        diagram = self.document('slides/identity-and-terminology-services.html')
+        labels = [normalized(node) for node in diagram.all('text')]
+        for label in ('EHR', 'Laboratory system', 'Imaging system', 'PIX manager',
+                      'Terminology service'):
+            self.assertIn(label, labels)
+        visible = normalized(diagram, True)
+        self.assertIn('Between institutions—and between departments within one institution.', visible)
+        speech = ' '.join(normalized(node) for node in diagram.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        self.assertIn('PIX does not translate clinical codes', speech)
+        self.assertIn('no suitable mapping', speech)
+
+    def test_connectathon_photographs_follow_the_lan_party_slide(self):
+        references = self.references()
+        position = references.index('slides/connectathons.html')
+        self.assertEqual(references[position + 1], 'slides/connectathon-photographs.html')
+        document = self.document('slides/connectathon-photographs.html')
+        images = list(document.all('img'))
+        self.assertGreaterEqual(len({node.attrs.get('src') for node in images}), 2)
+        self.assertTrue(all(node.attrs.get('alt') for node in images))
+        visible = normalized(document, True)
+        self.assertIn('Rennes', visible)
+        self.assertIn('2019', visible)
+        self.assertIn('stays at the Connectathon', visible)
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        self.assertIn('sales pitch', speech)
+        self.assertIn('trade secrets', speech)
+        self.assertIn('permission to disclose', speech)
+        self.assertIn('I have not found another setting', speech)
+
+    def test_resource_map_marks_examples_and_prompts_ai_questioning(self):
+        document = self.document('slides/resource-map.html')
+        cards = [node for node in document.all('div')
+                 if 'cs-card' in node.attrs.get('class', '').split()]
+        self.assertEqual(len(cards), 6)
+        for card in cards:
+            self.assertTrue(normalized(card).endswith('…'))
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        self.assertIn('question the AI', speech)
+        self.assertIn('If you do not know these resources exist', speech)
+        self.assertIn('may not offer them', speech)
+        self.assertIn('only a few examples', speech)
+
+    def test_history_notes_name_doctor_braunstein_and_explain_mycin(self):
+        document = self.document('slides/early-records.html')
+        speech = ' '.join(normalized(node) for node in document.all('p')
+                          if 'pn-say' in node.attrs.get('class', '').split())
+        self.assertIn("Dr. Mark Braunstein's Georgia Tech course", speech)
+        self.assertIn('Dr. Braunstein also recalls', speech)
+        self.assertIn('As Braunstein explains in his own lessons', speech)
+        self.assertIn('MYCIN was an experimental, rule-based expert system', speech)
+        self.assertIn('choose antimicrobial treatment for bacterial infections', speech)
+        self.assertIn('MYCIN is a name, not an acronym', speech)
+        self.assertIn('antibiotic names ending in -mycin', speech)
+
+    def test_history_clip_is_embedded_with_manual_playback_and_bounded_excerpt(self):
+        document = self.document('slides/early-records.html')
+        players = list(document.all('iframe'))
+        self.assertEqual(len(players), 1, 'Play the film in the slide, not a separate tab')
+        player = players[0]
+        source = urlsplit(player.attrs.get('data-src') or player.attrs.get('src', ''))
+        self.assertEqual(source.netloc, 'www.youtube.com')
+        self.assertEqual(source.path, '/embed/t-aiKlIc6uk')
+        self.assertEqual(dict(item.split('=', 1) for item in source.query.split('&')), {
+            'start': '0', 'end': '45', 'rel': '0', 'enablejsapi': '1',
+        })
+        self.assertTrue(player.attrs.get('title'))
+        self.assertEqual(player.attrs.get('referrerpolicy'), 'strict-origin-when-cross-origin')
+        self.assertIn('allowfullscreen', player.attrs)
+        self.assertNotIn('data-autoplay', player.attrs)
+        self.assertFalse(any('hospital-computing-video-preview' in node.attrs.get('src', '')
+                             for node in document.all('img')))
+        directions = ' '.join(normalized(node) for node in document.all('p')
+                              if 'pn-remain-silent' in node.attrs.get('class', '').split())
+        self.assertIn('Click Play in the embedded player', directions)
+        self.assertIn('timeline', directions)
+
+    def test_slide_starts_and_allowances_match_the_plan_and_total_sixty_one_minutes(self):
         plan = (DECK / 'design/D-slides.md').read_text()
         rows = [[cell.strip() for cell in re.split(r'(?<!\\)\|', line.strip('|'))]
                 for line in plan.splitlines() if re.match(r'^\| \d+ \|', line)]
@@ -132,8 +450,8 @@ class RevisedCSLecture(unittest.TestCase):
                     self.assertEqual(duration, 0)
                 else:
                     self.assertGreater(duration, 0)
-        self.assertEqual(expected_start, 3600)
-        self.assertEqual(sum(durations), 3600)
+        self.assertEqual(expected_start, 3660)
+        self.assertEqual(sum(durations), 3660)
 
     def test_every_slide_has_styled_read_aloud_notes_and_separate_actions(self):
         references = self.references()
@@ -209,13 +527,18 @@ class RevisedCSLecture(unittest.TestCase):
             self.assertIn(label, visible)
             offsets.append(visible.index(label))
         self.assertEqual(offsets, sorted(offsets))
+        outline_notes = normalized(next(outline.all('aside')))
+        self.assertIn("I've broken this lecture into four sections: standards, existing software "
+                      'and tools, challenges, and collaboration.', outline_notes)
+        self.assertIn("Here's a question for you.", outline_notes)
+        self.assertNotIn('what do people want from a powerful new technology?', outline_notes)
         hook = self.document(references[2])
         self.assertIn('What did people want to do with computers when they first became available?',
                       normalized(hook, True))
         fragments = [node for node in hook.all()
                      if 'fragment' in node.attrs.get('class', '').split()]
         self.assertEqual([re.sub(r'\W', '', normalized(node)) for node in fragments],
-                         ['Powerwar', 'Sensationsporn', 'Healthmedicine'])
+                         ['Powerwar', 'Sensationsadultcontent', 'Healthmedicine'])
         message = self.document(references[3])
         expected = ('Clinical informatics is a rich, interconnected ecosystem built over decades: '
                     'standards and tools you can build on, challenging problems still worth '

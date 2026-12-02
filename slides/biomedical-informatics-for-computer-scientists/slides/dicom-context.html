@@ -1,34 +1,40 @@
 <section id="dicom-context" data-duration="120" data-start="12:30" data-role="Body — standards: imaging is more than pixels">
     <h2>DICOM is more than pixels</h2>
-    <div class="cs-three" aria-label="Imaging information and its context">
+    <h3>Information Object Definitions (IODs) — what the data contains</h3>
+    <div class="cs-three" aria-label="DICOM information object definitions">
         <div class="cs-card">
             <svg viewBox="0 0 120 90" aria-hidden="true" style="width: 100px; height: 75px;"><g fill="none" stroke="currentColor" stroke-width="4"><rect x="15" y="10" width="90" height="70" rx="6"/><path d="M30 58l21-20 20 17 17-11M30 69h58"/><circle cx="83" cy="30" r="7"/></g></svg>
-            <h3>Image</h3><p class="cs-caption">Imaging information</p>
+            <h3>CT Image IOD</h3><p>CT pixels + clinical context</p>
         </div>
         <div class="cs-card">
-            <svg viewBox="0 0 120 90" aria-hidden="true" style="width: 100px; height: 75px;"><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="60" cy="28" r="16"/><path d="M26 78v-8c0-31 68-31 68 0v8z"/></g></svg>
-            <h3>Patient</h3><p class="cs-caption">Identity and context</p>
+            <svg viewBox="0 0 120 90" aria-hidden="true" style="width: 100px; height: 75px;"><g fill="none" stroke="currentColor" stroke-width="4"><rect x="15" y="10" width="90" height="70" rx="6"/><path d="M26 49h12l8-19 12 38 12-29 8 10h16"/></g></svg>
+            <h3>MR Image IOD</h3><p>MR pixels + clinical context</p>
         </div>
         <div class="cs-card">
             <svg viewBox="0 0 120 90" aria-hidden="true" style="width: 100px; height: 75px;"><g fill="none" stroke="currentColor" stroke-width="4"><rect x="28" y="14" width="64" height="68" rx="5"/><path d="M46 14V7h28v7M41 34h38M41 49h38M41 64h23"/></g></svg>
-            <h3>Examination</h3><p class="cs-caption">Study and acquisition</p>
+            <h3>Basic Text SR IOD</h3><p>Structured report + context</p>
         </div>
     </div>
-    <div class="cs-four" style="margin-top: 20px;" aria-label="Examples of DICOM services">
-        <div class="cs-step">Store</div>
-        <div class="cs-step">Query</div>
-        <div class="cs-step">Retrieve</div>
-        <div class="cs-step">Coordinate work<br><span class="cs-caption">Modality worklist</span></div>
+    <p class="cs-caption">An instance fills in the values; its data set can be saved in a file or transferred.</p>
+    <h3>Network services — DIMSE operations</h3>
+    <div class="cs-four" aria-label="DICOM network services and DIMSE operations">
+        <div class="cs-step">Storage<br><strong>C-STORE</strong><br>Transfer an instance</div>
+        <div class="cs-step">Query<br><strong>C-FIND</strong><br>Find matching records</div>
+        <div class="cs-step">Retrieve<br><strong>C-MOVE / C-GET</strong><br>Request instance transfer</div>
+        <div class="cs-step">Modality worklist<br><strong>C-FIND</strong><br>Get scheduled procedures</div>
     </div>
-    <p class="cs-caption">Useful capabilities depend on what the participating systems implement.</p>
-    <p class="cs-source"><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_6.3.html">Information objects</a> · <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_6.4.html">Services</a> · <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part04/chapter_K.html">Worklists</a></p>
+    <p style="font-size: 0.6em;"><strong>SOP Class</strong> = information definition + permitted operations<br>Example: CT Image Storage pairs the CT Image IOD with C-STORE.</p>
+    <p class="cs-source"><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_6.3.html">Information objects</a> · <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_6.4.html">Services</a> · <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part04/chapter_K.html">Worklists</a> · Support depends on both systems.</p>
     <aside class="notes">
         <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
         <p class="pn-meta">12:30 · DICOM · planned allowance 120 seconds.</p>
-        <p class="pn-say">DICOM means Digital Imaging and Communications in Medicine. It describes imaging objects and services, not simply a picture with a particular extension. Associated information can identify the patient, examination and acquisition context.</p>
-        <p class="pn-say">Its services also support storing, querying and retrieving imaging. A modality worklist lets imaging equipment obtain scheduled procedure information instead of requiring a person to retype everything. The capabilities depend on the functions the participating systems actually implement.</p>
-        <p class="pn-say">That is why receiving pixels alone does not use everything the infrastructure offers: the context and services are part of what developers can build on.</p>
+        <p class="pn-say">DICOM means Digital Imaging and Communications in Medicine. The top row shows what the data contains; the bottom shows network operations that exchange or query it.</p>
+        <p class="pn-point">Indicate the three object definitions in the top row.</p>
+        <p class="pn-say">IOD means Information Object Definition: the model, not an individual file. Here are CT and magnetic resonance image definitions, and a Basic Text Structured Report definition. An instance contains actual values. Patient and study information are included in these objects, not three separate files for image, patient and examination. An instance's data set can be saved inside a DICOM file or sent over the network.</p>
+        <p class="pn-point">Indicate Storage, then Query and Retrieve, then Modality worklist.</p>
+        <p class="pn-say">The bottom row shows DICOM Message Service Element, or DIMSE, operations. C-STORE transfers an instance's data set, not the whole file wrapper. C-FIND returns matching attributes, not the image pixels. C-MOVE and C-GET request retrieval through C-STORE transfers. Modality worklist also uses C-FIND, but to obtain scheduled procedure details so the scanner operator need not retype them.</p>
+        <p class="pn-say">SOP means Service-Object Pair. A SOP Class combines an information definition with permitted operations: CT Image Storage pairs the CT Image IOD with C-STORE. So SOP Classes connect these two rows; they are not simply the name for the network half. Both systems must support the relevant capabilities.</p>
         <p class="pn-next-slide"></p>
-        <details class="pn-reference"><summary aria-label="Reference"></summary><p>The projected object and service examples are checked against DICOM PS3.1 and PS3.4. Do not imply every product implements every service.</p><p>DICOM PS3.1 §6.3 describes information objects and attributes; §6.4 lists Storage, Query/Retrieve and Basic Worklist Management service classes. PS3.4 Annex K describes worklist access and scheduled imaging procedure information. <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_6.3.html">Objects</a>; <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_6.4.html">Services</a>; <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part04/chapter_K.html">Worklist specification</a>. The icons are authored symbols, not clinical images.</p></details>
+        <details class="pn-reference"><summary aria-label="Reference"></summary><p>Selected composite IOD examples: PS3.3 <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_A.3.html">CT Image</a>, <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_A.4.html">MR Image</a> and <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_A.35.html">Basic Text SR</a>. Their patient, study and series context is carried within each instance. <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part10/chapter_7.html">PS3.10 §7</a> distinguishes the file wrapper from the contained SOP Instance data set. IODs are definitions, not stationary files.</p><p><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part04/sect_6.5.html">PS3.4 §6.5</a> defines SOP Classes and their combination of IODs and DIMSE services; <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part04/sect_B.5.html">Table B.5-1</a> maps Storage SOP Classes to their IODs. <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part04/chapter_B.html">Storage</a> uses C-STORE; <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part04/chapter_C.html">Query/Retrieve</a> uses C-FIND, C-MOVE and C-GET. Retrieval uses C-STORE sub-operations: a different association for C-MOVE and the same association for C-GET. <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part04/chapter_K.html">Modality worklist</a> uses C-FIND over its worklist information model; it does not transfer a stored image instance or provide an entire scheduling system. <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_6.7.html">DIMSE message exchange</a> is the selected network example, not all DICOM networking; DICOMweb is outside this illustration. The icons are authored symbols, not clinical images.</p></details>
     </aside>
 </section>
