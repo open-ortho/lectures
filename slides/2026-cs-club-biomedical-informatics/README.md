@@ -4,6 +4,12 @@
 
 A one-hour introduction to biomedical informatics for computer science students. The lecture connects familiar computing problems to clinical workflows and introduces the standards, software, shared infrastructure, and communities already available in healthcare. The goal is to help future developers recognize when they can build on existing work—and know where to look—rather than reinventing data models, interfaces, or isolated proprietary solutions. Students will leave with starting points for further learning, projects, and research. No medical background is required.
 
+## Lecture design
+
+The [design documents](design/README.md) record the confirmed planning brief,
+approved main message and explanatory argument draft for review. The slide plan
+has not yet been developed; the existing deck remains unchanged.
+
 ## Presentation history
 
 - [Event announcement](../../events/2026-12-02-biomedical-informatics/)
