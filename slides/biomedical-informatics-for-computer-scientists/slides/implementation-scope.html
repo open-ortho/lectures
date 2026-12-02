@@ -1,0 +1,31 @@
+<section id="implementation-scope" data-duration="120" data-start="21:00" data-role="Body — standards: implementation scope">
+    <h2>Implement your application's role—not the whole standard</h2>
+    <div class="cs-columns">
+        <div class="cs-card" aria-label="A selected application scope within a broad healthcare standard">
+            <h3>A broad healthcare standard</h3>
+            <p class="cs-caption">Many capabilities · many application roles</p>
+            <div class="cs-step" style="border: 2px solid currentColor; margin: 24px 12px; padding: 22px;">
+                <strong>Your application's role</strong>
+                <p>Selected capabilities</p>
+                <p class="cs-caption">All applicable requirements within that scope</p>
+            </div>
+            <p class="cs-caption">Other roles remain outside this scope.</p>
+        </div>
+        <ol class="cs-timeline" style="grid-template-columns: 1fr; list-style: none; padding: 0; margin: 0;" aria-label="Implementation scope and verification">
+            <li class="cs-step"><span class="cs-badge">1</span> Select capabilities</li>
+            <li class="cs-step"><span class="cs-badge">2</span> Meet applicable requirements</li>
+            <li class="cs-step"><span class="cs-badge">3</span> Declare support and test with partners</li>
+        </ol>
+    </div>
+    <p class="cs-caption">Correctly scoped implementation ≠ incomplete conformance</p>
+    <p class="cs-source"><a href="https://hl7.org/fhir/R4/conformance-rules.html">Example: FHIR R4 conformance rules and capability statements</a></p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">21:00 · Implementation scope · planned allowance 120 seconds.</p>
+        <p class="pn-say">A broad healthcare standard covers many jobs. One application is generally not expected to implement every one. It selects the capabilities needed for its role and must meet the applicable requirements within that scope.</p>
+        <p class="pn-say">Profiles and implementation guides can constrain use for a particular purpose. Capability declarations and conformance statements describe supported functions. These mechanisms differ across standards; none is permission to ignore requirements.</p>
+        <p class="pn-say">Frameworks can grow resource by resource or service by service. You can begin with a useful scope rather than implementing the universe. Now let us see the software that already exists.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference"><summary aria-label="Reference"></summary><p>Do not project “partial compliance is fine.” Correctly scoped implementation and incomplete conformance are different.</p><p><a href="https://hl7.org/fhir/R4/conformance-rules.html">FHIR R4 conformance rules</a>: “Applications claiming conformance to this specification make the claim in respect of a specific exchange framework” and “Systems can only claim FHIR Conformance for functionality described in the applicable CapabilityStatement.” A CapabilityStatement describes kinds of resources and operations provided or consumed. Other standards use their own scope and conformance mechanisms.</p></details>
+    </aside>
+</section>

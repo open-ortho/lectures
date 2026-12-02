@@ -1,0 +1,43 @@
+<section id="continuity" data-start="45:30" data-duration="90" data-role="Body — challenges: compatibility and continuity">
+    <h2>A cleaner model must coexist<br>with ongoing care</h2>
+    <div class="cs-three">
+        <div class="cs-card">
+            <h3>Before</h3>
+            <p><strong>Existing system</strong></p>
+            <p>Deployed exchanges<br>Historical records</p>
+        </div>
+        <div class="cs-card">
+            <h3>During</h3>
+            <p><strong>Old ↔ new</strong></p>
+            <p>Stage the transition.<br>Validate the boundary.</p>
+        </div>
+        <div class="cs-card">
+            <h3>After</h3>
+            <p><strong>Replacement</strong></p>
+            <p>Historical information<br>still interpretable</p>
+        </div>
+    </div>
+    <div class="cs-flow" aria-label="Migration proceeds through checked stages rather than an instant switch">
+        <div class="cs-step">Preserve information</div>
+        <span class="cs-arrow" aria-hidden="true">→</span>
+        <div class="cs-step">Check interpretation</div>
+        <span class="cs-arrow" aria-hidden="true">→</span>
+        <div class="cs-step">Continue care</div>
+    </div>
+    <p class="cs-lead">Care does not pause while we change the model.</p>
+    <p class="cs-caption">Conceptual migration—not a report of a particular deployment.</p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">45:30 · Compatibility and continuity · planned allowance 90 seconds.</p>
+        <p class="pn-say">Suppose you design a cleaner replacement for a clinical system. The challenge is not just whether the new model is better: other systems still depend on the existing exchanges, and years of records were created under the old model.</p>
+        <p class="pn-point">Trace Before, During and After, including the historical records at both ends.</p>
+        <p class="pn-say">During a staged migration, old and new systems may need to coexist. You need to check that information remains interpretable across that boundary and that historical records remain usable. Preserving information means retaining the records and the context needed to understand them; it does not mean merely counting the files that arrived. Meanwhile, people still need the systems to provide care.</p>
+        <p class="pn-say">That is why compatibility and migration validation are engineering work, not merely resistance to a cleaner design. The question is how to introduce improvements without losing existing information or interrupting the work that depends on it.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>Authored conceptual migration scenario, based on the lecture's compatibility and continuity argument. No actual deployment, tested migration procedure or universal physical architecture is claimed. The diagram does not require every obsolete interface to be preserved indefinitely or historical records to be copied into one particular database. They must remain interpretable for the intended use.</p>
+            <p>Evolution of clinical knowledge was covered earlier. This slide concerns the practical consequences of introducing a replacement while deployed exchanges, historical information and clinical work continue.</p>
+        </details>
+    </aside>
+</section>

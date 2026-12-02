@@ -1,0 +1,41 @@
+<section id="terminology-browser" data-duration="120" data-start="30:00" data-role="Body — tools: terminology browser">
+    <h2>Clinical terminology is more than a word list</h2>
+    <figure>
+        <svg viewBox="0 0 920 300" role="img" aria-labelledby="terminology-title terminology-desc">
+            <title id="terminology-title">Several medical expressions, one clinical meaning and a relationship</title>
+            <desc id="terminology-desc">Heart attack, myocardial infarction and MI are different expressions for one clinical meaning. A site relationship links that meaning to heart muscle. This is an authored conceptual sketch, not an extracted SNOMED CT record.</desc>
+            <defs><marker id="terminology-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e7ad52"></path></marker></defs>
+            <g stroke="#e7ad52" stroke-width="2" fill="none" marker-end="url(#terminology-arrow)">
+                <path d="M 266 100 L 337 119"></path><path d="M 266 159 H 337"></path><path d="M 266 218 L 337 200"></path><path d="M 590 158 H 665"></path>
+            </g>
+            <g fill="#17191c" stroke="#aaa" stroke-width="2">
+                <rect x="12" y="72" width="254" height="56" rx="8"></rect><rect x="12" y="131" width="254" height="56" rx="8"></rect><rect x="12" y="190" width="254" height="56" rx="8"></rect>
+                <rect x="342" y="83" width="248" height="151" rx="8"></rect><rect x="671" y="107" width="237" height="103" rx="8"></rect>
+            </g>
+            <g fill="#eee" font-family="sans-serif" font-size="22" text-anchor="middle">
+                <text x="139" y="36" fill="#e7ad52">Descriptions</text><text x="466" y="36" fill="#e7ad52">Concept</text><text x="790" y="36" fill="#e7ad52">Related concept</text>
+                <text x="139" y="108">Heart attack</text><text x="139" y="167">Myocardial infarction</text><text x="139" y="226">MI</text>
+                <text x="466" y="144">One clinical</text><text x="466" y="178">meaning</text>
+                <text x="629" y="140" font-size="20">Site</text><text x="790" y="166">Heart muscle</text>
+            </g>
+        </svg>
+        <figcaption class="cs-caption">Authored concept sketch using ordinary medical terms—not a terminology export or browser capture.</figcaption>
+    </figure>
+    <p>SNOMED CT lets you explore concepts,<br>descriptions and typed relationships.</p>
+    <p class="cs-source"><a href="https://medlineplus.gov/heartattack.html" target="_blank" rel="noopener">[31] Medical wording: NIH MedlinePlus</a> · Coded examples: <a href="https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide/readme/authoring/general-naming-conventions/descriptions/synonym" target="_blank" rel="noopener">[8] SNOMED synonyms</a> / <a href="https://docs.snomed.org/education/snomed-ct-education-editorial-guide/readme/snomed-ct-introduction/knowledge-representation" target="_blank" rel="noopener">[21] relationships</a>.<br>Linked examples: US-English synonym guidance / Education Guide, January 2026 basis—not a release snapshot.</p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">30:00 · Terminology browser tour · planned allowance 120 seconds.</p>
+        <p class="pn-say">Here is another kind of resource: a clinical terminology browser. SNOMED CT organizes clinical concepts, descriptions and relationships. This authored sketch illustrates that organization using ordinary medical expressions; it is not a copy of a SNOMED concept record.</p>
+        <p class="pn-point">Follow the three descriptions on the left into the central concept.</p>
+        <p class="pn-say">Heart attack is also called myocardial infarction, or MI. These different strings can express the same clinical meaning. A terminology distinguishes that meaning from the particular words used to describe it, rather than treating every string as a separate diagnosis.</p>
+        <p class="pn-point">Follow the Site arrow to Heart muscle on the right.</p>
+        <p class="pn-say">Concepts can also have typed relationships to other concepts. Here the site is heart muscle. This is a conceptual illustration, not an exact SNOMED relationship export. The linked official documentation supplies a concrete coded synonym example and a modeled relationship for further inspection.</p>
+        <p class="pn-say">When you explore the terminology, pay attention to the edition and language or dialect. The linked education example is based on January 2026 editorial guidance, not a captured terminology release. The diagram is sufficient for our tour; no live browser is needed. A terminology helps investigate meaning, but it does not make every mapping automatic. We will return to that difficulty in Challenges.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>The ordinary-language terms and heart-muscle context are independently supported by <a href="https://medlineplus.gov/heartattack.html">NIH MedlinePlus</a>. The diagram is an authored concept sketch, not an extracted terminology record, complete logical definition, direct inferred-parent list or release-specific browser result. Concrete SNOMED identifiers, preferred terms and relationship records remain link-only in the <a href="https://docs.snomed.org/snomed-ct-specifications/snomed-ct-editorial-guide/readme/authoring/general-naming-conventions/descriptions/synonym">official Synonym guidance</a> and <a href="https://docs.snomed.org/education/snomed-ct-education-editorial-guide/readme/snomed-ct-introduction/knowledge-representation">Education Editorial Guide</a>. Explicit permission to republish those coded records in this public deck was not established; an educational label or public browsing alone is not such permission. The optional <a href="https://browser.ihtsdotools.org/">SNOMED browser</a> denied this environment's IP and is not required for delivery. <a href="https://www.snomed.org/licensing">Implementation licensing</a> is a separate question; the browser is not a production terminology API.</p>
+        </details>
+    </aside>
+</section>

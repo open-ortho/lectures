@@ -1,0 +1,39 @@
+<section id="dicom-browser" data-duration="120" data-start="25:00" data-role="Body — tools: inspect the imaging standard">
+    <h2>You can explore the imaging model in a browser</h2>
+    <div class="cs-flow" aria-label="Browse an object, then a module, then an attribute">
+        <div class="cs-step"><a href="https://dicom.innolitics.com/ciods/ct-image" target="_blank" rel="noopener">CT Image</a><br>Object definition</div>
+        <span class="cs-arrow" aria-hidden="true">→</span>
+        <div class="cs-step"><a href="https://dicom.innolitics.com/ciods/ct-image/image-pixel" target="_blank" rel="noopener">Image Pixel</a><br>Mandatory module</div>
+        <span class="cs-arrow" aria-hidden="true">→</span>
+        <div class="cs-step"><a href="https://dicom.innolitics.com/ciods/ct-image/image-pixel/00280010" target="_blank" rel="noopener">Rows</a><br>Required attribute</div>
+    </div>
+    <div class="cs-columns">
+        <div class="cs-card">
+            <h3>A CT image includes context</h3>
+            <p>Selected mandatory modules:</p>
+            <p>Patient · General Study<br>General Series · Image Pixel<br>CT Image</p>
+        </div>
+        <div class="cs-card">
+            <h3>Inspect one attribute</h3>
+            <p><strong>(0028,0010) Rows</strong><br>Number of rows in the image</p>
+            <p>Type 1: required, non-empty<br>Value: unsigned short (US)<br>Value multiplicity: 1</p>
+        </div>
+    </div>
+    <p class="cs-caption">Authored guide cards—not browser screenshots or a patient dataset.</p>
+    <p class="cs-source">[3–5] <a href="https://dicom.innolitics.com/ciods/ct-image/image-pixel/00280010" target="_blank" rel="noopener">Innolitics DICOM browser</a> · data synced 18 April 2024.<br><a href="https://www.dicomstandard.org/current" target="_blank" rel="noopener">[15] Official DICOM standard</a> remains the authority.</p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">25:00 · DICOM browser tour · planned allowance 120 seconds.</p>
+        <p class="pn-say">A large specification becomes less abstract when you can browse it. These guide cards follow a real path through the Innolitics DICOM browser. They are an authored summary, not a screenshot, and they work without opening the website.</p>
+        <p class="pn-point">Follow CT Image to Image Pixel to Rows across the three boxes.</p>
+        <p class="pn-say">CT means computed tomography, an imaging technique introduced in our history. Start with the CT Image object definition. A patient can have many studies; a study groups imaging for an examination, a series groups related images within that study, and an image is an individual object. The selected modules carry that context as well as the pixels. Image Pixel is one mandatory module. Within it, Rows has the tag shown here, and tells us the number of rows in the image.</p>
+        <p class="pn-point">Indicate the Rows card and its three constraints.</p>
+        <p class="pn-say">Type one means the attribute must be present with a valid, non-empty value. Its value representation is an unsigned short, and its value multiplicity is one. We are inspecting the definition, not reading a measurement from a scan.</p>
+        <p class="pn-say">You do not have to infer every field by reverse engineering a vendor's file. The model is available for inspection. This browser is a useful navigation aid; its displayed synchronization date is April 2024, and the official standard remains the authority for technical decisions. Next, let us look at reusable models of clinical content.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>Checked read-only path: <a href="https://dicom.innolitics.com/ciods/ct-image">CT Image</a> → <a href="https://dicom.innolitics.com/ciods/ct-image/image-pixel">Image Pixel</a> → <a href="https://dicom.innolitics.com/ciods/ct-image/image-pixel/00280010">Rows</a>. The CT module list is a selection, not the complete list. Module usage M and attribute Type 1 are distinct requirements. The browser reports tag (0028,0010), Required (1), keyword Rows, VM 1 and US. Browser footer states data synchronization on 18 April 2024. The visible cards are the complete offline tour; the links are optional read-only further exploration. No file editor, upload or live navigation is required.</p>
+        </details>
+    </aside>
+</section>

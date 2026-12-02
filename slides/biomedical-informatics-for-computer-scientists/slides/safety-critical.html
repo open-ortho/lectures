@@ -1,0 +1,34 @@
+<section id="safety-critical" data-start="47:00" data-duration="150" data-role="Body — challenges: safety-critical responsibility">
+    <h2>People's lives are at stake.<br>Take the work seriously.</h2>
+    <div class="cs-columns">
+        <div class="cs-card">
+            <h3>Documented historical harm</h3>
+            <p><strong>Therac-25 · 1985–1987</strong></p>
+            <p>Six known radiation-overdose accidents;<br>deaths and serious injuries.</p>
+            <p>Software, system-design<br>and organizational failures.</p>
+        </div>
+        <div class="cs-card">
+            <h3>My patient-ID warning</h3>
+            <p><strong>Wrong patient → wrong information in care</strong></p>
+            <p>I have met developers who did not take patient identification seriously.</p>
+        </div>
+    </div>
+    <p class="cs-lead"><strong>If you will not take that responsibility seriously,<br>choose another domain.</strong></p>
+    <p class="cs-source">Historical source: <a href="https://web.stanford.edu/class/archive/cs/cs295/cs295.1086/papers/Therac-25.pdf">Nancy G. Leveson &amp; Clark S. Turner, 1993 [4]</a></p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">47:00 · Safety-critical responsibility · planned allowance 150 seconds.</p>
+        <p class="pn-say">Medical informatics is a serious domain, where people's lives are at stake, like military systems, aeronautics and the aerospace industry. If you do not believe it is that serious, that is OK—just go do something else, or you will end up hurting people.</p>
+        <p class="pn-say">I am saying this because I have personally met developers who do not take this seriously and keep delivering subpar code. I mean to the level of getting patient IDs wrong, which is a huge no-no. Associating information with the wrong patient can put someone else's results into a clinical decision.</p>
+        <p class="pn-pause">Let the warning land before moving to the historical example.</p>
+        <p class="pn-say">There is documented history behind this warning. Therac-25 was a computerized radiation-therapy machine. Between 1985 and 1987, six known accidents involved massive radiation overdoses, with deaths and serious injuries. The investigation describes interacting software, system-design and organizational failures—not just one bad line of code. It is a separate historical example, not a patient-identification failure.</p>
+        <p class="pn-say">The engineering lesson is to take safety seriously in the design, independent safeguards, validation and response to reported failures. A standard or a passing interoperability test is not enough on its own.</p>
+        <p class="pn-say">This work can still be intellectually exciting and enjoyable. Taking responsibility for its consequences is the condition, not the opposite, of that enthusiasm. Let us look at people doing careful technical work together.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>Sources: [4] Nancy G. Leveson and Clark S. Turner, <a href="https://web.stanford.edu/class/archive/cs/cs295/cs295.1086/papers/Therac-25.pdf">An Investigation of the Therac-25 Accidents</a>, IEEE Computer 26(7), 1993, opening and system-accident discussion. Preserve six known accidents in June 1985–January 1987 and deaths/serious injuries, without inventing a death total or attributing them to patient-ID matching.</p>
+            <p>The patient-ID account is the lecturer's firsthand experience, not a vendor survey, independently verified injury report or explanation of the Therac-25 accidents. The admonition about hurting people is near-verbatim lecturer wording, not a statistical guarantee. The comparison with military, aeronautics and aerospace work concerns stakes, not identical regulation or a claim that every informatics application has identical safety criticality. Software quality alone does not establish safety.</p>
+        </details>
+    </aside>
+</section>

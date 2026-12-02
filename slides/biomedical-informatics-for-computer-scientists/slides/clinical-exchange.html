@@ -1,0 +1,32 @@
+<section id="clinical-exchange" data-duration="120" data-start="14:30" data-role="Body — standards: messages and resource access">
+    <h2>Clinical exchange has more than one shape</h2>
+    <div class="cs-columns">
+        <div class="cs-card">
+            <h3>HL7 v2</h3>
+            <p>Send a clinical event or result</p>
+            <div class="cs-flow" style="margin: 28px 0;" aria-label="A source sends a clinical message to a receiving system">
+                <span class="cs-step">Source</span><span class="cs-arrow" aria-hidden="true">→</span><span class="cs-step">Receiver</span>
+            </div>
+            <p class="cs-caption">For example: admission or a new result</p>
+        </div>
+        <div class="cs-card">
+            <h3>FHIR</h3>
+            <p>Resources + defined interactions</p>
+            <div class="cs-flow" style="margin: 28px 0;" aria-label="A client exchanges resources using defined interactions, for example a web API">
+                <span class="cs-step">Client</span><span class="cs-arrow" aria-hidden="true">↔</span><span class="cs-step">Resources</span>
+            </div>
+            <p class="cs-caption">Web APIs are one exchange approach</p>
+        </div>
+    </div>
+    <p class="cs-caption">In either approach: agree on clinical meaning, content and workflow.</p>
+    <p class="cs-source"><a href="https://www.hl7.org/implement/standards/product_brief.cfm?product_id=185">HL7 v2</a> · <a href="https://hl7.org/fhir/R4/exchange-module.html">FHIR exchange approaches</a></p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">14:30 · HL7 v2 and FHIR · planned allowance 120 seconds.</p>
+        <p class="pn-say">A system may send another system a message when something happens, such as a patient admission or a new result. HL7 v2 is a long-established approach to those exchanges.</p>
+        <p class="pn-say">FHIR, Fast Healthcare Interoperability Resources, organizes information into resources and defines ways to exchange them, including web APIs. Familiar web technology helps, but clinical meaning, required content and workflow still need agreement.</p>
+        <p class="pn-say">This is not a claim that FHIR only does request-response APIs or that one approach instantly replaces deployed messaging. We are distinguishing useful approaches, not ranking products.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference"><summary aria-label="Reference"></summary><p>Omit long pipe-delimited/XML examples from the main path. Existing FHIR notes saying every implementation uses an implementation guide need qualification, not verbatim reuse.</p><p><a href="https://www.hl7.org/implement/standards/product_brief.cfm?product_id=185">HL7 v2 product overview</a>; <a href="https://hl7.org/fhir/R4/exchange-module.html">FHIR R4 exchange module</a>; <a href="https://hl7.org/fhir/R4/conformance-rules.html">FHIR R4 conformance</a>, which names RESTful, messaging and document exchange frameworks. Both projected diagrams are conceptual; no server response or successful live exchange is shown.</p></details>
+    </aside>
+</section>

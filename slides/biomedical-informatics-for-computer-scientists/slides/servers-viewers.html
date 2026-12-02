@@ -1,0 +1,33 @@
+<section id="servers-viewers" data-duration="90" data-start="37:30" data-role="Body — tools: servers and viewers">
+    <h2>There are applications and services to explore too</h2>
+    <div class="cs-columns">
+        <div class="cs-card">
+            <h3>Archives: store + serve</h3>
+            <p><a href="https://orthanc.uclouvain.be/book/" target="_blank" rel="noopener">[16] Orthanc</a><br>DICOM server + REST API;<br>plugin ecosystem</p>
+            <p><a href="https://github.com/dcm4che/dcm4chee-arc-light/wiki" target="_blank" rel="noopener">[17] dcm4chee Archive 5</a><br>Java-based DICOM archive;<br>distinct from the dcm4che toolkit</p>
+        </div>
+        <div class="cs-card">
+            <h3>Viewers: open + inspect</h3>
+            <p><a href="https://weasis.org/en/index.html" target="_blank" rel="noopener">[18] Weasis</a><br>DICOM viewer; local files<br>and archive integration</p>
+            <p><a href="https://horosproject.org/about/" target="_blank" rel="noopener">[19] Horos</a><br>Open-source medical image<br>viewer for macOS</p>
+        </div>
+    </div>
+    <div class="cs-flow" aria-label="A viewer requests a study; a compatible archive returns imaging objects. Conceptual, not a tested connection.">
+        <div class="cs-step">Archive<br>Store + serve</div><span class="cs-arrow" aria-hidden="true">↔</span><div class="cs-step">Viewer<br>Request + inspect</div>
+    </div>
+    <p class="cs-source">Authored role cards from the linked project documentation—not application screenshots.<br>Conceptual exchange only; versions, compatible services and configuration must be checked for a real connection.</p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">37:30 · Servers and viewers · planned allowance 90 seconds.</p>
+        <p class="pn-say">Libraries are only part of the landscape. There are archives that store and serve imaging, and viewers that let people inspect it. These cards identify four existing projects by the roles we want to explore, rather than pretending we have installed four applications today.</p>
+        <p class="pn-point">Indicate the archive card, then the viewer card.</p>
+        <p class="pn-say">Orthanc provides a DICOM server, a REST API and plugins. dcm4chee Archive is an archive application built in the Java ecosystem; it is distinct from the dcm4che toolkit. Weasis is a viewer that can open local DICOM files and integrate with archives. Horos is an open-source medical image viewer for macOS.</p>
+        <p class="pn-say">In a compatible configuration, a viewer can request a study and receive the imaging objects from an archive. That is the conceptual relationship in the strip below, not a connection we have tested between these particular products.</p>
+        <p class="pn-say">Keep the roles distinct: a library is not a running archive, and a viewer is not automatically every kind of server. These projects have additional capabilities and different requirements. We are identifying places to investigate, not ranking products or certifying them for clinical use.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>Read-only sources: <a href="https://orthanc.uclouvain.be/book/">Orthanc Book</a>, <a href="https://github.com/dcm4che/dcm4chee-arc-light/wiki">DCM4CHEE Archive 5.x documentation</a>, <a href="https://weasis.org/en/index.html">Weasis documentation</a> and <a href="https://horosproject.org/about/">Horos mission/about page</a>. The official pages establish the selected roles; no installed versions or tested pairwise interoperability are asserted. The archive/viewer distinction describes the teaching role, not exclusive feature sets. No real study, screenshot containing patient information, installation, clinical deployment or public-server mutation is used.</p>
+        </details>
+    </aside>
+</section>

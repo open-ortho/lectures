@@ -1,0 +1,34 @@
+<section id="shared-clinical-models" data-duration="150" data-start="16:30" data-role="Body — standards: persistence and clinical modeling">
+    <h2>You can build around shared clinical models</h2>
+    <div class="cs-columns">
+        <div class="cs-card">
+            <h3>Exchange over a local model</h3>
+            <div class="cs-step">Applications</div>
+            <p class="cs-arrow" aria-hidden="true">↕</p>
+            <div class="cs-step">Shared exchange interface</div>
+            <p class="cs-arrow" aria-hidden="true">↕</p>
+            <div class="cs-step">Locally organized record</div>
+        </div>
+        <div class="cs-card">
+            <h3>Model-driven persistence</h3>
+            <p class="cs-caption">The openEHR approach</p>
+            <dl style="margin: 0;">
+                <dt><strong>Reference model</strong></dt><dd class="cs-caption">Shared foundation</dd>
+                <dt><strong>Archetypes</strong></dt><dd class="cs-caption">Reusable clinical concepts</dd>
+                <dt><strong>Templates</strong></dt><dd class="cs-caption">Combine + constrain for a use</dd>
+            </dl>
+            <div class="cs-step" style="margin-top: 18px;">Persistent clinical record</div>
+        </div>
+    </div>
+    <p class="cs-caption">These approaches can coexist. Logical models—not identical physical tables.</p>
+    <p class="cs-source"><a href="https://specifications.openehr.org/releases/BASE/latest/architecture_overview.html#_multi_level_modelling_and_archetypes">openEHR architecture: multi-level modelling</a></p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">16:30 · openEHR approach · planned allowance 150 seconds.</p>
+        <p class="pn-say">There is another interesting architectural choice. You can expose a shared exchange interface over a database organized in your own way. You can also build the persistent clinical record around shared clinical models.</p>
+        <p class="pn-say">openEHR develops that second approach. Its reference model provides a foundation; archetypes describe reusable clinical concepts; templates combine and constrain them for particular uses. That creates possibilities for repositories, queries and applications built around those objects.</p>
+        <p class="pn-say">Other standards also have information models, and openEHR does not require every database to have identical physical tables. The distinction is the role of the shared clinical model in the persistent record. We will shortly look at tools that make this tangible.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference"><summary aria-label="Reference"></summary><p>These approaches can coexist; do not make persistence and exchange mutually exclusive capabilities. No automatic application-generation claim is established by this conceptual comparison.</p><p><a href="https://specifications.openehr.org/releases/BASE/latest/architecture_overview.html#_multi_level_modelling_and_archetypes">openEHR Architecture Overview §4.1.1</a> distinguishes the reference model, reusable archetypes and use-case-specific templates. It describes templates as combining required elements of relevant archetypes. The figure is an authored conceptual comparison, not a prescribed API stack or physical storage design.</p></details>
+    </aside>
+</section>

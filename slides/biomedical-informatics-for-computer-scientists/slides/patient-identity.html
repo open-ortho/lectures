@@ -1,0 +1,40 @@
+<section id="patient-identity" data-start="40:30" data-duration="150" data-role="Body — challenges: identity">
+    <h2>A patient identifier is local<br>to an issuing domain</h2>
+    <div class="cs-flow" aria-label="Clinic A identifier 123 and Hospital B identifier 987; whether they identify the same person is not established">
+        <div class="cs-step">Clinic A<br><strong>123</strong></div>
+        <div class="cs-step fragment" data-fragment-index="0">↔ <strong>PIX</strong> ↔<br> Cross-reference service</div>
+        <div class="cs-step">Hospital B<br><strong>987</strong></div>
+    </div>
+    <p class="cs-caption">Synthetic identifiers; no patient records. No confirmed match is shown.</p>
+    <p class="cs-lead">Which records belong to the same person?</p>
+    <div class="cs-columns">
+        <div class="cs-card">
+            <h3>Ambiguous link?</h3>
+            <p>Review under an agreed policy.</p>
+        </div>
+        <div class="cs-card">
+            <h3>Wrong link?</h3>
+            <p>Correct it and communicate the change.</p>
+        </div>
+    </div>
+    <p>PIX standardizes transactions—not the matching algorithm.</p>
+    <p class="cs-source">Source: <a href="https://profiles.ihe.net/ITI/TF/Volume1/ch-5.html">IHE Patient Identifier Cross-referencing (PIX) [1]</a></p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">40:30 · Patient identity · planned allowance 150 seconds.</p>
+        <p class="pn-say">These are synthetic identifiers from two separate organizations. Clinic A calls a patient 123; Hospital B calls a patient 987. We have not established whether they are the same person. Neither number is a universal person key. Even equal numbers in different issuing domains need not refer to the same person.</p>
+        <p class="pn-say">What information or policies would you want before linking these records?</p>
+        <p class="pn-pause">Take one or two observations. If nobody responds, continue with the example rather than assuming agreement.</p>
+        <p class="pn-say">A similar name is not enough on its own. People can share names and dates of birth; information can also be mistyped or change. The question is whether there is sufficient evidence under an agreed policy to link the records, and how to handle uncertainty.</p>
+        <p class="pn-next-fragment">Reveal the cross-reference service between the two issuing domains.</p>
+        <p class="pn-say">Patient Identifier Cross-referencing, or PIX, provides transactions for exchanging patient identity information and querying related patient identifiers. It also provides update notifications. The diagram shows that interaction, not a confirmed link between these two numbers.</p>
+        <p class="pn-say">PIX does not prescribe one universal matching algorithm. The participating organizations still need policies, suitable data and a process for reviewing ambiguity. If a link is found to be wrong, correcting it and communicating the change matter too: systems may already have used the earlier association.</p>
+        <p class="pn-say">Notice what we have matched: records to a person. We have not yet decided whether two clinical descriptions mean the same thing. That is the next problem.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>Sources: [1] <a href="https://profiles.ihe.net/ITI/TF/Volume1/ch-5.html">IHE IT Infrastructure Technical Framework, volume 1, chapter 5</a>. PIX specifies identity feeds, queries and update notifications while explicitly leaving enterprise cross-referencing policies and algorithms outside its scope. Sections 5.2.1 and 5.3 illustrate ambiguity, including very similar demographic information. The two identifiers on this slide are an authored synthetic case, not identifiers copied from the framework.</p>
+            <p>Reviewing an uncertain link and correcting a wrong link are engineering and governance requirements to investigate, not claims that PIX mandates the exact review process shown here. No matching method, patient dataset or successful lookup is demonstrated. This slide has exactly one reveal: the cross-reference-service card.</p>
+        </details>
+    </aside>
+</section>

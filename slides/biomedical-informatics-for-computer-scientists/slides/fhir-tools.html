@@ -1,0 +1,37 @@
+<section id="fhir-tools" data-duration="180" data-start="32:00" data-role="Body — tools: FHIR exploration and guidance">
+    <h2>FHIR has an ecosystem—not just an API</h2>
+    <div class="cs-columns">
+        <div class="cs-card">
+            <h3><a href="https://hl7.org/fhir/R4/patient.html" target="_blank" rel="noopener">Patient · FHIR R4 (4.0.1)</a></h3>
+            <p>Demographics and administration</p>
+            <p><code>identifier</code> 0..*<br><code>name</code> 0..*<br><code>gender</code> 0..1<br><code>birthDate</code> 0..1</p>
+        </div>
+        <div class="cs-card">
+            <h3><a href="https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient.html" target="_blank" rel="noopener">US Core Patient · 6.1.0</a></h3>
+            <p>A profile on FHIR R4</p>
+            <p><code>identifier</code> <strong>1..*</strong><br><code>name</code> <strong>1..*</strong><br><code>gender</code> <strong>1..1</strong><br><code>birthDate</code> 0..1, <strong>Must Support</strong></p>
+        </div>
+    </div>
+    <p class="cs-caption">Selected constraints, not a complete profile. Must Support ≠ mandatory in every resource instance.</p>
+    <div class="cs-flow" aria-label="An example guide-authoring toolchain, not an executed build">
+        <div class="cs-step">SUSHI<br>Compile FHIR Shorthand</div><span class="cs-arrow" aria-hidden="true">→</span><div class="cs-step">IG Publisher<br>Build guide + package</div><span class="cs-arrow" aria-hidden="true">→</span><div class="cs-step">QA report<br>Review findings</div>
+    </div>
+    <p class="cs-source">Authored guide cards. <a href="https://hl7.org/fhir/R4/patient.html" target="_blank" rel="noopener">[9] R4 Patient</a> · <a href="https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient.html" target="_blank" rel="noopener">[10] US Core 6.1.0</a> · <a href="https://confluence.hl7.org/spaces/FHIR/pages/156536902/Authoring+FHIR+Implementation+Guides+-+Introduction" target="_blank" rel="noopener">[22] Authoring tools</a> · <a href="https://confluence.hl7.org/spaces/FHIR/pages/35718627/IG+Publisher+Documentation" target="_blank" rel="noopener">[23] Publisher / QA</a><br>Release-specific examples; no validator run or server response. Saved page captures: <a href="/lectures/assets/cs-informatics/fhir-r4-patient-structure.png" target="_blank" rel="noopener">R4 Patient</a> / <a href="/lectures/assets/cs-informatics/fhir-us-core-patient-6.1.png" target="_blank" rel="noopener">US Core 6.1.0</a>.</p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">32:00 · FHIR tools tour · planned allowance 180 seconds.</p>
+        <p class="pn-say">The FHIR ecosystem includes resource definitions, examples and implementation guides. These cards compare the actual Patient definition in FHIR R4 with the US Core Patient profile, version 6.1.0, which is based on R4. These are deliberately identified editions, not a claim that they are the newest publications.</p>
+        <p class="pn-point">Compare identifier, name and gender in the two cards.</p>
+        <p class="pn-say">The base Patient resource covers demographics and administrative information, not a person's entire medical record. In the base definition, these selected elements can be absent. The US Core profile narrows the rules: it requires at least one identifier and one name, and exactly one administrative gender value.</p>
+        <p class="pn-point">Compare birthDate and the Must Support label.</p>
+        <p class="pn-say">Birth date stays optional in an individual instance, but is marked Must Support in this profile. That is an implementation obligation defined by the guide, not another spelling of required in every record. A developer needs to read the profile's guidance, not just copy the resource's JSON shape.</p>
+        <p class="pn-point">Trace the example authoring toolchain along the bottom.</p>
+        <p class="pn-say">There are tools for writing these rules too. FHIR Shorthand is an authoring language for FHIR artifacts, and SUSHI compiles it into those artifacts. IG abbreviates implementation guide: the implementation-guide publisher builds the guide and package, and produces a quality-assurance report with validation findings. This is a documented toolchain, not a build we have run on screen. Validation can check many stated rules; it is not proof of correct clinical behavior.</p>
+        <p class="pn-say">The point is not to learn guide authoring now. It is to know that these definitions, guides and tools are available before designing another unrelated clinical API from scratch.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>The cardinalities were checked against the actual snapshots in <a href="https://hl7.org/fhir/R4/patient.profile.json">Patient 4.0.1 StructureDefinition JSON</a> and <a href="https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient.json">US Core Patient 6.1.0 StructureDefinition JSON</a>. The four selected rows omit many other requirements; they are not a complete valid resource example. Gender is the Patient resource's administrative gender field. BirthDate is 0..1 and mustSupport true in the selected US Core profile. The <a href="https://confluence.hl7.org/spaces/FHIR/pages/156536902/Authoring+FHIR+Implementation+Guides+-+Introduction">HL7 authoring introduction</a> explains SUSHI and IG Publisher; the <a href="https://confluence.hl7.org/spaces/FHIR/pages/35718627/IG+Publisher+Documentation">publisher documentation</a> describes the guide/package outputs and HTML QA report. The flow is an example, not the only authoring path. The full-resolution saved <a href="/lectures/assets/cs-informatics/fhir-r4-patient-structure.png">R4 Patient capture</a> and <a href="/lectures/assets/cs-informatics/fhir-us-core-patient-6.1.png">US Core Patient capture</a> are genuine source-page screenshots, not the authored cards displayed above. Their dense tables are unsuitable as readable thumbnails, so they are linked locally for optional inspection; do not open them as a required on-stage action. Source material is HL7's CC0 specification content with <a href="https://hl7.org/fhir/R4/license.html">trademark and third-party-IP qualifications</a>. No commands, invented validator results, public test-server writes or patient data are used.</p>
+        </details>
+    </aside>
+</section>

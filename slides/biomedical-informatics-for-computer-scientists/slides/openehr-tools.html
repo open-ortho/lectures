@@ -1,0 +1,37 @@
+<section id="openehr-tools" data-duration="180" data-start="27:00" data-role="Body — tools: clinical modeling tour">
+    <h2>Clinical objects have reusable models</h2>
+    <div class="cs-columns">
+        <div class="cs-card">
+            <h3>openEHR: blood pressure</h3>
+            <p><strong>Systolic</strong> <code>at0004</code><br>Peak arterial pressure</p>
+            <p><strong>Diastolic</strong> <code>at0005</code><br>Minimum arterial pressure</p>
+            <p>Both: quantity in <code>mm[Hg]</code><br>Each may occur 0 or 1 time</p>
+        </div>
+        <div class="cs-card">
+            <h3>Context is modeled too</h3>
+            <p><strong>State:</strong> position<br>Standing · sitting · lying…</p>
+            <p><strong>Protocol:</strong> cuff size,<br>location, method, device</p>
+            <p><strong>Events:</strong> any event,<br>24-hour average</p>
+        </div>
+    </div>
+    <div class="cs-flow" aria-label="Clinical models can be combined and constrained in a template for an application">
+        <div class="cs-step">Reusable archetypes</div><span class="cs-arrow" aria-hidden="true">→</span><div class="cs-step">Template: combine + constrain</div><span class="cs-arrow" aria-hidden="true">→</span><div class="cs-step">Application-specific content</div>
+    </div>
+    <p class="cs-source">Authored selection, not a form or patient record. <a href="https://ckm.openehr.org/ckm/archetypes/1013.1.3574" target="_blank" rel="noopener">[6] Blood pressure v2 · revision 2.0.17</a> · <a href="https://ckm.openehr.org/ckm/rest/v1/archetypes/1013.1.3574/adl" target="_blank" rel="noopener">[7] ADL source</a><br>Adapted from Sam Heard / © openEHR Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; shortened and regrouped for teaching.</p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">27:00 · openEHR tools tour · planned allowance 180 seconds.</p>
+        <p class="pn-say">Imagine opening a reusable model of a clinical concept instead of beginning with an empty database form. This is a selected view of the published blood-pressure archetype in the openEHR Clinical Knowledge Manager. It records systemic arterial blood pressure; it is not a model for every kind of pressure anywhere in the body.</p>
+        <p class="pn-point">Compare Systolic and Diastolic in the left card.</p>
+        <p class="pn-say">Systolic describes the peak pressure and diastolic the minimum pressure during the heart cycle. The model gives these fields stable local identifiers, quantity types and an allowed unit. The notation millimetres of mercury, written mm[Hg] here, identifies a blood-pressure unit. Those field identifiers identify elements inside this archetype; they are not SNOMED concept codes.</p>
+        <p class="pn-say">Each of these two fields may occur zero or one time in the reusable archetype. That does not mean every application should accept an empty observation. A template can impose narrower requirements for its particular use.</p>
+        <p class="pn-point">Indicate State, Protocol and Events in the right card, then the template flow.</p>
+        <p class="pn-say">The model also captures context: the person's position, the cuff and measurement method, and whether an event is a point measurement or an average over an interval. This is more than two numbers on a form. Those distinctions are available for clinicians and developers to discuss together.</p>
+        <p class="pn-say">An archetype expresses a reusable clinical concept. A template can combine archetypes and constrain their use for an application. Repositories, query tools and application tooling can build on this foundation. Selecting a model does not automatically produce a complete clinical application. The selected fields on screen are enough for this tour; no account or model editing is needed.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>Source: <a href="https://ckm.openehr.org/ckm/archetypes/1013.1.3574">openEHR-EHR-OBSERVATION.blood_pressure.v2</a>, CKM identifier 1013.1.3574, published revision 2.0.17 at retrieval. Its <a href="https://ckm.openehr.org/ckm/rest/v1/archetypes/1013.1.3574/adl">ADL definition</a> has ELEMENT at0004 and at0005, occurrences 0..1, C_DV_QUANTITY and units mm[Hg]. Selected protocol, state and event labels come from the same archetype. No numeric measurement, generated form, query result or repository write is shown. This is a shortened adaptation of original author Sam Heard's © openEHR Foundation content under CC BY-SA 4.0; this adapted selection is shared under that license. The full archetype includes a separate notice about licensed SNOMED CT content; no SNOMED bindings are reproduced here.</p>
+        </details>
+    </aside>
+</section>
