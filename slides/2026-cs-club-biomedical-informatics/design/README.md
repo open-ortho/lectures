@@ -13,12 +13,13 @@ its clinical audience or persuasive purpose.
 - **C — Arguments:** [explanatory argument](C-arguments.md) captures the discussion's
   approved supporting points; detailed working material and development gaps
   remain for lecturer review.
-- **D — Slides:** `D-slides.md` will specify projected content, media, presenter
-  notes and timing allowances before implementation. Not yet authored or approved.
+- **D — Slides:** [slide proposal](D-slides.md) specifies candidate projected
+  content, media, read-aloud presenter notes and timing allowances in M1's table
+  format. Not implemented or individually approved.
 
-D is a future filename, not a link to an existing document. Develop and review C's
-details with the lecturer before developing D; approval of B and C's supporting
-points does not approve the detailed argument or slide design.
+Review C's proposed details and D's candidate slides with the lecturer before
+implementation; approval of B and C's supporting points does not approve every
+subpoint or slide. D makes the proposed deck concrete without closing those reviews.
 The existing [deck](../index.html) and its notes have not been revised by
 this planning work. There is no automatic generator connecting these documents
 to the HTML slides.

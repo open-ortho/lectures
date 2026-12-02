@@ -7,8 +7,8 @@ A one-hour introduction to biomedical informatics for computer science students.
 ## Lecture design
 
 The [design documents](design/README.md) record the confirmed planning brief,
-approved main message and explanatory argument draft for review. The slide plan
-has not yet been developed; the existing deck remains unchanged.
+approved main message and supporting points, proposed subpoints, and a
+[slide proposal](design/D-slides.md) for review. The existing deck remains unchanged.
 
 ## Presentation history
 
