@@ -39,6 +39,13 @@ healthcare infrastructure and communities, and investigate existing work before
 reinventing solutions. It gives students starting points for further learning,
 development and research.
 
+Students must also recognize the responsibility that comes with this work:
+clinical software can affect people's health and lives. The lecturer has personally
+encountered developers delivering subpar code, including incorrect patient
+identifiers, while not taking that responsibility seriously. This is attributed
+firsthand experience, not a measured frequency or a documented injury case.
+The invitation to join the field is conditional on taking patient safety seriously.
+
 The lecturer's particular perspective is: **what makes clinical informatics
 different, and what is cool and fun about it?** Show both substantial foundations
 to build on and important problems still worth improving. This is an informative
@@ -59,6 +66,18 @@ computing knowledge, or assume expertise in a particular framework.
 
 The following categories define scope, **not delivery order**. Existing slides
 are starting material, not a fixed sequence or a requirement to retain every detail.
+
+### Safety-critical responsibility
+
+Give this subject a dedicated slide: poor medical software has caused human harm.
+Use the documented Therac-25 radiation-overdose accidents as historical evidence,
+and the lecturer's patient-identifier experience as a separate warning about
+engineering responsibility. Compare the stakes with safety-critical work in
+military systems, aeronautics and aerospace, without claiming identical hazards
+or regulation. Preserve the lecturer's direct warning: if someone is unwilling
+to take those stakes seriously, they should choose another domain.
+Explain that safety depends on system design, safeguards, validation and responses
+to failures—not good intentions or code quality alone.
 
 ### Established standards and a mature ecosystem
 

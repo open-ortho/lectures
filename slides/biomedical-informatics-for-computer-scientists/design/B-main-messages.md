@@ -40,6 +40,15 @@ every student can process.
 
 ## Meaning and tone
 
+- **Patient safety is a condition of participation:** the field can be intellectually
+  enjoyable precisely while the consequences are serious. Software failures have
+  injured and killed people. The lecturer's warning is direct: developers unwilling
+  to take patient safety seriously should work in another domain. Preserve the
+  approved main-message sentence above; this explicit responsibility qualifies
+  its invitation to contribute and enjoy the work, rather than replacing it.
+  D supplies the sourced historical case and near-verbatim lecturer notes;
+  the lecturer's patient-ID account remains attributed personal experience.
+
 - **Informative orientation:** show what makes clinical informatics distinctive,
   interesting and enjoyable. Do not copy the persuasive purpose of the
   orthodontic-resident Module 1 lecture merely because its authoring workflow is
@@ -69,5 +78,5 @@ basic conceptual connections, breadth of resources, unresolved problems and peop
 behind the ecosystem.
 
 Specific examples and their explanatory roles belong in [C](C-arguments.md).
-Projected text, visuals, presenter notes and timing belong in the future D slide
-plan; they are not selected by this document.
+Projected text, visuals, presenter notes and timing belong in the slide
+plan in [D](D-slides.md); they are not selected by this document.

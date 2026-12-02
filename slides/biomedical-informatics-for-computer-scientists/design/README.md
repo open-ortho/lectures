@@ -15,15 +15,19 @@ its clinical audience or persuasive purpose.
   remain for lecturer review.
 - **D — Slides:** [slide proposal](D-slides.md) specifies candidate projected
   content, media, read-aloud presenter notes and timing allowances in M1's table
-  format. Not implemented or individually approved.
+  format. Individual design details remain open to lecturer review.
 
-Review C's proposed details and D's candidate slides with the lecturer before
-implementation; approval of B and C's supporting points does not approve every
-subpoint or slide. D makes the proposed deck concrete without closing those reviews.
-The existing [deck](../index.html) and its notes have not been revised by
-this planning work. There is no automatic generator connecting these documents
-to the HTML slides.
+Approval of B and C's supporting points does not imply individual approval of
+every subpoint or slide. The lecturer has separately authorized implementation of
+the new lecture in this directory. D records the proposed text, read-aloud script
+and timing; keep its implementation status aligned with the HTML deck.
 
-Use the [lecture guide](../README.md) for existing material and learning resources,
+The [original 21-slide CS Club source](../../2026-cs-club-biomedical-informatics/index.html)
+is a separate archive. Its [archive guide](../../2026-cs-club-biomedical-informatics/README.md)
+records the source baseline. New slide work belongs here, not in that archive.
+There is no automatic generator connecting these documents to the HTML slides.
+
+Use the [lecture guide](../README.md) for the current lecture and learning resources,
+the [preserved follow-up sources](references/README.md) for the later course/books material,
 and the [event guide](../../../events/2026-12-02-biomedical-informatics/README.md)
 for presentation logistics. Work status belongs in [GitHub issue #10](https://github.com/open-ortho/lectures/issues/10).
