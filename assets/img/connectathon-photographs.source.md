@@ -15,7 +15,7 @@ The photo slide follows the conceptual Connectathon slide. It contains two diffe
 
 - Source context: [IHE International Connectathon](https://www.ihe.net/testing/connectathon/).
 - Original: https://www.ihe.net/wp-content/uploads/2018/02/2.1-ihe_na_connectathon08.jpg
-- Existing local file: `../img/ihe_na_connectathon08.jpg`.
+- Existing local file: `ihe_na_connectathon08.jpg`.
 - Shows another crowded testing floor with laptops and monitors. The slide uses a center crop to fit beside Rennes.
 - Do not infer the photograph's capture year from `08` or its upload path. No exact location/year is claimed.
 - Credit: IHE International; no open license or separate republication permission was found. Existing repository presence alone is not a license grant.

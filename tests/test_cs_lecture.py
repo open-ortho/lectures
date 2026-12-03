@@ -11,7 +11,7 @@ import unittest
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-DECK = ROOT / 'slides/biomedical-informatics-for-computer-scientists'
+DECK = ROOT / 'slides/2026-12-biomedical-informatics-for-computer-scientists'
 TITLE = 'Biomedical Informatics for Computer Scientists'
 DESCRIPTION = (
     'A one-hour introduction to biomedical informatics for computer science students. '
@@ -107,7 +107,7 @@ class CSLecture(unittest.TestCase):
         self.assertEqual(normalized(next(parsed(DECK / references[0]).all('h2'))), TITLE)
         links = [node for node in parsed(ROOT / 'index.html').all('a')
                  if node.attrs.get('href') ==
-                 'slides/biomedical-informatics-for-computer-scientists/index.html']
+                 'slides/2026-12-biomedical-informatics-for-computer-scientists/index.html']
         self.assertEqual([normalized(node) for node in links], [TITLE])
 
     def test_opening_keeps_qr_and_presenter_identity_without_fixing_pixel_geometry(self):
@@ -149,14 +149,14 @@ class CSLecture(unittest.TestCase):
         for phrase in ('computer science students', 'orientation', '60-minute',
                        'python3 -m unittest discover -s tests -v', 'make serve',
                        'http://127.0.0.1:54385/lectures/slides/'
-                       'biomedical-informatics-for-computer-scientists/'):
+                       '2026-12-biomedical-informatics-for-computer-scientists/'):
             self.assertIn(phrase, text)
         self.assertRegex(' '.join(text.split()), r'(?i)(?:not.{0,35}rehears|unrehearsed)')
 
     def test_catalog_description_names_audience_without_booking_length(self):
         rows = [row for row in parsed(ROOT / 'index.html').all('tr')
                 if any(a.attrs.get('href') ==
-                       'slides/biomedical-informatics-for-computer-scientists/index.html'
+                       'slides/2026-12-biomedical-informatics-for-computer-scientists/index.html'
                        for a in row.all('a'))]
         self.assertEqual(len(rows), 1)
         description = normalized(list(rows[0].all('td'))[1])

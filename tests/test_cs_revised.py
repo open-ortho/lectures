@@ -12,7 +12,7 @@ from urllib.parse import unquote, urlsplit
 from test_cs_lecture import ORIGINAL_SLIDES, normalized, parsed
 
 ROOT = Path(__file__).resolve().parents[1]
-DECK = ROOT / 'slides/biomedical-informatics-for-computer-scientists'
+DECK = ROOT / 'slides/2026-12-biomedical-informatics-for-computer-scientists'
 ARCHIVE = ROOT / 'slides/2026-cs-club-biomedical-informatics'
 ARCHIVE_SHA256 = {
     'index.html': '1d16c72cdc5a7fdc910019b46083696320ffee32f93a2f62fdcf09fd6ecef456',
@@ -224,13 +224,13 @@ class RevisedCSLecture(unittest.TestCase):
     def test_dicom_browser_shows_clickable_capture_and_machine_readable_source(self):
         document = self.document('slides/dicom-browser.html')
         captures = [node for node in document.all('img') if node.attrs.get('src') ==
-                    '/lectures/assets/cs-informatics/innolitics-dicom-browser-rows.png']
+                    '/lectures/assets/img/innolitics-dicom-browser-rows.png']
         self.assertEqual(len(captures), 1)
         self.assertTrue(captures[0].attrs.get('alt'))
         self.assertTrue(any(captures[0] in link.children and link.attrs.get('href') ==
                             'https://dicom.innolitics.com/ciods/ct-image/image-pixel/00280010'
                             for link in document.all('a')))
-        self.assertTrue((ROOT / 'assets/cs-informatics/innolitics-dicom-browser-rows.png').is_file())
+        self.assertTrue((ROOT / 'assets/img/innolitics-dicom-browser-rows.png').is_file())
         visible = normalized(document, True)
         for label in ('PDF', 'HTML', 'DOCX', 'DocBook XML', 'Innolitics'):
             self.assertIn(label, visible)
@@ -369,6 +369,27 @@ class RevisedCSLecture(unittest.TestCase):
         self.assertIn('trade secrets', speech)
         self.assertIn('permission to disclose', speech)
         self.assertIn('I have not found another setting', speech)
+
+    def test_shared_images_and_lecture_references_use_repository_locations(self):
+        self.assertFalse((ROOT / 'assets/cs-informatics').exists())
+        image_dir = ROOT / 'assets/img'
+        for reference in self.references():
+            for image in self.document(reference).all('img'):
+                source = image.attrs.get('src', '')
+                if source.startswith('/lectures/'):
+                    self.assertTrue(source.startswith('/lectures/assets/img/') or
+                                    source == '/lectures/slides/2026-12-biomedical-informatics-for-computer-scientists/url_qrcode.svg', source)
+                    self.assertTrue((ROOT / source.removeprefix('/lectures/')).is_file())
+        for name in ('innolitics-dicom-browser-rows.source.md',
+                     'openehr-designer-screenshots.source.md',
+                     'snomed-browser-screenshots.source.md', 'fhir-comparison.source.md',
+                     'connectathon-photographs.source.md'):
+            self.assertTrue((image_dir / name).is_file())
+        media = DECK / 'design/references/media'
+        self.assertTrue((media / 'sources.md').is_file())
+        self.assertFalse(list(DECK.rglob('*.json')))
+        self.assertTrue((DECK / 'examples/synthetic-metadata.source.md').is_file())
+        self.assertTrue((DECK / 'examples/synthetic-metadata.dcm').is_file())
 
     def test_resource_map_marks_examples_and_prompts_ai_questioning(self):
         document = self.document('slides/resource-map.html')

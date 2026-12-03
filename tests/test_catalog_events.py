@@ -150,7 +150,7 @@ class CatalogEvents(unittest.TestCase):
             'slides/2023-orthostudents/index.html': 'Educational lecture focused on software interoperability for orthodontic residents',
             'slides/2022-aao-bot/index.html': 'Strategic presentation delivered to the AAO Board of Trustees on orthodontic software standards',
             'slides/2022-orthostudents/index.html': 'Specialized lecture for Case Western Reserve University orthodontic residents on digital orthodontics',
-            'slides/biomedical-informatics-for-computer-scientists/index.html': 'A one-hour introduction to healthcare data, systems, standards, and opportunities for computer science students',
+            'slides/2026-12-biomedical-informatics-for-computer-scientists/index.html': 'A one-hour introduction to healthcare data, systems, standards, and opportunities for computer science students',
         }
         for url, description in expected.items():
             rows = [row for row in page.all('tr') if any(n.attrs['href'] == url for n in row.all('a'))]

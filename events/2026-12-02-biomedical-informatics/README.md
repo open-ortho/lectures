@@ -3,12 +3,12 @@
 This static announcement gives computer science students the lecture abstract,
 time, location, speaker details, and a downloadable calendar entry. This
 folder owns the announcement copy and logistics for this presentation; the
-[lecture guide](../../slides/biomedical-informatics-for-computer-scientists/README.md)
+[lecture guide](../../slides/2026-12-biomedical-informatics-for-computer-scientists/README.md)
 maintains the reusable abstract, audience, and learning resources. The page requires
 no JavaScript, build step, external fonts, or tracking services.
 
 The announcement omits its slides link while the deck is being prepared.
-Restore the link to the [lecture deck](../../slides/biomedical-informatics-for-computer-scientists/)
+Restore the link to the [lecture deck](../../slides/2026-12-biomedical-informatics-for-computer-scientists/)
 only when the lecturer confirms it is ready. The deck remains publicly accessible;
 removing this announcement's link is not access control.
 
@@ -84,9 +84,9 @@ endorsement, or full brand compliance.
   page and its metadata, the calendar's `SUMMARY` or `DESCRIPTION`, and the Google
   Calendar link. If the
   reusable lecture framing changes too, synchronize the
-  [deck abstract](../../slides/biomedical-informatics-for-computer-scientists/README.md),
-  [deck metadata](../../slides/biomedical-informatics-for-computer-scientists/index.html),
-  and [title slide](../../slides/biomedical-informatics-for-computer-scientists/slides/title.html)
+  [deck abstract](../../slides/2026-12-biomedical-informatics-for-computer-scientists/README.md),
+  [deck metadata](../../slides/2026-12-biomedical-informatics-for-computer-scientists/index.html),
+  and [title slide](../../slides/2026-12-biomedical-informatics-for-computer-scientists/slides/title.html)
   as applicable. Update the catalog title or short description to match the
   lecture; its description is a summary, not a second full announcement abstract.
 - **Speaker changes:** update the speaker details above and on the page. Keep

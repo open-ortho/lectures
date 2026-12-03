@@ -1,5 +1,9 @@
 # Preserved further-learning sources
 
+The [media preparation records](media/README.md) document this lecture's examples,
+sources and supplementary fallbacks. Reusable image files and their provenance
+notes are kept in the repository's shared `assets/img/` directory.
+
 These two HTML fragments preserve the course and book follow-up slides added
 after the original CS Club source baseline. They are authoring references for
 the new lecture, not entries in the original 21-slide archive or in the new

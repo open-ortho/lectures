@@ -32,7 +32,7 @@ This project contains three types of content:
    authoritative event announcements.
 
 For example, **Biomedical Informatics for Computer Scientists** has one
-[reusable deck](slides/biomedical-informatics-for-computer-scientists/index.html) and a separate
+[reusable deck](slides/2026-12-biomedical-informatics-for-computer-scientists/index.html) and a separate
 [December 2, 2026 announcement](events/2026-12-02-biomedical-informatics/index.html).
 The root catalog links to both. The deck's presentation history links to its event;
 to correct the date or room, edit the event folder, not the deck guide. A later
@@ -60,9 +60,9 @@ those rows.
 | File or directory | Responsibility |
 | --- | --- |
 | [index.html](index.html) | Root catalog: dated events, courses, and reusable lecture categories |
-| [slides/biomedical-informatics-for-computer-scientists/index.html](slides/biomedical-informatics-for-computer-scientists/index.html) | Deck entry point: metadata, theme, and ordered slide references |
-| [Deck guide](slides/biomedical-informatics-for-computer-scientists/README.md) | Reusable abstract, audience, preview instructions, resources, and presentation-history links |
-| [slides/biomedical-informatics-for-computer-scientists/slides/](slides/biomedical-informatics-for-computer-scientists/slides/) | Individual slide content and speaker notes loaded by that deck |
+| [slides/2026-12-biomedical-informatics-for-computer-scientists/index.html](slides/2026-12-biomedical-informatics-for-computer-scientists/index.html) | Deck entry point: metadata, theme, and ordered slide references |
+| [Deck guide](slides/2026-12-biomedical-informatics-for-computer-scientists/README.md) | Reusable abstract, audience, preview instructions, resources, and presentation-history links |
+| [slides/2026-12-biomedical-informatics-for-computer-scientists/slides/](slides/2026-12-biomedical-informatics-for-computer-scientists/slides/) | Individual slide content and speaker notes loaded by that deck |
 | [Event page](events/2026-12-02-biomedical-informatics/index.html) | Visible announcement for one presentation, including its slides link |
 | [Event guide](events/2026-12-02-biomedical-informatics/README.md) | Authoritative announcement copy, schedule sources, and page/calendar maintenance |
 | [Event calendar](events/2026-12-02-biomedical-informatics/biomedical-informatics.ics) | Downloadable calendar entry for that presentation |

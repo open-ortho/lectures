@@ -51,11 +51,11 @@ make serve
 ```
 
 On the machine running the server, open the
-[local deck preview](http://127.0.0.1:54385/lectures/slides/biomedical-informatics-for-computer-scientists/).
+[local deck preview](http://127.0.0.1:54385/lectures/slides/2026-12-biomedical-informatics-for-computer-scientists/).
 The server binds to loopback; a browser on another machine needs an existing
 forwarding route. Refresh after editing [the manifest](index.html) or its slide files.
 The [new lecture QR](url_qrcode.svg) points to
-https://open-ortho.org/lectures/slides/biomedical-informatics-for-computer-scientists/.
+https://open-ortho.org/lectures/slides/2026-12-biomedical-informatics-for-computer-scientists/.
 Do not regenerate the archived QR when updating this lecture.
 
 Run the Python checks from the repository root:
@@ -66,6 +66,14 @@ python3 -m unittest discover -s tests -v
 
 These checks cover framing, resource links, and slide/asset structure; they do not
 establish rendered readability or a timed delivery fit.
+
+## Asset locations
+
+Reusable images and their provenance notes live in the shared
+[`assets/img/`](../../assets/img/) bucket. Lecture-specific datasets and synthetic
+fixtures live in [`examples/`](examples/); preparation and citation records live
+under [`design/references/media/`](design/references/media/). The deck QR remains
+beside `index.html`, following the repository's per-deck QR convention.
 
 ## Rehearse with presenter notes
 
@@ -88,7 +96,7 @@ If unavailable, keep the historical timeline visible and read its summary instea
 Clickable captures open the original tools or documentation for optional exploration;
 the saved views remain available if a site fails.
 
-The [media guide](../../assets/cs-informatics/fallback-cards.md) distinguishes
+The [media guide](design/references/media/fallback-cards.md) distinguishes
 authored diagrams, downloaded media, real tool output and link-only originals.
 No patient records, account setup or software installation are needed for rehearsal.
 Browser checks covered all slides and fragments at 1920 × 1080 and 1366 × 768,

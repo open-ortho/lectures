@@ -32,7 +32,7 @@ Use the existing public-domain EMI photograph if available. Otherwise the timeli
 
 **Suggested spoken summary:** “Teams run structured, supervised interoperability tests against other implementations. Monitors assess evidence. Participants can correct problems during the event and test again.”[5][15]
 
-This is an authored conceptual diagram, **not an event photograph, product certification or actual test result**. The separate photo slide now shows IHE's existing photograph and Rennes 2019 as lecturer-requested attributed illustrations; see [photo provenance](connectathon-photographs.source.md). [RSNA's 2022 Montreux photograph](https://www.rsna.org/news/2022/october/ihe-connectathon) remains link-only. The whitepaper supplies the testing process and additional photographs on its cover; link-only.[5][21]
+This is an authored conceptual diagram, **not an event photograph, product certification or actual test result**. The separate photo slide now shows IHE's existing photograph and Rennes 2019 as lecturer-requested attributed illustrations; see [photo provenance](../../../../../assets/img/connectathon-photographs.source.md). [RSNA's 2022 Montreux photograph](https://www.rsna.org/news/2022/october/ihe-connectathon) remains link-only. The whitepaper supplies the testing process and additional photographs on its cover; link-only.[5][21]
 
 ## DICOM-browser fallback
 
@@ -48,7 +48,7 @@ This is an authored conceptual diagram, **not an event photograph, product certi
 
 **Suggested spoken summary:** “The browser lets us move from a CT image object through its module to a defined attribute, including its type and representation. This is specification data, not a patient's scan.”[3][17][58]
 
-Live link: [Innolitics KVP](https://dicom.innolitics.com/ciods/ct-image/ct-image/00180060). Authority: [PS3.3 table C.8-3](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.2.html#table_C.8-3), with [PS3.6 registry](https://dicom.nema.org/medical/dicom/current/output/chtml/part06/chapter_6.html). The implemented slide instead uses a lecturer-requested clickable screenshot of the Rows page; see [capture provenance](innolitics-dicom-browser-rows.source.md). This KVP card remains an alternative fallback, not the current slide. The browser says it synced on 18 April 2024; current official text was 2026e at inspection. The multi-energy caveat differs, so omit it from the short spoken tour and consult the official standard for implementation.[3][17]
+Live link: [Innolitics KVP](https://dicom.innolitics.com/ciods/ct-image/ct-image/00180060). Authority: [PS3.3 table C.8-3](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.2.html#table_C.8-3), with [PS3.6 registry](https://dicom.nema.org/medical/dicom/current/output/chtml/part06/chapter_6.html). The implemented slide instead uses a lecturer-requested clickable screenshot of the Rows page; see [capture provenance](../../../../../assets/img/innolitics-dicom-browser-rows.source.md). This KVP card remains an alternative fallback, not the current slide. The browser says it synced on 18 April 2024; current official text was 2026e at inspection. The multi-energy caveat differs, so omit it from the short spoken tour and consult the official standard for implementation.[3][17]
 
 ## openEHR-model fallback
 
@@ -78,7 +78,7 @@ Source: [openEHR CKM 1013.1.3574](https://ckm.openehr.org/ckm/archetypes/1013.1.
 
 **Suggested spoken summary:** “A terminology browser lets us explore concepts, their descriptions and their relationships. Matching words is not the same as checking clinical scope. Browsing and implementation licensing are separate questions.”[14][52]
 
-This generic card contains **no copied terminology identifiers, preferred terms, hierarchy or screenshot**. Link to the [SNOMED International browser](https://snomedbrowser.org/) and [licensing information](https://www.snomed.org/get-snomed). Concrete tour target for the lecturer to inspect after reviewing applicable terms: the US Edition “Hypertensive disorder” concept on BioPortal, linked from the media ledger. Do not present its secondary-source text as a verified live International Edition relationship view.[14][19]
+This generic card contains **no copied terminology identifiers, preferred terms, hierarchy or screenshot**. Link to the [SNOMED International browser](https://snomedbrowser.org/) and [licensing information](https://www.snomed.org/get-snomed). Concrete tour target for the lecturer to inspect after reviewing applicable terms: the US Edition “Hypertensive disorder” concept on BioPortal, linked in the media guide. Do not present its secondary-source text as a verified live International Edition relationship view.[14][19]
 
 ## FHIR-profile fallback
 
@@ -103,7 +103,7 @@ Sources: [R4 Patient](https://hl7.org/fhir/R4/patient.html), [US Core 6.1.0 Pati
 dcmdump +P 0010,0020 +P 0018,0060 synthetic-metadata.dcm
 ```
 
-Use [`dcmtk-dcmdump-output.txt`](dcmtk-dcmdump-output.txt) for the **actual recorded output**, not a retyped transcript. It prints the synthetic patient identifier and a KVP value of `120`. DCMTK 3.6.9 ran successfully. The fixture has no pixels and is **not a complete conformant CT Image object**. `dcmdump` parses and prints; that does not validate image-object conformance.[22][23]
+Use [`../../../examples/dcmtk-dcmdump-output.txt`](../../../examples/dcmtk-dcmdump-output.txt) for the **actual recorded output**, not a retyped transcript. It prints the synthetic patient identifier and a KVP value of `120`. DCMTK 3.6.9 ran successfully. The fixture has no pixels and is **not a complete conformant CT Image object**. `dcmdump` parses and prints; that does not validate image-object conformance.[22][23]
 
 ## Tool-abundance fallback
 

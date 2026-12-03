@@ -7,7 +7,7 @@ The baseline identifies repository source, not an exact version delivered at a
 particular date. Shared runtime and asset files remain shared.
 
 - [Open the archived slides](index.html).
-- [Use the new lecture, Biomedical Informatics for Computer Scientists](../biomedical-informatics-for-computer-scientists/README.md), for current design, slides and learning resources.
+- [Use the new lecture, Biomedical Informatics for Computer Scientists](../2026-12-biomedical-informatics-for-computer-scientists/README.md), for current design, slides and learning resources.
 
 Keep this source archive unchanged. Make later lecture revisions in the new
 lecture directory rather than replacing the original material here.
