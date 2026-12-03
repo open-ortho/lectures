@@ -10,7 +10,7 @@ from test_cs_lecture import TITLE, normalized, parsed
 
 ROOT = Path(__file__).resolve().parents[1]
 EVENTS = [
-    ('2026-12-02', 'events/2026-12-02-biomedical-informatics/', TITLE, 'Scheduled'),
+    ('2026-12-02', 'events/2026-12-02-biomedical-informatics/', TITLE, 'Presented'),
     ('2026-11-30', 'events/2026-11-30-orthodontic-informatics-module1/',
      'Data Sharing, Integration, and Transition in Orthodontic Informatics', 'Presented'),
     ('2026-11-20', 'events/2026-11-20-orthodontic-informatics-module3/',
@@ -129,12 +129,10 @@ class CatalogEvents(unittest.TestCase):
                      if n.attrs.get('id') == 'events')
         rows = list(next(table.all('tbody')).all('tr'))
         self.assertEqual(len(rows), 17)
-        scheduled_url = 'events/2026-12-02-biomedical-informatics/'
         for row in rows:
             url = next(row.all('a')).attrs['href']
             with self.subTest(event=url):
-                self.assertEqual(normalized(list(row.all('td'))[-1]),
-                                 'Scheduled' if url == scheduled_url else 'Presented')
+                self.assertEqual(normalized(list(row.all('td'))[-1]), 'Presented')
                 institution = ('Universita di Ferrara, Italy' if 'ferrara' in url else
                                'Universita degli Studi di Trieste, Italy' if 'trieste' in url else
                                'Harvard School of Dental Medicine, USA' if 'harvard' in url else

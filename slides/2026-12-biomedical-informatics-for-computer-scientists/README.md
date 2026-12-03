@@ -21,7 +21,7 @@ particular date. Shared runtime and asset files remain shared.
 
 ## Presentation history
 
-- [Event announcement](../../events/2026-12-02-biomedical-informatics/)
+- 2026-12-02 — [Presented at Case Western Reserve University](../../events/2026-12-02-biomedical-informatics/); slides published.
 
 The event records presentation logistics; it is not an immutable snapshot of the
 slides as delivered. This new lecture can continue to evolve independently of

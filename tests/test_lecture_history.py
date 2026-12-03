@@ -98,7 +98,7 @@ class PublicLectureArchive(unittest.TestCase):
         rows = list(next(table.all('tbody')).all('tr'))
         self.assertEqual(len(rows), 17)
         self.assertEqual(Counter(normalized(list(row.all('td'))[-1]) for row in rows),
-                         {'Presented': 16, 'Scheduled': 1})
+                         {'Presented': 17})
         for key, (date, folder, title, institution, audience, material) in ARCHIVE.items():
             with self.subTest(event=key):
                 source = ROOT / 'events' / folder / 'index.html'
