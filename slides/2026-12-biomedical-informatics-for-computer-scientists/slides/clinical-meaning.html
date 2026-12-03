@@ -1,0 +1,40 @@
+<section id="clinical-meaning" data-start="43:00" data-duration="120" data-role="Body — challenges: terminology">
+    <h2>Matching words is not the same<br>as matching clinical meaning</h2>
+    <div class="cs-columns">
+        <div class="cs-card">
+            <h3>Different words, same concept</h3>
+            <div class="cs-flow">
+                <div class="cs-step">Myocardial<br>infarction</div>
+                <span class="cs-arrow" aria-hidden="true">↔</span>
+                <div class="cs-step">Heart<br>attack</div>
+            </div>
+            <p>Two descriptions of the same condition.</p>
+        </div>
+        <div class="cs-card">
+            <h3>Broader is not equivalent</h3>
+            <p><strong>Myocardial infarction</strong></p>
+            <p>↓ is one kind of ↓</p>
+            <p><strong>Heart disease</strong></p>
+            <p>The narrower concept is not a synonym for all heart disease.</p>
+        </div>
+    </div>
+    <p><strong>Chest pain is a symptom—not a myocardial-infarction diagnosis.</strong></p>
+    <p class="cs-caption">Terminology services help with concepts and relationships; safe mappings still need context.</p>
+    <p class="cs-source">Sources: <a href="https://medlineplus.gov/heartattack.html">MedlinePlus: heart attack [2]</a> · <a href="https://www.nhs.uk/conditions/chest-pain/">NHS: chest pain [3]</a></p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">43:00 · Clinical meaning · planned allowance 120 seconds.</p>
+        <p class="pn-say">Now keep patient identity separate and ask about meaning. We may know whose record this is and still misunderstand what it says.</p>
+        <p class="pn-point">Indicate the two descriptions in the left panel, then follow the is-one-kind-of arrow in the right panel.</p>
+        <p class="pn-say">Myocardial infarction and heart attack are different descriptions of the same condition. The words are quite different, so a simple string comparison does not reveal the equivalence. In contrast, heart disease is broader. A myocardial infarction is one kind of heart disease, not a synonym for every condition in that group. Mapping a broad heart-disease entry to myocardial infarction would add information the source did not establish.</p>
+        <p class="pn-say">Chest pain is different again: it describes a symptom, not a diagnosis of myocardial infarction. It can occur with a heart attack, but it can also have other causes. We must not turn a symptom entry into a diagnosis just because those ideas are clinically associated. This is a terminology example, not a way to diagnose someone from a label.</p>
+        <p class="pn-say">The SNOMED CT browser we visited helps us inspect concepts, descriptions and relationships. Terminology services provide infrastructure for working with those meanings. They do not guarantee that any two local labels have a safe one-to-one mapping.</p>
+        <p class="pn-say">The useful engineering questions are what the source actually asserts, what the receiving task needs, and how an uncertain or less-specific mapping should be represented. Keep the distinction between equivalent descriptions, broader concepts and associated symptoms.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>Sources: [2] <a href="https://medlineplus.gov/heartattack.html">MedlinePlus, Heart Attack</a>, explicitly calls heart attack myocardial infarction and a type of heart disease. [3] <a href="https://www.nhs.uk/conditions/chest-pain/">NHS, Chest pain</a>, lists multiple possible causes. These sources support the clinical examples; the panels do not claim a particular release's SNOMED CT concept identifiers or a completed terminology mapping.</p>
+            <p>The is-one-kind-of arrow expresses broader/narrower scope. Chest pain is intentionally outside that hierarchy: it is not shown as a subtype or synonym of myocardial infarction. No SNOMED CT codes are projected or invented. The familiar terminology browser is a route for further investigation, not evidence that this diagram was exported from it.</p>
+        </details>
+    </aside>
+</section>

@@ -13,6 +13,10 @@ place for planned work, follow-ups, and completion criteria.
 
 ## Project Structure
 
+Shared images, styles, data examples and reference documents live in type-based
+folders under [`assets/`](assets/README.md). Reuse those files across decks rather
+than placing another copy in a presentation directory.
+
 This project contains three types of content:
 
 1. **Presentation slides** under `slides/` are reusable teaching material, built
@@ -32,13 +36,17 @@ This project contains three types of content:
    authoritative event announcements.
 
 For example, **Biomedical Informatics for Computer Scientists** has one
-[reusable deck](slides/2026-cs-club-biomedical-informatics/index.html) and a separate
+[reusable deck](slides/2026-12-biomedical-informatics-for-computer-scientists/index.html) and a separate
 [December 2, 2026 announcement](events/2026-12-02-biomedical-informatics/index.html).
 The root catalog links to both. The deck's presentation history links to its event;
 to correct the date or room, edit the event folder, not the deck guide. A later
 presentation of the same lecture gets a new event folder that can point to the
 same deck. Event records preserve their own announcement and schedule; they do
 not freeze the linked deck at its historical revision.
+
+The earlier [CS Club deck](slides/2026-cs-club-biomedical-informatics/index.html)
+is retained separately, with its [archive guide](slides/2026-cs-club-biomedical-informatics/README.md).
+Edit the new lecture rather than overwriting the archived slides.
 
 ### Catalog sections
 
@@ -56,9 +64,9 @@ those rows.
 | File or directory | Responsibility |
 | --- | --- |
 | [index.html](index.html) | Root catalog: dated events, courses, and reusable lecture categories |
-| [slides/2026-cs-club-biomedical-informatics/index.html](slides/2026-cs-club-biomedical-informatics/index.html) | Deck entry point: metadata, theme, and ordered slide references |
-| [Deck guide](slides/2026-cs-club-biomedical-informatics/README.md) | Reusable abstract, audience, preview instructions, resources, and presentation-history links |
-| [slides/2026-cs-club-biomedical-informatics/slides/](slides/2026-cs-club-biomedical-informatics/slides/) | Individual slide content and speaker notes loaded by that deck |
+| [slides/2026-12-biomedical-informatics-for-computer-scientists/index.html](slides/2026-12-biomedical-informatics-for-computer-scientists/index.html) | Deck entry point: metadata, theme, and ordered slide references |
+| [Deck guide](slides/2026-12-biomedical-informatics-for-computer-scientists/README.md) | Reusable abstract, audience, preview instructions, resources, and presentation-history links |
+| [slides/2026-12-biomedical-informatics-for-computer-scientists/slides/](slides/2026-12-biomedical-informatics-for-computer-scientists/slides/) | Individual slide content and speaker notes loaded by that deck |
 | [Event page](events/2026-12-02-biomedical-informatics/index.html) | Visible announcement for one presentation, including its slides link |
 | [Event guide](events/2026-12-02-biomedical-informatics/README.md) | Authoritative announcement copy, schedule sources, and page/calendar maintenance |
 | [Event calendar](events/2026-12-02-biomedical-informatics/biomedical-informatics.ics) | Downloadable calendar entry for that presentation |

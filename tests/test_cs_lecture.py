@@ -1,7 +1,8 @@
-"""CS lecture framing/resource contract; not a rehearsal or publication approval.
+"""Reusable CS lecture framing and learning resources; not publication approval.
 
 Run from the repository root: python3 -m unittest discover -s tests -v
-External slide assets resolve against the deck URL, as they do in Reveal.
+Ordinary asset URLs resolve against the deck URL; nested external includes use
+the importing slide's source directory, as in the repository's Reveal loader.
 """
 from html.parser import HTMLParser
 from pathlib import Path
@@ -10,7 +11,7 @@ import unittest
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-DECK = ROOT / 'slides/2026-cs-club-biomedical-informatics'
+DECK = ROOT / 'slides/2026-12-biomedical-informatics-for-computer-scientists'
 TITLE = 'Biomedical Informatics for Computer Scientists'
 DESCRIPTION = (
     'A one-hour introduction to biomedical informatics for computer science students. '
@@ -96,36 +97,40 @@ def manifest():
 
 
 class CSLecture(unittest.TestCase):
+    def setUp(self):
+        self.assertTrue((DECK / 'index.html').is_file(), 'Missing reusable CS lecture deck')
+
     def test_approved_title_aligns_browser_opening_and_catalog(self):
         self.assertEqual(normalized(next(parsed(DECK / 'index.html').all('title'))), TITLE)
-        first = DECK / manifest()[0]
-        self.assertEqual(first, DECK / 'slides/title.html')
-        self.assertEqual(normalized(next(parsed(first).all('h2'))), TITLE)
+        references = manifest()
+        self.assertTrue(references)
+        self.assertEqual(normalized(next(parsed(DECK / references[0]).all('h2'))), TITLE)
         links = [node for node in parsed(ROOT / 'index.html').all('a')
                  if node.attrs.get('href') ==
-                 'slides/2026-cs-club-biomedical-informatics/index.html']
+                 'slides/2026-12-biomedical-informatics-for-computer-scientists/index.html']
         self.assertEqual([normalized(node) for node in links], [TITLE])
 
-    def test_opening_preserves_qr_presenter_layout_subtitle_and_audience(self):
+    def test_opening_keeps_qr_and_presenter_identity_without_fixing_pixel_geometry(self):
         opening = parsed(DECK / manifest()[0])
-        self.assertEqual(next(opening.all('table')).attrs['style'], 'width:100%;')
-        cells = list(opening.all('td'))
-        self.assertEqual(cells[0].attrs['style'], 'width: 33%;')
-        self.assertEqual(cells[1].attrs['style'], 'vertical-align: top;')
-        qr = next(opening.all('img'))
-        self.assertEqual(qr.attrs['src'], 'url_qrcode.svg')
-        self.assertEqual(qr.attrs['style'], 'width:100%')
-        self.assertTrue(qr.attrs.get('alt'))
-        self.assertTrue((DECK / qr.attrs['src']).is_file())
-        self.assertIn('Data, Systems, Standards, and Infrastructure in Healthcare',
-                      normalized(opening, True))
-        self.assertIn('For Computer Science Students', normalized(opening, True))
-        self.assertIn('toni magni, BME - afm@case.edu', normalized(opening, True))
-        notes = [node for node in opening.all('aside')
-                 if 'notes' in node.attrs.get('class', '').split()]
-        self.assertEqual(len(notes), 1)
-        self.assertIn('No medical background', normalized(notes[0]))
-        self.assertIn('orientation', normalized(notes[0]).lower())
+        tables = list(opening.all('table'))
+        self.assertEqual(len(tables), 1)
+        cells = list(tables[0].all('td'))
+        self.assertEqual(len(cells), 2)
+        images = list(cells[0].all('img'))
+        self.assertEqual(len(images), 1)
+        qr = images[0]
+        parts = urlsplit(qr.attrs['src'])
+        self.assertFalse(parts.scheme or parts.netloc)
+        path = unquote(parts.path)
+        target = (ROOT / path.removeprefix('/lectures/')
+                  if path.startswith('/lectures/') else DECK / path)
+        self.assertEqual(target.resolve(), (DECK / 'url_qrcode.svg').resolve())
+        self.assertTrue(qr.attrs.get('alt', '').strip())
+        self.assertTrue(target.is_file())
+        identity = normalized(cells[1])
+        for phrase in (TITLE, 'Data, Systems, Standards, and Infrastructure in Healthcare',
+                       'For Computer Science Students', 'toni magni, BME - afm@case.edu'):
+            self.assertIn(phrase, identity)
 
     def test_reusable_abstract_matches_metadata_and_lecture_overview(self):
         descriptions = [node.attrs.get('content')
@@ -135,111 +140,90 @@ class CSLecture(unittest.TestCase):
         readme = DECK / 'README.md'
         self.assertTrue(readme.is_file(), 'Missing reusable lecture guide')
         text = readme.read_text()
-        self.assertTrue(text.startswith(f'# {TITLE}\n\n## Abstract\n\n{DESCRIPTION}\n'))
+        self.assertTrue(text.startswith(f'# {TITLE}\n'))
+        self.assertIn('## Abstract', text)
+        self.assertIn(DESCRIPTION, ' '.join(text.split()))
         self.assertNotIn('Booking copy', text)
         self.assertNotIn(f'```text\n{TITLE}\n```', text)
         self.assertNotIn(f'```text\n{DESCRIPTION}\n```', text)
         for phrase in ('computer science students', 'orientation', '60-minute',
-                       'not been rehearsed', 'not been rewritten',
                        'python3 -m unittest discover -s tests -v', 'make serve',
                        'http://127.0.0.1:54385/lectures/slides/'
-                       '2026-cs-club-biomedical-informatics/'):
+                       '2026-12-biomedical-informatics-for-computer-scientists/'):
             self.assertIn(phrase, text)
+        self.assertRegex(' '.join(text.split()), r'(?i)(?:not.{0,35}rehears|unrehearsed)')
 
     def test_catalog_description_names_audience_without_booking_length(self):
         rows = [row for row in parsed(ROOT / 'index.html').all('tr')
                 if any(a.attrs.get('href') ==
-                       'slides/2026-cs-club-biomedical-informatics/index.html'
+                       'slides/2026-12-biomedical-informatics-for-computer-scientists/index.html'
                        for a in row.all('a'))]
         self.assertEqual(len(rows), 1)
         description = normalized(list(rows[0].all('td'))[1])
         self.assertIn('computer science students', description)
         self.assertLess(len(description), len(DESCRIPTION))
 
-    def test_existing_slide_order_is_preserved_without_chapter_footer(self):
-        references = manifest()
-        originals = [f'slides/{name}.html' for name in ORIGINAL_SLIDES]
-        self.assertEqual([ref for ref in references if ref in originals], originals)
-        self.assertEqual(len(references), len(set(references)))
-        entry = (DECK / 'index.html').read_text()
-        self.assertNotIn('chapter-nav', entry)
-        self.assertNotIn('chapter-footer', entry)
-
-    def test_two_further_learning_slides_follow_last_technical_slide(self):
-        references = manifest()
-        self.assertEqual(references, [f'slides/{name}.html' for name in ORIGINAL_SLIDES] + [
-            'slides/further-learning-course.html', 'slides/further-learning-books.html'])
-        self.assertEqual(set(DECK.joinpath('slides').glob('*.html')),
-                         {DECK / ref for ref in references})
-        self.assertEqual(normalized(next(parsed(DECK / 'slides/resources.html').all('h2'))),
-                         'Resources')
-
-    def test_optional_course_provides_official_links_and_prerequisite_context(self):
-        source = DECK / 'slides/further-learning-course.html'
-        self.assertTrue(source.is_file(), 'Missing audience-facing course follow-up')
-        slide = parsed(source)
-        self.assertEqual({node.attrs['href'] for node in slide.all('a')}, {
-            'https://omscs.gatech.edu/cs-6440-intro-health-informatics',
-            'https://omscs.gatech.edu/cs-6440-intro-health-informatics-course-videos',
-        })
-        visible = normalized(slide, True)
+    def test_optional_course_keeps_official_links_and_prerequisite_context_in_guide(self):
+        text = ' '.join((DECK / 'README.md').read_text().split())
+        for url in (
+                'https://omscs.gatech.edu/cs-6440-intro-health-informatics',
+                'https://omscs.gatech.edu/cs-6440-intro-health-informatics-course-videos'):
+            self.assertIn(f']({url})', text)
         for phrase in ('Georgia Tech', 'CS 6440', 'Jon Duke', 'Elizabeth Shivers',
                        'basic CS', 'programming', 'No health-informatics background',
-                       'full course', 'orientation talk', 'Optional', 'not prerequisites'):
-            self.assertIn(phrase, visible)
+                       'full course', 'orientation', 'optional', 'not prerequisites'):
+            self.assertIn(phrase.casefold(), text.casefold())
 
-    def test_optional_books_provide_authors_years_scope_and_exact_links(self):
-        source = DECK / 'slides/further-learning-books.html'
-        self.assertTrue(source.is_file(), 'Missing audience-facing books follow-up')
-        slide = parsed(source)
-        self.assertEqual({node.attrs['href'] for node in slide.all('a')}, {
-            'https://books.google.com/books/about/Hacking_Healthcare.html?id=8ZBxeohRSXoC',
-            'https://link.springer.com/book/10.1007/978-3-030-91563-6',
-        })
-        visible = normalized(slide, True)
+    def test_optional_books_keep_bibliographic_facts_scope_and_exact_links_in_guide(self):
+        text = ' '.join((DECK / 'README.md').read_text().split())
+        for url in (
+                'https://books.google.com/books/about/Hacking_Healthcare.html?id=8ZBxeohRSXoC',
+                'https://link.springer.com/book/10.1007/978-3-030-91563-6'):
+            self.assertIn(f']({url})', text)
         for phrase in ('Hacking Healthcare', 'Fred Trotter', 'David Uhlman',
                        'O’Reilly', '2011', 'US-focused', 'dated', 'not current policy',
                        'Health Informatics on FHIR', 'Mark L. Braunstein',
-                       '2nd ed.', '2022', 'Springer', 'interoperable apps',
-                       'API ecosystem', 'CS/IT', 'not the whole field',
-                       'Optional', 'not prerequisites'):
+                       '2022', 'Springer', 'interoperable apps', 'API ecosystem',
+                       'CS/IT', 'not the whole field', 'optional', 'not prerequisites'):
+            self.assertIn(phrase.casefold(), text.casefold())
+        self.assertRegex(text, r'2nd (?:ed\.|edition)')
+
+    def test_starting_points_offers_course_and_book_routes_without_a_second_catalogue(self):
+        references = manifest()
+        reference = 'slides/starting-points.html'
+        self.assertIn(reference, references)
+        source = DECK / reference
+        self.assertTrue(source.is_file(), 'Missing combined further-learning slide')
+        document = parsed(source)
+        visible = normalized(document, True).casefold()
+        for phrase in ('starting point', 'cs 6440', 'hacking healthcare',
+                       'health informatics on fhir'):
             self.assertIn(phrase, visible)
+        self.assertIn('optional', visible)
+        note_links = {id(link) for note in document.all('aside')
+                      if 'notes' in note.attrs.get('class', '').split()
+                      for link in note.all('a')}
+        links = [node.attrs['href'] for node in document.all('a') if id(node) not in note_links]
+        guide_links = [url for url in links if not urlsplit(url).scheme
+                       and not urlsplit(url).netloc
+                       and (DECK / unquote(urlsplit(url).path)).resolve() ==
+                       (DECK / 'README.md').resolve()]
+        direct_resources = {
+            'https://omscs.gatech.edu/cs-6440-intro-health-informatics',
+            'https://books.google.com/books/about/Hacking_Healthcare.html?id=8ZBxeohRSXoC',
+            'https://link.springer.com/book/10.1007/978-3-030-91563-6',
+        }
+        self.assertTrue(guide_links or direct_resources.issubset(links),
+                        'Expose the course/books or their reusable guide on the starting-points slide')
 
-    def test_new_learning_slides_have_short_bold_keyed_presenter_cues(self):
-        for name in ('further-learning-course', 'further-learning-books'):
-            source = DECK / f'slides/{name}.html'
-            with self.subTest(slide=name):
-                self.assertTrue(source.is_file(), f'Missing {source.name}')
-                slide = parsed(source)
-                self.assertEqual(len(list(slide.all('section'))), 1)
-                self.assertLessEqual(len(normalized(next(slide.all('h2')))), 35)
-                notes = [n for n in slide.all('aside')
-                         if 'notes' in n.attrs.get('class', '').split()]
-                self.assertEqual(len(notes), 1)
-                cues = list(notes[0].all('li'))
-                self.assertGreaterEqual(len(cues), 2)
-                self.assertLessEqual(len(cues), 4)
-                for cue in cues:
-                    key = list(cue.all('strong'))
-                    self.assertEqual(len(key), 1)
-                    self.assertLess(len(normalized(key[0])), len(normalized(cue)))
-                    self.assertLessEqual(len(normalized(cue)), 210)
-
-    def test_further_learning_readme_links_explain_optional_scope_and_evidence(self):
-        text = (DECK / 'README.md').read_text()
-        for phrase in ('## Further learning', 'Optional follow-up', 'not prerequisites',
-                       'full course', 'basic CS', 'programming',
-                       'No health-informatics background',
-                       'US-focused', 'dated', 'not current policy', 'CS/IT',
-                       'not the whole field', 'not watched', 'not read',
-                       'https://omscs.gatech.edu/cs-6440-intro-health-informatics',
-                       'https://omscs.gatech.edu/cs-6440-intro-health-informatics-course-videos',
-                       'https://books.google.com/books/about/Hacking_Healthcare.html?id=8ZBxeohRSXoC',
-                       'https://link.springer.com/book/10.1007/978-3-030-91563-6'):
+    def test_further_learning_guide_distinguishes_evidence_from_full_resource_review(self):
+        text = ' '.join((DECK / 'README.md').read_text().split())
+        for phrase in ('## Further learning', 'not watched', 'not read'):
             self.assertIn(phrase, text)
         for url in re.findall(r'\]\(([^)]+)\)', text):
-            if not urlsplit(url).scheme:
-                self.assertTrue((DECK / unquote(urlsplit(url).path)).exists(), url)
+            if not urlsplit(url).scheme and not urlsplit(url).netloc:
+                path = unquote(urlsplit(url).path)
+                self.assertTrue((DECK / path).exists(), url)
 
     def test_manifest_and_slide_assets_resolve_against_the_deck_url(self):
         references = manifest()
@@ -248,16 +232,17 @@ class CSLecture(unittest.TestCase):
                 self.assertTrue(source.is_file(), str(source))
                 for node in parsed(source).all():
                     for attribute in ('src', 'href', 'data-external-replace',
-                                      'data-background-image'):
+                                      'data-external', 'data-background-image'):
                         url = node.attrs.get(attribute, '')
                         parts = urlsplit(url)
-                        if not url or parts.scheme or parts.netloc or url.startswith('#'):
+                        if not url or parts.scheme or parts.netloc or not parts.path:
                             continue
                         path = unquote(parts.path)
                         if path.startswith('/lectures/'):
                             target = ROOT / path.removeprefix('/lectures/')
                         else:
-                            target = DECK / path
+                            base = source.parent if attribute == 'data-external' else DECK
+                            target = base / path
                         self.assertTrue(target.exists(), (source.name, url))
                     if node.tag == 'img':
                         self.assertTrue(node.attrs.get('alt', '').strip(), source.name)

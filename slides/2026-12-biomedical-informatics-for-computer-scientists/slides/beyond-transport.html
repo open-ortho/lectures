@@ -1,0 +1,49 @@
+<section id="beyond-transport" data-start="40:00" data-duration="30" data-role="Body transition — tools to challenges">
+    <h2>The services work.<br>Do their records mean the same thing?</h2>
+    <svg viewBox="0 0 920 280" width="820" role="img" aria-labelledby="beyond-transport-title beyond-transport-description">
+        <title id="beyond-transport-title">Return to the DICOM PACS, application and FHIR server</title>
+        <desc id="beyond-transport-description">The same simplified services diagram returns: an application connects to an image server, illustrated by a DICOM PACS, and a clinical-data server, illustrated by a FHIR server. The two questions below ask whether records identify the same person and carry the same clinical meaning.</desc>
+        <defs>
+            <marker id="beyond-transport-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e7ad52"/></marker>
+        </defs>
+        <g stroke="#e7ad52" stroke-width="3" fill="none" marker-start="url(#beyond-transport-arrow)" marker-end="url(#beyond-transport-arrow)">
+            <path d="M255 148H342"/><path d="M578 148H665"/>
+        </g>
+        <g fill="#17191c" stroke="#aaa" stroke-width="2">
+            <path d="M25 86V212C25 240 235 240 235 212V86"/><ellipse cx="130" cy="86" rx="105" ry="25"/>
+            <rect x="360" y="68" width="200" height="156" rx="8"/><path d="M405 241H515M460 224V241"/>
+            <path d="M685 86V212C685 240 895 240 895 212V86"/><ellipse cx="790" cy="86" rx="105" ry="25"/>
+        </g>
+        <g fill="#eee" font-family="sans-serif" font-size="23" text-anchor="middle">
+            <text x="130" y="130" fill="#e7ad52" font-weight="bold">DICOM PACS</text><text x="130" y="166">Image server</text><text x="130" y="200" font-size="20">Imaging studies</text>
+            <text x="460" y="137">Application</text><text x="460" y="177" font-size="20">Reuse services</text>
+            <text x="790" y="138" fill="#e7ad52" font-weight="bold">FHIR Server</text><text x="790" y="166">Clinical-data</text><text x="790" y="194">server</text><text x="790" y="218" font-size="20">Clinical records</text>
+            <text x="300" y="42" font-size="18">DICOM / DICOMweb</text><text x="623" y="42" font-size="18">e.g. FHIR</text>
+        </g>
+    </svg>
+    <div class="cs-columns">
+        <div class="cs-card">
+            <h3>Same person?</h3>
+            <p>Which records belong together?</p>
+        </div>
+        <div class="cs-card">
+            <h3>Same clinical meaning?</h3>
+            <p>What does the information represent?</p>
+        </div>
+    </div>
+    <p class="cs-caption">A simplified teaching model—not a demonstrated deployment.</p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">40:00 · Challenges bridge · planned allowance 30 seconds.</p>
+        <p class="pn-say">So that seems to have covered everything, right? We have various ways to model data, to standardize it, to implement it, to test it…</p>
+        <p class="pn-pause">Let the question hang briefly, then continue.</p>
+        <p class="pn-say">Well, once you enter the interoperability world, it is not like you do not have problems anymore. You just have a different set of problems, with existing work you can build upon. Let me give you some examples.</p>
+        <p class="pn-say">Suppose the services exchange information successfully. We still need to know whether the records refer to the same person and whether the clinical information means the same thing. These are related integration concerns, but they are not the same problem.</p>
+        <p class="pn-point">Indicate the two questions below the familiar services diagram.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>Return to the deliberately simplified image-server, application and clinical-data-server model from the tools section. Successful transport is the premise of this conceptual example, not a measured result from a demonstration. The two questions separate patient identity from terminology and clinical meaning.</p>
+        </details>
+    </aside>
+</section>

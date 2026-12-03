@@ -1,0 +1,67 @@
+<section id="gazelle-workflow" data-start="52:00" data-duration="210" data-role="Body — collaboration: Gazelle testing workflow">
+    <h2>Gazelle turns interoperability<br>into inspectable test runs</h2>
+    <svg viewBox="0 0 920 390" width="900" role="img" aria-labelledby="gazelle-title gazelle-description">
+        <title id="gazelle-title">Gazelle portal, conditional proxy exchange and monitor feedback loop</title>
+        <desc id="gazelle-description">Register a system's profile, actor and options, choose a test and partner, start a run, perform steps and attach evidence. Where the test uses a proxy, the sender exchanges through Gazelle Proxy with the receiver. An independent monitor reviews evidence and records outcomes, gives feedback and reviews the corrected retest.</desc>
+        <defs>
+            <marker id="gazelle-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e7ad52"/></marker>
+            <marker id="gazelle-evidence-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a7d6df"/></marker>
+        </defs>
+        <g font-family="sans-serif" font-size="21" fill="#e7ad52">
+            <text x="20" y="23">PORTAL · registration and test-run workflow</text>
+            <text x="20" y="158">WHERE THE TEST USES GAZELLE PROXY</text>
+        </g>
+        <g fill="#17191c" stroke="#e7ad52" stroke-width="2">
+            <rect x="20" y="38" width="220" height="88" rx="8"/>
+            <rect x="286" y="38" width="200" height="88" rx="8"/>
+            <rect x="532" y="38" width="120" height="88" rx="8"/>
+            <rect x="698" y="38" width="202" height="88" rx="8"/>
+            <rect x="20" y="175" width="220" height="60" rx="8"/>
+            <rect x="286" y="175" width="366" height="60" rx="8"/>
+            <rect x="698" y="175" width="202" height="60" rx="8"/>
+            <rect x="20" y="283" width="285" height="64" rx="8"/>
+            <rect x="360" y="283" width="170" height="64" rx="8"/>
+            <rect x="585" y="283" width="315" height="64" rx="8"/>
+        </g>
+        <g fill="none" stroke="#e7ad52" stroke-width="3" marker-end="url(#gazelle-arrow)">
+            <path d="M244 82H280"/><path d="M490 82H526"/><path d="M656 82H692"/>
+            <path d="M244 205H280"/><path d="M656 205H692"/>
+            <path d="M309 315H354"/><path d="M534 315H579"/>
+            <path d="M800 351V378H145V351"/>
+        </g>
+        <path d="M900 122H915V274H162V281" fill="none" stroke="#a7d6df" stroke-width="2" marker-end="url(#gazelle-evidence-arrow)"/>
+        <g font-family="sans-serif" font-size="23" fill="#eeeeee" text-anchor="middle">
+            <text x="130" y="62">Register system</text><text x="130" y="88">profile + actor</text><text x="130" y="114">+ options</text>
+            <text x="386" y="62">Choose test</text><text x="386" y="88">partner +</text><text x="386" y="114">settings</text>
+            <text x="592" y="74" fill="#e7ad52">Start</text><text x="592" y="104">a run</text>
+            <text x="799" y="63">Perform steps</text><text x="799" y="89">Attach evidence</text><text x="799" y="115">To be verified</text>
+            <text x="130" y="213">Sender</text>
+            <text x="469" y="199">Gazelle Proxy</text><text x="469" y="225" font-size="21">Capture + analyze messages</text>
+            <text x="799" y="213">Receiver</text>
+            <text x="460" y="265" font-size="21">DICOM · HL7 v2 · HTTP messages → test-step evidence</text>
+            <text x="162" y="309">Monitor review</text><text x="162" y="335">+ recorded outcome</text>
+            <text x="445" y="309">Feedback</text><text x="445" y="335" font-size="21">if needed</text>
+            <text x="742" y="309">Fix + retest</text><text x="742" y="335">resubmit for review</text>
+        </g>
+    </svg>
+    <p class="cs-source">Sources: <a href="https://connectathon.ihe-catalyst.net/gazelle-documentation/Test-Management/user.html">Test Management manual [7]</a> · <a href="https://connectathon.ihe-catalyst.net/gazelle-documentation/Proxy/user.html">Proxy manual [8]</a> · <a href="https://www.ihe-europe.net/sites/default/files/Wp_Connectathon_2020_V00.pdf">Monitor independence [6]</a></p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">52:00 · Gazelle workflow · planned allowance 210 seconds.</p>
+        <p class="pn-say">Gazelle is the web-based test-management portal. Your team registers its system and selects the integration profiles, actors and options it implements. A profile specifies a workflow; an actor is the system's role, not the developer. Sender and receiver are useful intuitions; actual names depend on the profile, such as Document Source or Document Consumer.</p>
+        <p class="pn-point">Trace the portal lifecycle across the top row.</p>
+        <p class="pn-say">Gazelle derives the required tests from that registration. You find compatible partners and connection settings, choose a test and its partners, then press Start to create a run. The portal coordinates the work; your applications perform the exchanges. Follow the test steps, attach evidence and mark the run To be verified.</p>
+        <p class="pn-point">Trace sender through the proxy to receiver in the middle row.</p>
+        <p class="pn-say">Where the test uses Gazelle Proxy, route the exchange through a configured channel. It captures TCP/IP traffic and exposes messages to protocol-specific analyzers, including DICOM, HL7 version 2 and HTTP. Validators can check message or document requirements. Captured messages can be linked to individual test steps.</p>
+        <p class="pn-say">This goes beyond checking IP at layer 3 or TCP at layer 4. The interesting checks reach application messages and profile requirements—broadly layer 7. A successful connection alone does not establish a correct transaction. Not every test uses the proxy, and inspecting encrypted traffic requires a supported channel configuration; it is not passive decryption of arbitrary traffic.</p>
+        <p class="pn-point">Follow monitor review, feedback and the return from fix-and-retest to review.</p>
+        <p class="pn-say">An independent monitor claims the run from a worklist, reviews requirements and evidence, and can visit the teams to watch or repeat an exchange. Monitors help developers understand discrepancies while remaining neutral in assessment. Inspect messages and validation findings together, fix the implementation and retest; the monitor records the outcome and comments.</p>
+        <p class="pn-say">These diagrams show the workflow, not a test we have run today. A verified run is evidence within its test scope, not proof that a product is safe or interoperable in every setting. The interesting opportunity is making a disagreement inspectable enough for people to resolve it together.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>Sources: [7] <a href="https://connectathon.ihe-catalyst.net/gazelle-documentation/Test-Management/user.html">Gazelle Test Management user manual</a>, covering registration, actor/profile/options, test requirements, Start, evidence, message links and monitor workflow. [8] <a href="https://connectathon.ihe-catalyst.net/gazelle-documentation/Proxy/user.html">Gazelle Proxy user manual</a>, covering TCP/IP capture, configured channels, analyzers and TLS settings. [6] <a href="https://www.ihe-europe.net/sites/default/files/Wp_Connectathon_2020_V00.pdf">IHE-Europe whitepaper</a>, covering monitor independence and assistance. [9] <a href="https://wiki.ihe.net/index.php/Connectathon_Using_Gazelle_Test_Management_Only">IHE Wiki, Connectathon Using Gazelle Test Management Only</a>, for test-session context and the scope of published outcomes.</p>
+            <p>The drawings are conceptual workflows, not copied portal screenshots, live traffic, validator output or a claim of a completed test. Actual test instructions determine partner roles, tools, evidence and repeat requirements. The return arrow means resubmit a corrected run for review; monitors need not inspect every packet manually. OSI-layer language is an explanatory comparison of transport with application-message checks, not a claim that the entire proxy operates exclusively at one layer.</p>
+        </details>
+    </aside>
+</section>

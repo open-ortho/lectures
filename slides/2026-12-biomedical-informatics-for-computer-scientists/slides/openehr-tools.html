@@ -1,0 +1,40 @@
+<section id="openehr-tools" data-duration="180" data-start="27:00" data-role="Body — tools: clinical modeling tour">
+    <h2>Build with reusable clinical models—not a blank schema</h2>
+    <p style="font-size: 0.6em;">“Medical data types”: blood pressure, body weight, diagnoses…<br><strong>Reuse constraints</strong> for units, values and structure; tailor the template to your use.</p>
+    <div class="cs-columns">
+        <figure>
+            <a href="https://openehr.atlassian.net/wiki/spaces/healthmod/pages/415465475/Archetype+Designer+-+template+building+manual" target="_blank" rel="noopener"><img src="/lectures/assets/img/openehr-archetype-designer-library.jpg" alt="Archetype Designer template tree with a searchable Add archetype library" style="width: 100%; height: 245px; object-fit: contain; margin: 0;"></a>
+            <figcaption class="cs-caption">Archetype Designer: choose + combine archetypes ↗</figcaption>
+        </figure>
+        <figure>
+            <a href="https://openehr.atlassian.net/wiki/spaces/healthmod/pages/415465475/Archetype+Designer+-+template+building+manual" target="_blank" rel="noopener"><img src="/lectures/assets/img/openehr-archetype-designer-units.jpg" alt="Archetype Designer showing available body-weight units and template constraint controls" style="width: 100%; height: 245px; object-fit: contain; margin: 0;"></a>
+            <figcaption class="cs-caption">Inspect inherited options; narrow units and limits ↗</figcaption>
+        </figure>
+    </div>
+    <div class="cs-flow" aria-label="Choose archetypes, design a template, export OPT, load a repository, then use APIs">
+        <div class="cs-step"><a href="https://ckm.openehr.org/ckm/archetypes/1013.1.3574" target="_blank" rel="noopener">CKM archetypes</a></div><span class="cs-arrow" aria-hidden="true">→</span>
+        <div class="cs-step"><a href="https://tools.openehr.org/designer/" target="_blank" rel="noopener">Visual template</a></div><span class="cs-arrow" aria-hidden="true">→</span>
+        <div class="cs-step"><a href="https://docs.ehrbase.org/docs/EHRbase/openEHR-Introduction/Template" target="_blank" rel="noopener">OPT → EHRbase</a></div><span class="cs-arrow" aria-hidden="true">→</span>
+        <div class="cs-step"><a href="https://openehr.org/build-on-openehr/start-developers/" target="_blank" rel="noopener">REST + AQL</a></div>
+    </div>
+    <p style="font-size: 0.6em;"><a href="https://docs.ehrbase.org/docs/EHRbase/openEHR-Introduction/Load-Data" target="_blank" rel="noopener">Code route: OPT → generated Java classes / structured data ↗</a><br>Machine-readable models for developers + AI coding tools—not guessed clinical schemas.</p>
+    <p class="cs-source">Screenshots: openEHR template-building manual; click to explore.<br>Configure clinical content—not physical database tables. Tutorial, not a running repository demo.</p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">27:00 · openEHR tools tour · planned allowance 180 seconds.</p>
+        <p class="pn-say">This is the useful part: you can start with existing clinical building blocks instead of inventing a database schema from scratch. Think of archetypes as medical data types, loosely speaking: blood pressure, body weight or a diagnosis, with structure, units, allowed values and context already modeled.</p>
+        <p class="pn-point">Indicate the template tree and the Add archetype library in the left screenshot.</p>
+        <p class="pn-say">Choose suitable archetypes from the Clinical Knowledge Manager. In Archetype Designer, create a template for your use case and insert those archetypes into its content tree. This screenshot shows the searchable library beside the template. The other screenshot shows the available units and constraint controls for body weight. You inherit what the models already define, rather than discovering and recoding every clinical rule yourself.</p>
+        <p class="pn-action">Click either screenshot to open the illustrated template-building manual. Show Adding clinical content and Refining per data type. The Visual template link opens the editor, which requires an account; do not make sign-in or public repository editing part of this lecture.</p>
+        <p class="pn-say">You still review the template with the clinical team: choose the fields you need, make relevant items mandatory and narrow allowed choices when appropriate. Reusing an archetype does not guarantee every possible clinical limit has been defined. Its constraints are model rules, not automatically normal or safe physiological ranges.</p>
+        <p class="pn-point">Follow the workflow from CKM through the template and OPT to EHRbase and APIs.</p>
+        <p class="pn-say">Export an Operational Template, or OPT, and load it into a clinical data repository such as EHRbase. You are configuring clinical content, not physical database tables. The repository can validate submitted records against that template. Your application stores filled-in records through REST APIs and queries them with the Archetype Query Language, AQL.</p>
+        <p class="pn-say">There is a code route too: the EHRbase tutorial shows generating Java classes from an OPT. An AI coding assistant can work from these machine-readable definitions and generated interfaces, not invent them from a prompt. That supplies explicit structure and constraints to work against; it does not prove that AI-generated code or clinical decisions are correct. These links show the workflow, not a repository we have deployed today.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>Visuals are genuine illustrative screenshots from the <a href="https://openehr.atlassian.net/wiki/spaces/healthmod/pages/415465475/Archetype+Designer+-+template+building+manual">openEHR template-building manual</a>: inserting content from a permitted-archetype list and configuring body-weight units. They show tutorial interfaces, not this lecturer's deployment. The manual describes inherited choices and further constraints, not arbitrary widening of archetype rules. “Medical data types” is a teaching analogy for clinical content models, not new primitive programming-language types.</p>
+            <p><a href="https://docs.ehrbase.org/docs/EHRbase/openEHR-Introduction/Data-Models">EHRbase visual-model tutorial</a> describes archetype selection, template building and OPT export. <a href="https://docs.ehrbase.org/docs/EHRbase/openEHR-Introduction/Template">Template upload</a> and <a href="https://docs.ehrbase.org/docs/EHRbase/openEHR-Introduction/Load-Data">Java class generation and data submission</a> provide the programmatic route; their version-specific commands are not rehearsed installation instructions. The <a href="https://specifications.openehr.org/releases/ITS-REST/latest/definition.html">Definition API</a> describes OPTs collecting labels, requirements and constraints for UI generation and validation. The <a href="https://openehr.org/build-on-openehr/start-developers/">developer introduction</a> connects template upload, record storage and AQL queries. The AI use is a suggested engineering application of machine-readable artifacts, not a measured benefit or an AI product demonstration.</p>
+        </details>
+    </aside>
+</section>

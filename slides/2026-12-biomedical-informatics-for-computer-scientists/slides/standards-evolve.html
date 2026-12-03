@@ -1,0 +1,39 @@
+<section id="standards-evolve" data-duration="120" data-start="19:00" data-role="Body — standards: change and extensibility">
+    <h2>Clinical knowledge does not stand still</h2>
+    <div class="cs-three" aria-label="Sources of new representation needs">
+        <div class="cs-card">New findings</div>
+        <div class="cs-card">New workflows</div>
+        <div class="cs-card">Local needs</div>
+    </div>
+    <p class="cs-caption">Shared models need controlled evolution</p>
+    <div class="cs-flow" aria-label="Propose a change, review it and reach agreement, then update only if approved">
+        <span class="cs-step">Propose</span><span class="cs-arrow" aria-hidden="true">→</span><span class="cs-step">Review + agree</span><span class="cs-arrow" aria-hidden="true">→</span><span class="cs-step">Update if approved</span>
+    </div>
+    <div class="cs-columns">
+        <div class="cs-card">
+            <h3>Extend an existing model</h3>
+            <p>CP-1570 · Dental photo context</p>
+            <p class="cs-caption">Coded views and acquisition conditions<br>Co-authors:<br>Andrew Casertano · Toni Magni</p>
+        </div>
+        <div class="cs-card">
+            <h3>Add capabilities</h3>
+            <p>DICOMweb · 2013</p>
+            <p class="cs-caption">Web query, storage and retrieval</p>
+        </div>
+    </div>
+    <p class="cs-caption">Consider evolution and compatibility together.</p>
+    <p><a href="https://www.dclunie.com/dicom-status/status.html#CP1570" target="_blank" rel="noopener">Explore David Clunie's CP history and status ↗</a></p>
+    <p class="cs-source"><a href="https://dicom.nema.org/medical/dicom/final/cp1570_ft_add_dental_acquisition_attributes_into_VL_IOD.pdf">CP-1570 Final Text</a> · <a href="https://www.dicomstandard.org/history">DICOM history</a> · <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_1.4.2.html">Continuous maintenance</a></p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">19:00 · Standards evolution · planned allowance 120 seconds.</p>
+        <p class="pn-say">A clinical domain spans specialties, jurisdictions and changing knowledge. New findings and new workflows create new representation needs. Extensibility and amendment processes are deliberate responses, not automatically signs that a standard has failed.</p>
+
+        <p class="pn-point">Indicate CP-1570, then contrast it with the web-services example.</p>
+        <p class="pn-say">Here is an example I co-authored with Andrew Casertano: CP-1570, Add Dental Acquisition Attributes into the Visible Light IOD. Dental photographs need more than pixels: which view is this, and under what conditions was it taken? The proposal added coded views and modifiers, and a template for orthodontic acquisition context, using DICOM's existing Acquisition Context Module rather than inventing a new module. For example, the coded context can describe the dental bite or treatment stage, so another system can interpret that information without relying only on vendor-specific private tags.</p>
+        <p class="pn-say">The DICOM history dates second-generation RESTful web services, branded DICOMweb, to 2013. Changes must be agreed and reviewed; that is different from editing a private schema whenever one team wishes. Evolution and compatibility have to be considered together.</p>
+        <p class="pn-action">Optional: open David Clunie's CP history and status link at CP-1570. Show the surrounding proposals, their status and linked documents, then return to the slide.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference"><summary aria-label="Reference"></summary><p><a href="https://dicom.nema.org/medical/dicom/final/cp1570_ft_add_dental_acquisition_attributes_into_VL_IOD.pdf">CP-1570, Add Dental Acquisition Attributes into VL IOD</a>, Final Text, last updated 2025/03/30, lists Andrew Casertano and Toni Magni as submitters and assigned authors. Its rationale favors coded Acquisition Context over private tags and reuses the existing module. Changes include view/modifier context groups and TID 3465, VL Orthodontic Acquisition Context; the template includes Dental Occlusion and Orthodontic Treatment Progress. The linked text permits use of the template; it does not require every dental photograph to carry every listed item. This extends the existing model with new coded content.</p><p><a href="https://www.dicomstandard.org/history">Official DICOM history</a>, 2013: “Second generation RESTful web services defined to retrieve, store and query DICOM images. The suite of web services is re-branded as DICOMweb”. This is a separate capability-development example, not the effect of CP-1570.</p><p><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part01/sect_1.4.2.html">DICOM PS3.1 §1.4.2, Continuous Maintenance</a>: users may propose enhancements; supplements and corrections are balloted and approved several times a year; approved Final Text changes become official and take effect immediately, before later consolidation into an edition. The same section requires effective compatibility with previous editions. No fixed publication cadence, easy approval or automatic adoption of local changes is asserted.</p></details>
+    </aside>
+</section>

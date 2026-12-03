@@ -1,0 +1,57 @@
+<section id="identity-and-terminology-services" data-start="45:00" data-duration="30" data-role="Body — challenges: shared identity and terminology services">
+    <h2>Same person? Same meaning?<br>Two different services help</h2>
+    <svg viewBox="0 0 1000 460" width="960" role="img" aria-labelledby="identity-terms-title identity-terms-desc">
+        <title id="identity-terms-title">Three departmental systems exchange data and consult two shared services</title>
+        <desc id="identity-terms-desc">EHR, laboratory and imaging systems exchange clinical data along the middle row. Each system connects upward in gold to a PIX manager for patient identifier cross-references, and downward in blue to a terminology service for code lookups and mappings. All three departments may belong to one institution; the same needs can occur across institutions.</desc>
+        <defs>
+            <marker id="identity-gold-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e7ad52"/></marker>
+            <marker id="identity-blue-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#74b9ff"/></marker>
+            <marker id="identity-white-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ddd"/></marker>
+        </defs>
+        <g fill="none" stroke-width="3" marker-start="url(#identity-gold-arrow)" marker-end="url(#identity-gold-arrow)" stroke="#e7ad52">
+            <path d="M180 190V110H390V90"/><path d="M500 190V90"/><path d="M820 190V110H610V90"/>
+        </g>
+        <g fill="none" stroke-width="3" marker-start="url(#identity-blue-arrow)" marker-end="url(#identity-blue-arrow)" stroke="#74b9ff">
+            <path d="M180 280V350H390V370"/><path d="M500 280V370"/><path d="M820 280V350H610V370"/>
+        </g>
+        <g fill="none" stroke="#ddd" stroke-width="3" marker-start="url(#identity-white-arrow)" marker-end="url(#identity-white-arrow)">
+            <path d="M310 230H370"/><path d="M630 230H690"/>
+        </g>
+        <g fill="#17191c" stroke-width="2">
+            <rect x="325" y="10" width="350" height="75" rx="8" stroke="#e7ad52"/>
+            <rect x="325" y="375" width="350" height="75" rx="8" stroke="#74b9ff"/>
+            <rect x="55" y="195" width="250" height="80" rx="8" stroke="#aaa"/>
+            <rect x="375" y="195" width="250" height="80" rx="8" stroke="#aaa"/>
+            <rect x="695" y="195" width="250" height="80" rx="8" stroke="#aaa"/>
+        </g>
+        <g fill="#111">
+            <rect x="340" y="141" width="320" height="28" rx="4"/>
+            <rect x="280" y="300" width="440" height="28" rx="4"/>
+        </g>
+        <g font-family="sans-serif" text-anchor="middle" fill="#eee" font-size="25">
+            <text x="500" y="41" fill="#e7ad52" font-weight="bold">PIX manager</text><text x="500" y="68" font-size="20">Patient-ID cross-references</text>
+            <text x="500" y="406" fill="#74b9ff" font-weight="bold">Terminology service</text><text x="500" y="433" font-size="20">Code lookup + mapping</text>
+            <text x="180" y="228">EHR</text><text x="180" y="254" font-size="19">Electronic health record</text>
+            <text x="500" y="228">Laboratory system</text><text x="500" y="254" font-size="19">Lab department</text>
+            <text x="820" y="228">Imaging system</text><text x="820" y="254" font-size="19">Radiology department</text>
+            <text x="500" y="162" font-size="20" fill="#e7ad52">ID queries + responses</text>
+            <text x="500" y="321" font-size="20" fill="#74b9ff">Terminology queries + responses</text>
+        </g>
+    </svg>
+    <p><strong>Between institutions—and between departments within one institution.</strong></p>
+    <p class="cs-caption">White arrows: clinical exchange · Gold: patient identity · Blue: clinical meaning<br>Conceptual example; mappings require context and may not exist.</p>
+    <p class="cs-source"><a href="https://profiles.ihe.net/ITI/TF/Volume1/ch-5.html" target="_blank" rel="noopener">IHE PIX</a> · <a href="https://hl7.org/fhir/R4/terminology-service.html" target="_blank" rel="noopener">FHIR terminology services</a> · <a href="https://hl7.org/fhir/R4/conceptmap-operation-translate.html" target="_blank" rel="noopener">ConceptMap $translate</a></p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">45:00 · Shared identity and terminology services · planned allowance 30 seconds.</p>
+        <p class="pn-say">These three systems exchange clinical data. Each can ask the PIX manager for patient identifiers in another issuing domain, and ask the terminology service to look up codes or consult a mapping. PIX does not translate clinical codes, and the terminology service does not identify the patient.</p>
+        <p class="pn-point">Trace the white exchanges, gold identity queries and blue terminology queries.</p>
+        <p class="pn-say">This is not only between institutions. Departments inside one hospital can use different identifier domains, code systems and local terms too. The laboratory, radiology department and electronic health record may need these services even under one roof. A terminology mapping still needs context and review; there may be no suitable mapping.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p><a href="https://profiles.ihe.net/ITI/TF/Volume1/ch-5.html">IHE PIX</a> defines identifier domains independently of institutional boundaries and cross-reference queries/notifications. This drawing shows queries and responses only; identity feeds and update notifications are omitted. Each application illustrates an identifier consumer; the manager relies on previously supplied identity data and configured cross-references. The three systems and two services are five logical actors, not a prescribed deployment or five physical machines.</p>
+            <p><a href="https://hl7.org/fhir/R4/terminology-service.html">FHIR terminology services</a> provide code/value-set/concept-map operations. <a href="https://hl7.org/fhir/R4/conceptmap-operation-translate.html">ConceptMap $translate</a> returns possible matches and equivalence information, not a guarantee of safe translation. The same institution can contain distinct departmental systems and local conventions; the drawing does not claim that every department must have a different identifier domain. Service lookups are not patient-record transfers, and no working integration is demonstrated.</p>
+        </details>
+    </aside>
+</section>

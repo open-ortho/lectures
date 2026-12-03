@@ -1,0 +1,2 @@
+(0010,0020) LO [LECTURE-NO-PATIENT]                     #  18, 1 PatientID
+(0018,0060) DS [120]                                    #   4, 1 KVP

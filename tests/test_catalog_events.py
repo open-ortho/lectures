@@ -12,23 +12,24 @@ ROOT = Path(__file__).resolve().parents[1]
 EVENTS = [
     ('2026-12-02', 'events/2026-12-02-biomedical-informatics/', TITLE, 'Scheduled'),
     ('2026-11-30', 'events/2026-11-30-orthodontic-informatics-module1/',
-     'Data Sharing, Integration, and Transition in Orthodontic Informatics', 'Scheduled'),
+     'Data Sharing, Integration, and Transition in Orthodontic Informatics', 'Presented'),
     ('2026-11-20', 'events/2026-11-20-orthodontic-informatics-module3/',
      'AI and Reusable Clinical Data', 'Presented'),
 ]
 
 
 class CatalogEvents(unittest.TestCase):
-    def test_module1_event_row_links_current_slides_without_version_labels(self):
+    def test_module1_catalog_row_keeps_event_link_without_a_slide_shortcut(self):
         page = parsed(ROOT / 'index.html')
-        row = next(row for row in page.all('tr')
-                   if any(node.attrs.get('href') ==
-                          'events/2026-11-30-orthodontic-informatics-module1/'
-                          for node in row.all('a')))
-        links = [(normalized(node), node.attrs['href']) for node in row.all('a')]
-        self.assertEqual(links[1:], [
-            ('View slides', 'slides/orthodontic-informatics/module1/revised/'),
+        event_url = 'events/2026-11-30-orthodontic-informatics-module1/'
+        rows = [row for row in page.all('tr')
+                if any(node.attrs.get('href') == event_url for node in row.all('a'))]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual([(normalized(node), node.attrs['href'])
+                          for node in rows[0].all('a')], [
+            ('Data Sharing, Integration, and Transition in Orthodontic Informatics', event_url),
         ])
+        self.assertEqual(normalized(list(rows[0].all('td'))[-1]), 'Presented')
 
     def test_catalog_lists_dated_events_separately_from_courses_and_decks(self):
         page = parsed(ROOT / 'index.html')
@@ -128,11 +129,12 @@ class CatalogEvents(unittest.TestCase):
                      if n.attrs.get('id') == 'events')
         rows = list(next(table.all('tbody')).all('tr'))
         self.assertEqual(len(rows), 17)
-        for index, row in enumerate(rows):
-            with self.subTest(index=index):
+        scheduled_url = 'events/2026-12-02-biomedical-informatics/'
+        for row in rows:
+            url = next(row.all('a')).attrs['href']
+            with self.subTest(event=url):
                 self.assertEqual(normalized(list(row.all('td'))[-1]),
-                                 'Scheduled' if index < 2 else 'Presented')
-                url = next(row.all('a')).attrs['href']
+                                 'Scheduled' if url == scheduled_url else 'Presented')
                 institution = ('Universita di Ferrara, Italy' if 'ferrara' in url else
                                'Universita degli Studi di Trieste, Italy' if 'trieste' in url else
                                'Harvard School of Dental Medicine, USA' if 'harvard' in url else
@@ -148,7 +150,7 @@ class CatalogEvents(unittest.TestCase):
             'slides/2023-orthostudents/index.html': 'Educational lecture focused on software interoperability for orthodontic residents',
             'slides/2022-aao-bot/index.html': 'Strategic presentation delivered to the AAO Board of Trustees on orthodontic software standards',
             'slides/2022-orthostudents/index.html': 'Specialized lecture for Case Western Reserve University orthodontic residents on digital orthodontics',
-            'slides/2026-cs-club-biomedical-informatics/index.html': 'A one-hour introduction to healthcare data, systems, standards, and opportunities for computer science students',
+            'slides/2026-12-biomedical-informatics-for-computer-scientists/index.html': 'A one-hour introduction to healthcare data, systems, standards, and opportunities for computer science students',
         }
         for url, description in expected.items():
             rows = [row for row in page.all('tr') if any(n.attrs['href'] == url for n in row.all('a'))]

@@ -1,0 +1,30 @@
+<section id="imaging-toolkits" data-duration="150" data-start="35:00" data-role="Body — tools: libraries and utilities">
+    <h2>Imaging developers already have toolkits</h2>
+    <div class="cs-three">
+        <div class="cs-card"><h3><a href="https://dicom.offis.de/en/dcmtk/" target="_blank" rel="noopener">DCMTK</a></h3><p>C / C++ toolkit<br>Inspect files and investigate exchange</p><p><a href="https://github.com/DCMTK/dcmtk" target="_blank" rel="noopener">DCMTK/dcmtk ↗</a></p><p class="cs-caption">Open source · <a href="https://github.com/DCMTK/dcmtk/blob/master/COPYRIGHT" target="_blank" rel="noopener">BSD-style license + notices</a></p></div>
+        <div class="cs-card"><h3>dcm4che</h3><p>Java toolkit<br>Libraries + command-line utilities</p><p><a href="https://github.com/dcm4che/dcm4che" target="_blank" rel="noopener">dcm4che/dcm4che ↗</a></p><p class="cs-caption">Open source · <a href="https://github.com/dcm4che/dcm4che/blob/master/LICENSE.txt" target="_blank" rel="noopener">MPL 1.1</a></p></div>
+        <div class="cs-card"><h3>DICOM specification</h3><p>XML publications<br>Machine-readable reference material</p></div>
+    </div>
+    <div class="cs-card">
+        <h3>Inspect selected tags in a synthetic file</h3>
+        <pre><code>dcmdump +P PatientID +P Rows +P Columns synthetic.dcm</code></pre>
+        <p>Observed: <code>PatientID = SYNTHETIC-001</code><br><code>Rows = 64</code> · <code>Columns = 64</code></p>
+    </div>
+    <p class="cs-caption">DCMTK 3.6.9 · actual run, summarized. Synthetic dataset—not a clinical image or conformant CT Image.</p>
+    <p class="cs-source"><a href="https://support.dcmtk.org/docs-369/dcmdump.html" target="_blank" rel="noopener">[24] dcmdump 3.6.9 documentation</a> · <a href="https://web.dcm4che.org/" target="_blank" rel="noopener">[14] dcm4che tools</a> · <a href="https://www.dicomstandard.org/current" target="_blank" rel="noopener">[15] DICOM XML publications</a></p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">35:00 · Imaging developer tools · planned allowance 150 seconds.</p>
+        <p class="pn-say">You do not have to write every parser and network operation yourself. DCMTK provides a C and C++ toolkit with useful command-line utilities. dcm4che offers Java libraries and utilities. Separately, DICOM publishes machine-readable specification material that can support reference tools; those publications are not patient datasets.</p>
+        <p class="pn-say">The repository links take you to the source code, not just a product page. DCMTK's official GitHub mirror includes its BSD-style license and additional component notices. dcm4che publishes its Java source under the Mozilla Public License 1.1. Open source still comes with license obligations; inspect the linked files before reuse.</p>
+        <p class="pn-point">Indicate the dcmdump command and the observed values below it. Keep the slide visible; no terminal is needed.</p>
+        <p class="pn-say">Here is a small example that was actually run locally with DCMTK 3.6.9. The file was created solely for teaching, with a synthetic identifier and two image-dimension tags. The command asks dcmdump to print just Patient ID, Rows and Columns. The output contained the identifier SYNTHETIC-001 and sixty-four for both dimensions.</p>
+        <p class="pn-say">We have summarized those observed values rather than pretending this is a terminal screenshot. The file is deliberately minimal: it is not a clinical image, and parsing it does not establish that it is a conformant CT image object. Inspection and conformance validation are different tasks.</p>
+        <p class="pn-say">Other toolkit utilities support exchange investigation. We are not contacting a server today. Reusing a library still leaves application logic, configuration, testing and clinical responsibilities. But reusable foundations can save you from beginning with an empty implementation.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>Executed command exactly as projected, with DCMTK 3.6.9 on a locally authored synthetic DICOM file. Input text for dump2dcm contained only (0010,0020) LO [SYNTHETIC-001], (0028,0010) US 64 and (0028,0011) US 64; dump2dcm +te created a file-format wrapper. dcmdump returned exit status 0 and printed those three elements with dictionary names PatientID, Rows and Columns. This proves selected-tag inspection, not object conformance. The <a href="https://support.dcmtk.org/docs-369/dcmdump.html">version-specific manual</a> documents repeated +P selections. The visible card is the prepared offline example; a live rerun, download or student setup is not required. No network utility was run and no clinical record was used.</p>
+        </details>
+    </aside>
+</section>

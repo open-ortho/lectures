@@ -1,0 +1,42 @@
+<section id="fhir-tools" data-duration="180" data-start="32:00" data-role="Body — tools: FHIR exploration and guidance">
+    <h2>Explore FHIR—and the guides that add rules</h2>
+    <div class="cs-columns">
+        <figure>
+            <h3><a href="https://hl7.org/fhir/R4/patient.html" target="_blank" rel="noopener">Patient · FHIR R4 (4.0.1)</a></h3>
+            <a href="https://hl7.org/fhir/R4/patient.html#Patient.identifier" target="_blank" rel="noopener"><img src="/lectures/assets/img/fhir-patient-base-identifier.png" alt="FHIR R4 Patient table: identifier has cardinality zero to many" style="width: 100%; margin: 0;"></a>
+            <figcaption class="cs-caption">Base resource: <strong>identifier 0..*</strong> — optional</figcaption>
+        </figure>
+        <figure>
+            <h3><a href="https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient.html#tabs-diff" target="_blank" rel="noopener">US Core Patient · 6.1.0</a></h3>
+            <a href="https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient.html#tabs-diff" target="_blank" rel="noopener"><img src="/lectures/assets/img/fhir-patient-us-core-identifier.png" alt="US Core Patient Differential table: identifier is one to many and system and value are mandatory" style="width: 100%; margin: 0;"></a>
+            <figcaption class="cs-caption">Profile: <strong>identifier 1..*</strong>; system + value <strong>1..1</strong></figcaption>
+        </figure>
+    </div>
+    <p style="font-size: 0.6em;"><strong>Differential</strong> = changes from the base · <strong>Snapshot</strong> = full resulting structure<br>Profiles constrain existing elements and can add defined extensions.</p>
+    <figure>
+        <a href="https://hl7.org/fhir/R4/patient-examples.html" target="_blank" rel="noopener"><img src="/lectures/assets/img/fhir-patient-examples-formats.png" alt="FHIR Patient Examples page offering XML, JSON and Turtle versions of each example" style="display: block; width: auto; max-width: 100%; max-height: 100px; margin: auto;"></a>
+        <figcaption class="cs-caption">Examples: <a href="https://hl7.org/fhir/R4/patient-example.xml.html" target="_blank" rel="noopener">XML</a> · <a href="https://hl7.org/fhir/R4/patient-example.json.html" target="_blank" rel="noopener">JSON</a> · <a href="https://hl7.org/fhir/R4/patient-example.ttl.html" target="_blank" rel="noopener">Turtle</a> ↗</figcaption>
+    </figure>
+    <div class="cs-flow" aria-label="Guide authoring and automated publication tools, not an executed build">
+        <div class="cs-step"><a href="https://fshschool.org/docs/sushi/" target="_blank" rel="noopener">SUSHI</a><br>FSH → artifacts</div><span class="cs-arrow" aria-hidden="true">→</span><div class="cs-step"><a href="https://github.com/HL7/fhir-ig-publisher" target="_blank" rel="noopener">IG Publisher</a><br>Website + package + QA</div><span aria-hidden="true">·</span><div class="cs-step"><a href="https://github.com/FHIR/auto-ig-builder" target="_blank" rel="noopener">Auto-builder</a><br>Rebuild from GitHub</div>
+    </div>
+    <p class="cs-source">Genuine HL7 website captures; click to explore. Selected rules, not a complete profile.<br>Must Support ≠ mandatory in every instance. Fixed teaching editions, not latest-release claims.</p>
+    <aside class="notes">
+        <link rel="stylesheet" href="/lectures/assets/css/presenter-notes.css">
+        <p class="pn-meta">32:00 · FHIR tools tour · planned allowance 180 seconds.</p>
+        <p class="pn-say">These are actual captures of the same Patient resource: the general FHIR R4 definition on the left, and the US Core Patient profile, version 6.1.0, on the right. Patient describes demographics and administration, not the whole medical record. An implementation guide, or IG, packages profiles, extensions, examples and instructions for a particular use.</p>
+        <p class="pn-point">Compare the identifier row in both screenshots, then system and value in US Core.</p>
+        <p class="pn-say">The base resource allows zero or more identifiers. US Core requires at least one, and requires a system and value for each identifier. It also adds other rules and defined extensions, such as the US Core race extension. This is still a Patient resource, not a separate proprietary resource type. The red S means Must Support, an implementation obligation; cardinality tells you what must occur in an instance.</p>
+        <p class="pn-say">The Differential shows the changes from the base definition. The Snapshot shows the full resulting structure, including inherited elements and the profile's rules. These views let you inspect exactly what the guide adds or restricts.</p>
+        <p class="pn-action">Click the US Core screenshot and switch between Differential Table and Snapshot Table. Show identifier, its required system/value and the listed extensions. Return to the slide, then open the Examples screenshot.</p>
+        <p class="pn-say">The website also gives worked examples in XML, JSON and Turtle. These are serializations, not programming languages: different representations of the same example resource. The resource pages link structure, detailed definitions, examples and profiles, so you can inspect both the rules and concrete data.</p>
+        <p class="pn-point">Trace the example authoring toolchain along the bottom.</p>
+        <p class="pn-say">You do not hand-build every documentation page. FHIR Shorthand describes artifacts in a concise authoring language; SUSHI compiles it. The IG Publisher generates the guide website, package and quality-assurance report. The auto-builder can rebuild a configured guide from its GitHub repository. These are tools you can use, not builds we ran today; generated documentation and validation findings still need review.</p>
+        <p class="pn-say">The point is not to learn guide authoring now. It is to know that these definitions, guides and tools are available before designing another unrelated clinical API from scratch.</p>
+        <p class="pn-next-slide"></p>
+        <details class="pn-reference">
+            <summary aria-label="Reference"></summary>
+            <p>The cardinalities were checked against the actual snapshots in <a href="https://hl7.org/fhir/R4/patient.profile.json">Patient 4.0.1 StructureDefinition JSON</a> and <a href="https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient.json">US Core Patient 6.1.0 StructureDefinition JSON</a>. The selected rows omit many other requirements; they are not a complete valid resource example. The screenshots crop to element names, flags, cardinalities and types to make the comparison readable; description columns are outside the crop. The <a href="https://confluence.hl7.org/spaces/FHIR/pages/156536902/Authoring+FHIR+Implementation+Guides+-+Introduction">HL7 authoring introduction</a> explains SUSHI and IG Publisher; the <a href="https://confluence.hl7.org/spaces/FHIR/pages/35718627/IG+Publisher+Documentation">publisher documentation</a> describes the guide/package outputs and HTML QA report. The flow is an example, not the only authoring path. The displayed images are genuine browser crops of the base Patient identifier region, US Core's Differential identifier region and the Patient Examples table. No table content was rewritten. The profile includes additional constraints beyond these selected rows. <a href="https://hl7.org/fhir/R4/profiling.html#presentation">Profile presentation guidance</a> explains Differential and Snapshot; <a href="https://hl7.org/fhir/R4/patient-examples.html">Patient Examples</a> supplies XML/JSON/Turtle links. <a href="https://fshschool.org/docs/sushi/">SUSHI</a>, <a href="https://github.com/HL7/fhir-ig-publisher">IG Publisher source</a> and <a href="https://github.com/FHIR/auto-ig-builder">auto-builder documentation</a> establish the tool roles, not an exercised build. Source material is HL7's CC0 specification content with <a href="https://hl7.org/fhir/R4/license.html">trademark and third-party-IP qualifications</a>. No commands, invented validator results, public test-server writes or patient data are used.</p>
+        </details>
+    </aside>
+</section>

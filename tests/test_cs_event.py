@@ -78,17 +78,17 @@ class CSEvent(unittest.TestCase):
     def test_event_is_discoverable_and_maintainer_guides_explain_sources(self):
         catalog = parsed(ROOT / 'index.html')
         rows = [row for row in catalog.all('tr') if any(
-            n.attrs.get('href') == 'slides/2026-cs-club-biomedical-informatics/index.html'
+            n.attrs.get('href') == 'slides/2026-12-biomedical-informatics-for-computer-scientists/index.html'
             for n in row.all('a'))]
         self.assertEqual(len(rows), 1)
         self.assertEqual([n.attrs.get('href') for n in rows[0].all('a')],
-                         ['slides/2026-cs-club-biomedical-informatics/index.html'])
+                         ['slides/2026-12-biomedical-informatics-for-computer-scientists/index.html'])
         events = next((n for n in catalog.all('table') if n.attrs.get('id') == 'events'), None)
         self.assertIsNotNone(events, 'Keep dated event discovery in the Events table')
         self.assertIn(('Biomedical Informatics for Computer Scientists',
                        'events/2026-12-02-biomedical-informatics/'),
                       [(normalized(n), n.attrs.get('href')) for n in events.all('a')])
-        deck_readme = (ROOT / 'slides/2026-cs-club-biomedical-informatics/README.md').read_text()
+        deck_readme = (ROOT / 'slides/2026-12-biomedical-informatics-for-computer-scientists/README.md').read_text()
         self.assertNotIn('60-minute session', deck_readme)
         event_readme = EVENT / 'README.md'
         self.assertTrue(event_readme.is_file(), 'Missing event maintenance guide')
@@ -100,6 +100,11 @@ class CSEvent(unittest.TestCase):
             self.assertNotIn(phrase, deck_readme)
         self.assertIn('60-minute lecture is a delivery goal', deck_readme)
         event_text = event_readme.read_text()
+        for link in ('../../slides/2026-12-biomedical-informatics-for-computer-scientists/README.md',
+                     '../../slides/2026-12-biomedical-informatics-for-computer-scientists/'):
+            self.assertIn(f']({link})', event_text)
+        self.assertIn('only when the lecturer confirms it is ready', ' '.join(event_text.split()))
+        self.assertIn('not access control', event_text)
         for phrase in ('## Event', 'December 2, 2026', '3:10–4:25 p.m.',
                        'EST', 'UTC−05:00', '75-minute', 'White 411',
                        'user-provided', 'not independently verified', GRID_URL):
@@ -119,7 +124,7 @@ class CSEvent(unittest.TestCase):
                        'typography', 'layout', 'one-hour lecture', 'not a timed rehearsal'):
             self.assertIn(phrase, event_text)
         for directory, text in ((EVENT, event_text),
-                                (ROOT / 'slides/2026-cs-club-biomedical-informatics', deck_readme)):
+                                (ROOT / 'slides/2026-12-biomedical-informatics-for-computer-scientists', deck_readme)):
             for url in re.findall(r'\]\(([^)]+)\)', text):
                 parts = urlsplit(url)
                 if not parts.scheme and not parts.netloc:

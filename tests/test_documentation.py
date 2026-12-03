@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 from test_cs_lecture import normalized, parsed
 
 ROOT = Path(__file__).resolve().parents[1]
-DECK = ROOT / 'slides/2026-cs-club-biomedical-informatics'
+DECK = ROOT / 'slides/2026-12-biomedical-informatics-for-computer-scientists'
 EVENT = ROOT / 'events/2026-12-02-biomedical-informatics'
 GUIDES = (ROOT / 'README.md', DECK / 'README.md', EVENT / 'README.md',
           ROOT / 'events/README.md')
@@ -84,7 +84,7 @@ class Documentation(unittest.TestCase):
                        'calendar', 'presentation history',
                        'edit the event folder', 'not the deck guide'):
             self.assertIn(phrase, text)
-        for target in ('slides/2026-cs-club-biomedical-informatics/README.md',
+        for target in ('slides/2026-12-biomedical-informatics-for-computer-scientists/README.md',
                        'events/2026-12-02-biomedical-informatics/README.md',
                        'events/2026-12-02-biomedical-informatics/index.html',
                        'events/2026-12-02-biomedical-informatics/biomedical-informatics.ics',
@@ -92,7 +92,7 @@ class Documentation(unittest.TestCase):
             self.assertRegex(text, r'\]\((?:\./)?' + re.escape(target) + r'\)')
         catalog = parsed(ROOT / 'index.html')
         hrefs = {n.attrs.get('href') for n in catalog.all('a')}
-        self.assertIn('slides/2026-cs-club-biomedical-informatics/index.html', hrefs)
+        self.assertIn('slides/2026-12-biomedical-informatics-for-computer-scientists/index.html', hrefs)
         self.assertIn('events/2026-12-02-biomedical-informatics/', hrefs)
         self.assertIn('Biomedical Informatics for Computer Scientists', normalized(catalog))
 
