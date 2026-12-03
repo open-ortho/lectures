@@ -385,8 +385,9 @@ class RevisedCSLecture(unittest.TestCase):
                      'snomed-browser-screenshots.source.md', 'fhir-comparison.source.md',
                      'connectathon-photographs.source.md'):
             self.assertTrue((image_dir / name).is_file())
-        self.assertTrue((ROOT / 'assets/docs/clinical-informatics-sources.md').is_file())
-        self.assertTrue((ROOT / 'assets/docs/README.md').is_file())
+        self.assertFalse((ROOT / 'assets/docs').exists())
+        self.assertTrue((image_dir / 'IHE-Connectathon-2022-A.source.md').is_file())
+        self.assertTrue((DECK / 'slides/early-records.source.md').is_file())
         self.assertTrue((ROOT / 'assets/examples/README.md').is_file())
         self.assertFalse(list(DECK.rglob('*.json')))
         self.assertTrue((ROOT / 'assets/examples/synthetic-metadata.source.md').is_file())

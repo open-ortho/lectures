@@ -71,8 +71,10 @@ establish rendered readability or a timed delivery fit.
 
 Reusable images and their provenance notes live in the shared
 [`assets/img/`](../../assets/img/) bucket. Reusable synthetic fixtures live in
-[`assets/examples/`](../../assets/examples/); media guides and source citations
-live in [`assets/docs/`](../../assets/docs/). The deck QR remains
+[`assets/examples/`](../../assets/examples/). Capture versions, credits and reuse
+terms are in Markdown source notes beside the assets. The embedded film's source
+record is [beside its slide](slides/early-records.source.md), since no film is stored
+locally. The deck QR remains
 beside `index.html`, following the repository's per-deck QR convention.
 
 ## Rehearse with presenter notes
@@ -96,8 +98,8 @@ If unavailable, keep the historical timeline visible and read its summary instea
 Clickable captures open the original tools or documentation for optional exploration;
 the saved views remain available if a site fails.
 
-The [media guide](../../assets/docs/clinical-informatics-fallbacks.md) distinguishes
-authored diagrams, downloaded media, real tool output and link-only originals.
+The relevant slide's presenter notes contain the delivery actions and what to do
+if live media is unavailable; there is no separate fallback script to maintain.
 No patient records, account setup or software installation are needed for rehearsal.
 Browser checks covered all slides and fragments at 1920 × 1080 and 1366 × 768,
 including the real presenter window. The lecturer still needs to rehearse aloud

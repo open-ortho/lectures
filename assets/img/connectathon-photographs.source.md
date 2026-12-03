@@ -16,14 +16,12 @@ The photo slide follows the conceptual Connectathon slide. It contains two diffe
 - Source context: [IHE International Connectathon](https://www.ihe.net/testing/connectathon/).
 - Original: https://www.ihe.net/wp-content/uploads/2018/02/2.1-ihe_na_connectathon08.jpg
 - Existing local file: `ihe_na_connectathon08.jpg`.
+- Byte-matched to the source JPEG during the 2026-12-02 check; SHA-256 `574a14f720efcf8df1c77a2de6b8711739746d8da6ae77b52fec53a764f2391e`.
 - Shows another crowded testing floor with laptops and monitors. The slide uses a center crop to fit beside Rennes.
 - Do not infer the photograph's capture year from `08` or its upload path. No exact location/year is claimed.
 - Credit: IHE International; no open license or separate republication permission was found. Existing repository presence alone is not a license grant.
 
 Both images were visually inspected: no patient identifiers or clinical screen content were readable in the selected presentation views. That observation does not establish that the event used real or synthetic records.
 
-## Lecturer account and motto
-
-The projected motto, “What is exchanged or said during a Connectathon stays at the Connectathon,” is the lecturer's paraphrase of a testing-floor ethos, not an official confidentiality agreement. The notes retain the lecturer's tentative recollection of monitoring in Rennes 2019 and attribute the unusual openness between competitors to personal experience. They do not identify the lecturer in a photograph, assert that actual trade secrets were disclosed, or authorize disclosure.
-
-The [IHE-Europe whitepaper](https://www.ihe-europe.net/sites/default/files/Wp_Connectathon_2020_V00.pdf) describes technical collaboration with competitors without commercial pressure. Avoid a literal claim that all business/sales personnel are barred: the wider event has parallel programmes, and [VISUS's Rennes report](https://visus.com/en/blog/2019-ihe-connectathon-bochums-success-in-brittany.html) mentions project-management colleagues. [IHE International](https://www.ihe.net/testing/connectathon/) explains that test results are published; the motto does not suppress those results.
+The lecturer's account and motto are presentation content, maintained in the
+Connectathon slide's notes rather than in this photograph source record.

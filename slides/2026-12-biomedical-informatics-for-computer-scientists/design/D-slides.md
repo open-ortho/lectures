@@ -183,11 +183,12 @@ lecture, not changes to the archive.
   comparisons, imaging-context cards, scope/evolution illustrations, identity and
   terminology examples, migration and Gazelle diagrams are implemented in the linked
   slide files. They are explanatory drawings, not screenshots or test results.
-- **Reference tours:** each stop has a local, readable guide. Exact source pages,
-  edition boundaries, original image links and reuse decisions are recorded in the
-  [media/source notes](../../../assets/docs/clinical-informatics-fallbacks.md). FHIR R4 and
-  US Core 6.1.0 have genuine local captures; the tool slide links actual DCMTK output
-  and synthetic input. No public clinical server was modified.
+- **Reference tours:** source pages, capture versions and reuse terms are recorded
+  in Markdown sidecars beside images in `assets/img/`; the synthetic utility
+  example has its [execution sidecar](../../../assets/examples/synthetic-metadata.source.md).
+  The embedded film has a [slide-adjacent source note](../slides/early-records.source.md).
+  Delivery actions and unavailable-media contingencies stay in each slide's notes.
+  No public clinical server was modified.
 - **Historical film:** slide 6 embeds the official YouTube player beside the
   timeline. Click Play to watch 0:00–0:45 inside the slide; fullscreen is available,
   and leaving the slide pauses playback through Reveal's existing YouTube support.
