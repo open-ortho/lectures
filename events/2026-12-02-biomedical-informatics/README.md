@@ -7,10 +7,10 @@ folder owns the announcement copy and logistics for this presentation; the
 maintains the reusable abstract, audience, and learning resources. The page requires
 no JavaScript, build step, external fonts, or tracking services.
 
-The announcement omits its slides link while the deck is being prepared.
-Restore the link to the [lecture deck](../../slides/2026-12-biomedical-informatics-for-computer-scientists/)
-only when the lecturer confirms it is ready. The deck remains publicly accessible;
-removing this announcement's link is not access control.
+**Status: Presented.** The lecturer confirms that the December 2 presentation
+took place and that its slides are published. The event page links to the
+[lecture deck](../../slides/2026-12-biomedical-informatics-for-computer-scientists/).
+This link opens the maintained deck, not an immutable snapshot of the delivered slides.
 
 ## Announcement copy
 

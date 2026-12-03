@@ -41,9 +41,11 @@ class CSEvent(unittest.TestCase):
         self.assertEqual({n.attrs['datetime'] for n in page.all('time')}, {
             '2026-12-02', '2026-12-02T15:10:00-05:00', '2026-12-02T16:25:00-05:00'})
         links = {normalized(n): n.attrs['href'] for n in page.all('a')}
-        self.assertNotIn('View slides', links)
-        self.assertFalse(any('slides/' in url for url in links.values()))
-        self.assertIn('Slides are being prepared.', visible)
+        self.assertEqual(links.get('View slides'),
+                         '../../slides/2026-12-biomedical-informatics-for-computer-scientists/')
+        self.assertIn('Presented', visible)
+        self.assertIn('Slides published.', visible)
+        self.assertNotIn('Slides are being prepared.', visible)
         self.assertIn('../../', links.values())
         self.assertIn(ROOM_URL, links.values())
         self.assertNotRegex(visible.lower(), r'confirmed|register now|free food|zoom')
@@ -103,8 +105,8 @@ class CSEvent(unittest.TestCase):
         for link in ('../../slides/2026-12-biomedical-informatics-for-computer-scientists/README.md',
                      '../../slides/2026-12-biomedical-informatics-for-computer-scientists/'):
             self.assertIn(f']({link})', event_text)
-        self.assertIn('only when the lecturer confirms it is ready', ' '.join(event_text.split()))
-        self.assertIn('not access control', event_text)
+        self.assertIn('Presented', event_text)
+        self.assertIn('slides are published', event_text)
         for phrase in ('## Event', 'December 2, 2026', '3:10–4:25 p.m.',
                        'EST', 'UTC−05:00', '75-minute', 'White 411',
                        'user-provided', 'not independently verified', GRID_URL):
