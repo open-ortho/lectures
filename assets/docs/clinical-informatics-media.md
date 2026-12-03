@@ -1,29 +1,31 @@
 # Media and concrete examples
 
-Checked **2026-12-02** for `2026-12-biomedical-informatics-for-computer-scientists`.
+Shared source and reuse notes for clinical-informatics teaching material, initially
+checked **2026-12-02** for the CS orientation lecture. These are preparation
+references, not files loaded by Reveal or a claim of current implementation status.
 Reusable images and their `.source.md` provenance records live in the shared
-[`assets/img/`](../../../../../assets/img/) bucket. Lecture-specific data and
-synthetic fixtures live in [`examples/`](../../../examples/); this directory
+[`assets/img/`](../img/) bucket. Reusable data and
+synthetic fixtures live in [`examples/`](../examples/); this directory
 contains preparation notes and Markdown source citations, not runtime media. File paths
 below resolve from this directory. Moving a file does not change its reuse rights.
 
-Use the capture `.source.md` files beside the shared images for implemented media decisions, [sources.md](sources.md) for research citations, and [fallback-cards.md](fallback-cards.md) for supplementary authored visual content. Captures below are genuine public documentation views, not fabricated interfaces. Raw inspection frames, browser traces and source-page text are outside the repository; displayed teaching media and its reuse limits are recorded below. No patient records, login or external application mutation was used.
+Use the capture `.source.md` files beside the shared images for implemented media decisions, [clinical-informatics-sources.md](clinical-informatics-sources.md) for research citations, and [clinical-informatics-fallbacks.md](clinical-informatics-fallbacks.md) for supplementary authored visual content. Captures below are genuine public documentation views, not fabricated interfaces. Raw inspection frames, browser traces and source-page text are outside the repository; displayed teaching media and its reuse limits are recorded below. No patient records, login or external application mutation was used.
 
 ## Usable files
 
 | File | Reuse / use |
 | --- | --- |
-| `../../../../../assets/img/emi-ct-head-scanner.jpg` | Existing Commons public-domain photograph; do not duplicate. Source and credit already in adjacent `.source.md`. |
-| `../../../../../assets/img/fhir-r4-patient-structure.png` | Genuine R4 4.0.1 Patient structure capture, 1440 × 1000. CC0 specification content; retain source/version caption. |
-| `../../../../../assets/img/innolitics-dicom-browser-rows.png` | Genuine 1440 × 900 browser capture; clickable teaching illustration. See its adjacent `.source.md` for provenance and copyright attribution. |
-| `../../../../../assets/img/openehr-archetype-designer-library.jpg` / `../../../../../assets/img/openehr-archetype-designer-units.jpg` | Genuine template-building manual screenshots; see [provenance](../../../../../assets/img/openehr-designer-screenshots.source.md). Links open the visual manual, not an authenticated editor session. |
-| `../../../../../assets/img/snomed-browser-search.png` / `../../../../../assets/img/snomed-browser-details.png` / `../../../../../assets/img/snomed-browser-taxonomy.png` | Official browser-guide illustrations for slide 18; see [provenance](../../../../../assets/img/snomed-browser-screenshots.source.md). Not live release captures. |
-| `../../../../../assets/img/fhir-us-core-patient-6.1.png` | Genuine US Core 6.1.0 Patient profile header / mandatory-elements capture, 1440 × 1000. No third-party terminology entries visible. |
-| `../../../../../assets/img/fhir-patient-base-identifier.png` / `../../../../../assets/img/fhir-patient-us-core-identifier.png` / `../../../../../assets/img/fhir-patient-examples-formats.png` | Readable browser crops displayed on slide 19; see [capture sources](../../../../../assets/img/fhir-comparison.source.md). |
-| `../../../examples/synthetic-metadata.dump` / `.dcm` | Author-created metadata-only fixture, no real patient and no pixels. Not a complete conformant image object. |
-| `../../../examples/dcmtk-dcmdump-output.txt` | Exact stdout from DCMTK 3.6.9 on that fixture. Parsing, not conformance validation. |
-| `fallback-cards.md` | Supplementary source-linked teaching summaries; implemented graphics live in the slide HTML. |
-| `../../../../../assets/img/ihe-rennes-2019-official-composite.jpg` | Official Rennes retrospective image; slide shows its testing-floor half beside the existing North American photo. See [provenance](../../../../../assets/img/connectathon-photographs.source.md). No open-license claim. |
+| `../img/emi-ct-head-scanner.jpg` | Existing Commons public-domain photograph; do not duplicate. Source and credit already in adjacent `.source.md`. |
+| `../img/fhir-r4-patient-structure.png` | Genuine R4 4.0.1 Patient structure capture, 1440 × 1000. CC0 specification content; retain source/version caption. |
+| `../img/innolitics-dicom-browser-rows.png` | Genuine 1440 × 900 browser capture; clickable teaching illustration. See its adjacent `.source.md` for provenance and copyright attribution. |
+| `../img/openehr-archetype-designer-library.jpg` / `../img/openehr-archetype-designer-units.jpg` | Genuine template-building manual screenshots; see [provenance](../img/openehr-designer-screenshots.source.md). Links open the visual manual, not an authenticated editor session. |
+| `../img/snomed-browser-search.png` / `../img/snomed-browser-details.png` / `../img/snomed-browser-taxonomy.png` | Official browser-guide illustrations for slide 18; see [provenance](../img/snomed-browser-screenshots.source.md). Not live release captures. |
+| `../img/fhir-us-core-patient-6.1.png` | Genuine US Core 6.1.0 Patient profile header / mandatory-elements capture, 1440 × 1000. No third-party terminology entries visible. |
+| `../img/fhir-patient-base-identifier.png` / `../img/fhir-patient-us-core-identifier.png` / `../img/fhir-patient-examples-formats.png` | Readable browser crops displayed on slide 19; see [capture sources](../img/fhir-comparison.source.md). |
+| `../examples/synthetic-metadata.dump` / `.dcm` | Author-created metadata-only fixture, no real patient and no pixels. Not a complete conformant image object. |
+| `../examples/dcmtk-dcmdump-output.txt` | Exact stdout from DCMTK 3.6.9 on that fixture. Parsing, not conformance validation. |
+| `clinical-informatics-fallbacks.md` | Supplementary source-linked teaching summaries; implemented graphics live in the slide HTML. |
+| `../img/ihe-rennes-2019-official-composite.jpg` | Official Rennes retrospective image; slide shows its testing-floor half beside the existing North American photo. See [provenance](../img/connectathon-photographs.source.md). No open-license claim. |
 
 FHIR's CC0 statement does not waive trademarks or separately licensed third-party IP; the selected captures intentionally avoid coded third-party content. Nominative HL7® FHIR® use does not imply endorsement.[11]
 
@@ -40,7 +42,7 @@ FHIR's CC0 statement does not waive trademarks or separately licensed third-part
   allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 ```
 
-Open slide 6 over HTTP(S), then click Play in its embedded YouTube player. It plays inside the slide and stops at 0:45; fullscreen is available. The slide uses `youtube.com/embed/` with `enablejsapi=1` so the installed Reveal runtime pauses playback when the slide is left. The separate no-cookie wrapper is an alternative, not a required navigation step. No film or screenshot is republished. The authored timeline in `fallback-cards.md#historical-film-fallback` remains the no-playback alternative. A watch link cannot enforce an end time; if used instead, stop manually at 0:45.
+Open slide 6 over HTTP(S), then click Play in its embedded YouTube player. It plays inside the slide and stops at 0:45; fullscreen is available. The slide uses `youtube.com/embed/` with `enablejsapi=1` so the installed Reveal runtime pauses playback when the slide is left. The player is embedded directly in the history slide; no separate wrapper page is needed. No film or screenshot is republished. The authored timeline in `clinical-informatics-fallbacks.md#historical-film-fallback` remains the no-playback alternative. A watch link cannot enforce an end time; if used instead, stop manually at 0:45.
 
 **Visuals actually inspected:**
 
@@ -67,21 +69,21 @@ The existing JPEG is byte-identical to current Commons `Emi1010.jpg` (source and
 
 ### Existing North America JPEG
 
-- **Exact local match:** `../../../../../assets/img/ihe_na_connectathon08.jpg` = IHE's [original JPEG](https://www.ihe.net/wp-content/uploads/2018/02/2.1-ihe_na_connectathon08.jpg), byte-for-byte, SHA-256 `574a14f720efcf8df1c77a2de6b8711739746d8da6ae77b52fec53a764f2391e`.
+- **Exact local match:** `../img/ihe_na_connectathon08.jpg` = IHE's [original JPEG](https://www.ihe.net/wp-content/uploads/2018/02/2.1-ihe_na_connectathon08.jpg), byte-for-byte, SHA-256 `574a14f720efcf8df1c77a2de6b8711739746d8da6ae77b52fec53a764f2391e`.
 - **Original context:** [IHE International Connectathon](https://www.ihe.net/testing/connectathon/). It currently embeds this photograph with alt text “Connectathon.” Filename suggests 2008 but does not establish a capture date, named photographer or event location. Do not infer date from the 2018 upload path.[15]
 - **Visual inspection:** long laptop-filled shared tables, IHE station signs including E2, participants working alongside each other. It shows a setting, not a test result.
-- **Rights boundary:** no image-specific open license or republication permission found. IHE's copyright footer and the old course copy are not reuse grants. The lecturer requested this image as an attributed teaching illustration on the new photo slide; see [photo provenance](../../../../../assets/img/connectathon-photographs.source.md). No open-license claim is made.
+- **Rights boundary:** no image-specific open license or republication permission found. IHE's copyright footer and the old course copy are not reuse grants. The lecturer requested this image as an attributed teaching illustration on the new photo slide; see [photo provenance](../img/connectathon-photographs.source.md). No open-license claim is made.
 
 ### Existing 2022 GIF
 
-- **Exact local match:** `../../../../../assets/img/IHE-Connectathon-2022-A.gif` = RSNA's [original GIF](https://www.rsna.org/-/media/images/rsna/news-articles/2022/october/ihe-connectathon-2022-a.gif?rev=9332803ac71d45eea59d1a8b769349be&la=en&h=312&w=500&hash=C72C6E029586BE04CB1386032D8044E5), byte-for-byte, SHA-256 `b42553346901ccae5d6235da842b274b2c066fed397b4524b642f89522eac989`.
+- **Exact local match:** `../img/IHE-Connectathon-2022-A.gif` = RSNA's [original GIF](https://www.rsna.org/-/media/images/rsna/news-articles/2022/october/ihe-connectathon-2022-a.gif?rev=9332803ac71d45eea59d1a8b769349be&la=en&h=312&w=500&hash=C72C6E029586BE04CB1386032D8044E5), byte-for-byte, SHA-256 `b42553346901ccae5d6235da842b274b2c066fed397b4524b642f89522eac989`.
 - **Original context:** [RSNA News, 14 October 2022](https://www.rsna.org/news/2022/october/ihe-connectathon), first image caption “Connectathon in Montreaux” (source spelling). Article identifies the paired Montreux, Switzerland and Atlanta events. A separate second photograph is captioned Atlanta; do not swap them.[21]
 - **Visual inspection:** crowded hall of laptop tables, mint-green-shirted participant foreground, high ceiling and elevated rear windows. Size 500 × 312.
 - **Rights decision:** RSNA's terms allow downloading/copying for personal use but restrict publication/distribution; educational-resource language is **not a clear public-deck republication license**. **Link-only unless permission is obtained.** No new restricted copy enters this directory.[57]
 
 ### Public IHE whitepaper alternative
 
-[The IHE Connectathon: What is it? How is it done?](https://www.ihe-europe.net/sites/default/files/Wp_Connectathon_2020_V00.pdf), 15 pages, cover **version 007, 28/11/2019** (not “2020 event photos”). Cover photograph captions run Vienna 2014, Luxembourg 2015, Bochum 2016, Venice 2017, The Hague 2018, Rennes 2019. It is an authoritative linked **source for the testing-process explanation**, not a newly cleared image collection. No explicit photo license was found. Use an authored teamwork / testing diagram from `fallback-cards.md#connectathon-fallback` and a visible “See event photographs” link.[5]
+[The IHE Connectathon: What is it? How is it done?](https://www.ihe-europe.net/sites/default/files/Wp_Connectathon_2020_V00.pdf), 15 pages, cover **version 007, 28/11/2019** (not “2020 event photos”). Cover photograph captions run Vienna 2014, Luxembourg 2015, Bochum 2016, Venice 2017, The Hague 2018, Rennes 2019. It is an authoritative linked **source for the testing-process explanation**, not a newly cleared image collection. No explicit photo license was found. Use an authored teamwork / testing diagram from `clinical-informatics-fallbacks.md#connectathon-fallback` and a visible “See event photographs” link.[5]
 
 ## Read-only tour 1: DICOM browser
 
@@ -91,7 +93,7 @@ The existing JPEG is byte-identical to current Commons `Emi1010.jpg` (source and
 
 **Important source drift:** Innolitics says synced **18 April 2024**. At inspection the official standard was **PS3.3 2026e**. The browser's multi-energy empty-value sentence is shorter; the official version adds the condition that the values differ across sequence items. Do not teach the shorter text as the current normative rule. Link to the standard, not a “current DICOM” screenshot.[3][17]
 
-**Slide 16:** uses a genuine [Rows-page capture](../../../../../assets/img/innolitics-dicom-browser-rows.png) as a clickable teaching illustration, opening the live browser in a new tab. See [capture provenance](../../../../../assets/img/innolitics-dicom-browser-rows.source.md). The site's `X-Frame-Options: SAMEORIGIN` blocks embedding on the lecture site; do not strip the header or proxy the site to bypass it. The screenshot remains available if live access fails. This tour inspects the standard, not a clinical file. The KVP route above remains an alternative example, not the implemented slide's route.
+**Slide 16:** uses a genuine [Rows-page capture](../img/innolitics-dicom-browser-rows.png) as a clickable teaching illustration, opening the live browser in a new tab. See [capture provenance](../img/innolitics-dicom-browser-rows.source.md). The site's `X-Frame-Options: SAMEORIGIN` blocks embedding on the lecture site; do not strip the header or proxy the site to bypass it. The screenshot remains available if live access fails. This tour inspects the standard, not a clinical file. The KVP route above remains an alternative example, not the implemented slide's route.
 
 ## Read-only tour 2: openEHR visual template workflow
 
@@ -117,7 +119,7 @@ The CKM details below remain a supplementary model example, not the current slid
 
 **Licensing:** the official browser's exploration sublicense permits exploring/evaluating but, for non-Affiliates, disallows using it to copy identifiers into records/documents and distributing/sharing content. BioPortal states UMLS licensing and SNOMED source restriction level 9. SNOMED International says Member-country use has no charge, but licensing/registration still matters and fees/conditions can apply elsewhere. Public access is not unrestricted data redistribution.[13][14][19]
 
-**Slide 18:** uses lecturer-requested official browser-guide screenshots and guide links for a navigation-only tour. See [provenance](../../../../../assets/img/snomed-browser-screenshots.source.md). These are limited teaching illustrations, not an openly licensed terminology dataset or current-release evidence. Hold patient-ID, synchronization and translation/mapping hurdles for the later Challenges sequence; those examples are not part of this browser tour.
+**Slide 18:** uses lecturer-requested official browser-guide screenshots and guide links for a navigation-only tour. See [provenance](../img/snomed-browser-screenshots.source.md). These are limited teaching illustrations, not an openly licensed terminology dataset or current-release evidence. Hold patient-ID, synchronization and translation/mapping hurdles for the later Challenges sequence; those examples are not part of this browser tour.
 
 ## Read-only tour 4: FHIR resource → profile → example → tools
 
@@ -149,15 +151,15 @@ The table above supplies supplementary constraints; slide 19 highlights identifi
 
 The local Nix package resolved to **DCMTK 3.6.9**, `dcmdump v3.6.9 2024-12-11`, host x86_64-Linux. The public online manuals currently describe newer versions, so do not relabel the actual execution as 3.7.x.[22][23]
 
-From the lecture's [`examples/` directory](../../../examples/), with those utilities
-on PATH (see the [execution sidecar](../../../examples/synthetic-metadata.source.md)):
+From the shared [`assets/examples/` directory](../examples/), with those utilities
+on PATH (see the [execution sidecar](../examples/synthetic-metadata.source.md)):
 
 ```sh
 dump2dcm +te synthetic-metadata.dump synthetic-metadata.dcm
 dcmdump +P 0010,0020 +P 0018,0060 synthetic-metadata.dcm
 ```
 
-Both commands ran with exit 0 and no stderr. The exact output is [`../../../examples/dcmtk-dcmdump-output.txt`](../../../examples/dcmtk-dcmdump-output.txt). The generated file is 592 bytes with a DICOM preamble/metaheader; no image pixels, real names, real identifiers or network exchange are involved. It is deliberately **not a complete conformant CT Image or Secondary Capture object**. Dcmdump's successful parsing is not validation; dump2dcm's manual explicitly says semantic errors are not detected.[22][23]
+Both commands ran with exit 0 and no stderr. The exact output is [`../examples/dcmtk-dcmdump-output.txt`](../examples/dcmtk-dcmdump-output.txt). The generated file is 592 bytes with a DICOM preamble/metaheader; no image pixels, real names, real identifiers or network exchange are involved. It is deliberately **not a complete conformant CT Image or Secondary Capture object**. Dcmdump's successful parsing is not validation; dump2dcm's manual explicitly says semantic errors are not detected.[22][23]
 
 The fixture's Study/Series/SOP Instance UIDs are author-supplied teaching values, not identifiers copied from care. Do not send this incomplete object to a clinical system. Source and output can be used as a static utility-inspection example, not a claimed complete DICOM workflow.
 
@@ -182,7 +184,7 @@ Software-open-source status does **not** automatically clear website photos, scr
 - openEHR summary / corresponding card: **CC BY-SA 4.0**, not relicensed MIT. The complete model's SNOMED bindings are excluded from that adaptation.[4]
 - Author-created synthetic fixture, recorded output and original generic teaching card text may follow the repository's MIT license. This does not relicense third-party facts, standards, marks or media.
 - Film uses the official player; RSNA and museum MRI photographs remain link-only. Lecturer-requested IHE photographs, SNOMED guide illustrations and Innolitics UI captures are attributed teaching uses with their reuse limits in adjacent source notes; no open media license is asserted.
-- [sources.md](sources.md) preserves numbered research citations and short evidence quotes. It is not a permission grant. Image-sidecar Markdown records capture and reuse boundaries; the synthetic fixture has its own execution sidecar.
+- [clinical-informatics-sources.md](clinical-informatics-sources.md) preserves numbered research citations and short evidence quotes. It is not a permission grant. Image-sidecar Markdown records capture and reuse boundaries; the synthetic fixture has its own execution sidecar.
 
 ## Sources
 

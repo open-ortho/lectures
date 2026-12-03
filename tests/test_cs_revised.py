@@ -385,11 +385,14 @@ class RevisedCSLecture(unittest.TestCase):
                      'snomed-browser-screenshots.source.md', 'fhir-comparison.source.md',
                      'connectathon-photographs.source.md'):
             self.assertTrue((image_dir / name).is_file())
-        media = DECK / 'design/references/media'
-        self.assertTrue((media / 'sources.md').is_file())
+        self.assertTrue((ROOT / 'assets/docs/clinical-informatics-sources.md').is_file())
+        self.assertTrue((ROOT / 'assets/docs/README.md').is_file())
+        self.assertTrue((ROOT / 'assets/examples/README.md').is_file())
         self.assertFalse(list(DECK.rglob('*.json')))
-        self.assertTrue((DECK / 'examples/synthetic-metadata.source.md').is_file())
-        self.assertTrue((DECK / 'examples/synthetic-metadata.dcm').is_file())
+        self.assertTrue((ROOT / 'assets/examples/synthetic-metadata.source.md').is_file())
+        self.assertTrue((ROOT / 'assets/examples/synthetic-metadata.dcm').is_file())
+        for redundant in ('examples', 'design/references', 'archival-film.html'):
+            self.assertFalse((DECK / redundant).exists(), redundant)
 
     def test_resource_map_marks_examples_and_prompts_ai_questioning(self):
         document = self.document('slides/resource-map.html')

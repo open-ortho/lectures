@@ -13,6 +13,10 @@ place for planned work, follow-ups, and completion criteria.
 
 ## Project Structure
 
+Shared images, styles, data examples and reference documents live in type-based
+folders under [`assets/`](assets/README.md). Reuse those files across decks rather
+than placing another copy in a presentation directory.
+
 This project contains three types of content:
 
 1. **Presentation slides** under `slides/` are reusable teaching material, built

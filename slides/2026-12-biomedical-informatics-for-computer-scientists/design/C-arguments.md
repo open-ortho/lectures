@@ -229,8 +229,7 @@ synthetic identifiers and sourced clinical descriptions kept distinct.
   No student assignment, event attendance or project commitment is implied.
 
 Existing material: [Module 3 Connectathon photographs and notes](../../orthodontic-informatics/module3/slides/connectathons.html),
-[course](references/further-learning-course.html) and
-[books](references/further-learning-books.html). Check image permissions and selected
+[course and books](../README.md#further-learning). Check image permissions and selected
 event details before reuse. Photographs illustrate the setting, not product results;
 participating in an event does not establish suitability for every clinical use.
 
@@ -252,8 +251,8 @@ text alone does not establish a technical claim's accuracy.
 | Practical reuse | [DICOM references](../../2026-cs-club-biomedical-informatics/slides/dicom-browsers.html), [machine-readable resources](../../2026-cs-club-biomedical-informatics/slides/dicom-machine-readable.html), [DCMTK](../../2026-cs-club-biomedical-informatics/slides/dcmtk.html), [dcm4che/archive](../../2026-cs-club-biomedical-informatics/slides/dcm4che.html) | Show what individual tools offer without requiring a complete tool-by-tool integration map. Distinguish machine-readable specifications from patient records. |
 | Prototype context | [Prototype tools](../../2026-cs-club-biomedical-informatics/slides/prototype-tools.html) | Decide whether this supports the argument or belongs outside the main path. Do not infer clinical suitability from a language/product name alone. |
 | Remaining complexity | [SNOMED CT](../../2026-cs-club-biomedical-informatics/slides/snomed.html); [upgrade/integration problems](../../2026-cs-club-biomedical-informatics/slides/problems.html) | Develop identity cross-reference, terminology-service and backward-compatibility examples after applications. |
-| People and entry points | [Module 3 Connectathons](../../orthodontic-informatics/module3/slides/connectathons.html), [course](references/further-learning-course.html), [books](references/further-learning-books.html) | Develop the collaborative-community explanation and a task-oriented resource map. Check any selected event details and image reuse. |
-| Opening and closure | [Archived title layout](../../2026-cs-club-biomedical-informatics/slides/title.html); course/books are preserved later follow-up sources, not archive manifest entries | Develop the introduction, preview, transitions, review and conclusion from the approved points and reviewed subpoints. There is no dedicated synthesis slide in the archived manifest. |
+| People and entry points | [Module 3 Connectathons](../../orthodontic-informatics/module3/slides/connectathons.html), [course and books](../README.md#further-learning) | Develop the collaborative-community explanation and a task-oriented resource map. Check any selected event details and image reuse. |
+| Opening and closure | [Archived title layout](../../2026-cs-club-biomedical-informatics/slides/title.html); course/books are maintained follow-up recommendations, not archive manifest entries | Develop the introduction, preview, transitions, review and conclusion from the approved points and reviewed subpoints. There is no dedicated synthesis slide in the archived manifest. |
 
 ## Delivery boundary
 

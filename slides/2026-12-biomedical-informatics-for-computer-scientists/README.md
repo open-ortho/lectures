@@ -70,9 +70,9 @@ establish rendered readability or a timed delivery fit.
 ## Asset locations
 
 Reusable images and their provenance notes live in the shared
-[`assets/img/`](../../assets/img/) bucket. Lecture-specific datasets and synthetic
-fixtures live in [`examples/`](examples/); preparation and citation records live
-under [`design/references/media/`](design/references/media/). The deck QR remains
+[`assets/img/`](../../assets/img/) bucket. Reusable synthetic fixtures live in
+[`assets/examples/`](../../assets/examples/); media guides and source citations
+live in [`assets/docs/`](../../assets/docs/). The deck QR remains
 beside `index.html`, following the repository's per-deck QR convention.
 
 ## Rehearse with presenter notes
@@ -96,7 +96,7 @@ If unavailable, keep the historical timeline visible and read its summary instea
 Clickable captures open the original tools or documentation for optional exploration;
 the saved views remain available if a site fails.
 
-The [media guide](design/references/media/fallback-cards.md) distinguishes
+The [media guide](../../assets/docs/clinical-informatics-fallbacks.md) distinguishes
 authored diagrams, downloaded media, real tool output and link-only originals.
 No patient records, account setup or software installation are needed for rehearsal.
 Browser checks covered all slides and fragments at 1920 × 1080 and 1366 × 768,
@@ -104,6 +104,10 @@ including the real presenter window. The lecturer still needs to rehearse aloud
 with a clock; the calculated schedule does not establish delivery fit.
 
 ## Further learning
+
+The maintained recommendations are here and in [the entry-points slide](slides/starting-points.html),
+not separate archived HTML fragments. The historical film likewise plays inside
+[the history slide](slides/early-records.html); no standalone player page is needed.
 
 Optional follow-up resources, not prerequisites for this lecture:
 

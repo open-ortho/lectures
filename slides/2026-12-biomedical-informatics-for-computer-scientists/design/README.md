@@ -27,6 +27,6 @@ records the source baseline. New slide work belongs here, not in that archive.
 There is no automatic generator connecting these documents to the HTML slides.
 
 Use the [lecture guide](../README.md) for the current lecture and learning resources,
-the [preserved follow-up sources](references/README.md) for the later course/books material,
+the [further-learning section](../README.md#further-learning) for course/books recommendations,
 and the [event guide](../../../events/2026-12-02-biomedical-informatics/README.md)
 for presentation logistics. Work status belongs in [GitHub issue #10](https://github.com/open-ortho/lectures/issues/10).

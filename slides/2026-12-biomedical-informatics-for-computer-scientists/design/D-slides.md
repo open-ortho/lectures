@@ -28,7 +28,7 @@ Reveal's presenter view.
   part of a complete integration architecture.
 - Numbers below identify **implemented slides** in manifest order. References
   labeled **existing** use the archived 21-entry manifest. The later course/books
-  follow-up sources are [preserved separately](references/README.md); they are not
+  follow-up recommendations are [maintained in the lecture guide](../README.md#further-learning); they are not
   part of that archive. Linked source slides are
   starting material, not proof of every inherited claim. Local media links resolve
   from this document; implemented slide asset URLs use
@@ -48,7 +48,7 @@ Reveal's presenter view.
   sharing difficulties.[12] These are inspected captions and reading links, not
   a claim that every course video was watched or that its historical superlatives
   are independently established. The linked archival-film excerpt was played and
-  inspected through its local wrapper; it stops at 45 seconds. The authored timeline
+  inspected through the official embedded player; it stops at 45 seconds. The authored timeline
   supplies a complete no-network alternative.
 
 ## Implemented slide sequence
@@ -185,15 +185,14 @@ lecture, not changes to the archive.
   slide files. They are explanatory drawings, not screenshots or test results.
 - **Reference tours:** each stop has a local, readable guide. Exact source pages,
   edition boundaries, original image links and reuse decisions are recorded in the
-  [media/source notes](references/media/fallback-cards.md). FHIR R4 and
+  [media/source notes](../../../assets/docs/clinical-informatics-fallbacks.md). FHIR R4 and
   US Core 6.1.0 have genuine local captures; the tool slide links actual DCMTK output
   and synthetic input. No public clinical server was modified.
 - **Historical film:** slide 6 embeds the official YouTube player beside the
   timeline. Click Play to watch 0:00–0:45 inside the slide; fullscreen is available,
   and leaving the slide pauses playback through Reveal's existing YouTube support.
   It requires network access. No film stream or screenshot is downloaded for the
-  slide; the timeline remains usable without playback. The separate
-  [player wrapper](../archival-film.html) remains an alternative, not a required step.
+  slide; the timeline remains usable without playback. There is no separate player page.
   The course/film dates and MYCIN start retain their stated provenance.[2][7][10][11]
 - **Hardware and event media:** the public-domain EMI image is local, with its
   [date/credit note](../../../assets/img/emi-ct-head-scanner.source.md).[13][14]
